@@ -1,0 +1,17 @@
+# Python 3.10+ (developed on 3.12)
+# Install: pip install -r requirements.txt
+
+# --- Database ---
+psycopg[binary]>=3.3        # Postgres driver
+python-dotenv>=1.2          # loads .env (PG*, SOB_API_URL, STATS_SERVICE_KEY)
+
+# --- Data wrangling ---
+pandas>=3.0
+numpy>=2.0
+
+# --- Data sources ---
+espn-api>=0.46              # ESPN fantasy leagues
+httpx>=0.28                 # Sleeper API + the SpringAPI batch endpoints
+
+# --- Tests ---
+pytest>=9.0
