@@ -14,8 +14,6 @@ the API lives in [SpringAPI](https://github.com/StartOrBench/SpringAPI).
 Leagues get into the database through the API's `POST /import` (a user linking their Sleeper or ESPN
 account). These jobs only refresh leagues that are already there.
 
-Planned: live NFL scoreboard polling. See [docs/POLLING_PLAN.md](docs/POLLING_PLAN.md).
-
 ### How the jobs talk to the API
 
 The batch endpoints only accept a `SERVICE`-role token. Each job gets one from `POST /service-auth/token`
@@ -35,10 +33,7 @@ cookies users saved on import. All writes go through the API.
    pip install -r requirements.txt
    ```
 
-2. **Environment:** copy `.env.example` to `.env` and fill it in. `STATS_SERVICE_KEY` must be the same
-   value the API runs with.
-
-3. **Postgres and the API running.** The jobs need the seeded database and a reachable `SOB_API_URL`.
+2. **Postgres and the API running.** The jobs need the seeded database and a reachable `SOB_API_URL`.
 
 Run everything from the repo root with `python -m ...`, so the `pipeline` and `python` packages resolve.
 Job logs are written to `pipeline/pipeline.log` as well as the console.
