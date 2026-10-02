@@ -1,0 +1,1977 @@
+{
+  "events": {
+    "0": {
+      "competitions": {
+        "0": {
+          "attendance": [
+            0,
+            68156
+          ],
+          "recent": [
+            true,
+            false
+          ],
+          "competitors": {
+            "0": {
+              "score": [
+                "21",
+                "27"
+              ],
+              "linescores": {
+                "3": {
+                  "value": [
+                    0.0,
+                    6.0
+                  ],
+                  "displayValue": [
+                    "0",
+                    "6"
+                  ]
+                }
+              },
+              "records": {
+                "0": {
+                  "abbreviation": [
+                    "Any",
+                    "Game"
+                  ],
+                  "summary": [
+                    "2-1",
+                    "3-1"
+                  ]
+                },
+                "1": {
+                  "summary": [
+                    "1-0",
+                    "2-0"
+                  ]
+                }
+              },
+              "$insert": {
+                "winner": true
+              }
+            },
+            "1": {
+              "score": [
+                "16",
+                "24"
+              ],
+              "linescores": {
+                "3": {
+                  "value": [
+                    6.0,
+                    14.0
+                  ],
+                  "displayValue": [
+                    "6",
+                    "14"
+                  ]
+                }
+              },
+              "records": {
+                "0": {
+                  "abbreviation": [
+                    "Any",
+                    "Game"
+                  ],
+                  "summary": [
+                    "2-1",
+                    "2-2"
+                  ]
+                },
+                "2": {
+                  "summary": [
+                    "0-1",
+                    "0-2"
+                  ]
+                }
+              },
+              "$insert": {
+                "winner": false
+              }
+            }
+          },
+          "status": {
+            "clock": [
+              525.0,
+              0.0
+            ],
+            "displayClock": [
+              "8:45",
+              "0:00"
+            ],
+            "type": {
+              "id": [
+                "2",
+                "3"
+              ],
+              "name": [
+                "STATUS_IN_PROGRESS",
+                "STATUS_FINAL"
+              ],
+              "state": [
+                "in",
+                "post"
+              ],
+              "completed": [
+                false,
+                true
+              ],
+              "description": [
+                "In Progress",
+                "Final"
+              ],
+              "detail": [
+                "8:45 - 4th Quarter",
+                "Final"
+              ],
+              "shortDetail": [
+                "8:45 - 4th",
+                "Final"
+              ]
+            }
+          },
+          "leaders": {
+            "0": {
+              "leaders": {
+                "0": {
+                  "displayValue": [
+                    "16/29, 222 YDS, 2 TD, 1 INT",
+                    "22/40, 299 YDS, 3 TD, 2 INT"
+                  ],
+                  "value": [
+                    222.0,
+                    299.0
+                  ]
+                }
+              }
+            },
+            "1": {
+              "leaders": {
+                "0": {
+                  "displayValue": [
+                    "16 CAR, 88 YDS",
+                    "17 CAR, 93 YDS"
+                  ],
+                  "value": [
+                    88.0,
+                    93.0
+                  ]
+                }
+              }
+            },
+            "2": {
+              "leaders": {
+                "0": {
+                  "displayValue": [
+                    "3 REC, 74 YDS",
+                    "5 REC, 115 YDS"
+                  ],
+                  "value": [
+                    74.0,
+                    115.0
+                  ],
+                  "athlete": {
+                    "id": [
+                      "4832800",
+                      "4047650"
+                    ],
+                    "fullName": [
+                      "Denzel Boston",
+                      "DK Metcalf"
+                    ],
+                    "displayName": [
+                      "Denzel Boston",
+                      "DK Metcalf"
+                    ],
+                    "shortName": [
+                      "D. Boston",
+                      "D. Metcalf"
+                    ],
+                    "links": {
+                      "0": {
+                        "href": [
+                          "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston",
+                          "https://www.espn.com/nfl/player/_/id/4047650/dk-metcalf"
+                        ]
+                      }
+                    },
+                    "headshot": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4832800.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4047650.png"
+                    ],
+                    "jersey": [
+                      "12",
+                      "4"
+                    ],
+                    "team": {
+                      "id": [
+                        "5",
+                        "23"
+                      ]
+                    }
+                  },
+                  "team": {
+                    "id": [
+                      "5",
+                      "23"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "highlights": {
+            "$insert": [
+              [
+                0,
+                {
+                  "id": 50082179,
+                  "cerebroId": "6abf2bd8e549cf3f2adaa973",
+                  "source": "espn",
+                  "headline": "Browns fend off Steelers' late surge to prevail on TNF",
+                  "description": "Browns fend off Steelers' late surge to prevail on TNF",
+                  "lastModified": "2026-10-02T04:00:17Z",
+                  "originalPublishDate": "2026-10-02T03:58:17Z",
+                  "duration": 70,
+                  "timeRestrictions": {
+                    "embargoDate": "2026-10-02T03:58:15Z",
+                    "expirationDate": "2026-10-04T03:58:15Z"
+                  },
+                  "deviceRestrictions": {
+                    "devices": [
+                      "settop",
+                      "tablet",
+                      "handset",
+                      "ipad",
+                      "desktop"
+                    ],
+                    "type": "whitelist"
+                  },
+                  "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.jpg",
+                  "links": {
+                    "api": {
+                      "artwork": {
+                        "href": "https://artwork.api.espn.com/artwork/collections/media/cbcccb48-ec16-4390-9fb9-5ab42056f27e"
+                      },
+                      "self": {
+                        "href": "https://content.core.api.espn.com/v1/video/clips/50082179"
+                      }
+                    },
+                    "mobile": {
+                      "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf",
+                      "alert": {
+                        "href": "https://m.espn.com/general/video/videoAlert?vid=50082179"
+                      },
+                      "progressiveDownload": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf"
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                      },
+                      "streaming": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf"
+                      }
+                    },
+                    "source": {
+                      "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4",
+                      "HD": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                      },
+                      "HLS": {
+                        "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8",
+                        "9x16": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                        },
+                        "HD": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                        },
+                        "cmaf": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                          }
+                        },
+                        "cmb": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                        },
+                        "shield": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/media/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset"
+                        }
+                      },
+                      "flash": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                      },
+                      "full": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                      },
+                      "mezzanine": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                      }
+                    },
+                    "sportscenter": {
+                      "href": "sportscenter://x-callback-url/showVideo?videoID=50082179&videoDSI=8893f49e15b8a"
+                    },
+                    "web": {
+                      "href": "https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf",
+                      "self": {
+                        "href": "https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf",
+                        "dsi": {
+                          "href": "https://www.espn.com/video/clip?id=8893f49e15b8a"
+                        }
+                      }
+                    }
+                  },
+                  "ad": {
+                    "bundle": "nfl_one_plays",
+                    "sport": "nfl"
+                  },
+                  "tracking": {
+                    "coverageType": "Final Game Highlight",
+                    "leagueName": "NFL",
+                    "program": "espnnfl",
+                    "sportName": "football",
+                    "trackingId": "dm_20261002_NFL_browns_fend_off_steelers_late_surge_to_prevail_on_tnf",
+                    "trackingName": "COM_NFL Highlight (Browns fend off Steelers' late surge to prevail on TNF) 2026/10/02 ESHEET SOTFULL"
+                  }
+                }
+              ]
+            ]
+          },
+          "$insert": {
+            "headlines": [
+              {
+                "type": "Recap",
+                "description": "\u2014 Deshaun Watson and the Cleveland Browns are developing a knack for coming up big in the fourth quarter.",
+                "shortLinkText": "Watson leads another game-winning drive, Szmyt hits 56-yard FG and Browns beat Steelers 27-24",
+                "video": [
+                  {
+                    "id": 50082179,
+                    "source": "espn",
+                    "headline": "Browns fend off Steelers' late surge to prevail on TNF",
+                    "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.jpg",
+                    "duration": 70,
+                    "tracking": {
+                      "coverageType": "Final Game Highlight",
+                      "leagueName": "NFL",
+                      "program": "espnnfl",
+                      "sportName": "football",
+                      "trackingId": "dm_20261002_NFL_browns_fend_off_steelers_late_surge_to_prevail_on_tnf",
+                      "trackingName": "COM_NFL Highlight (Browns fend off Steelers' late surge to prevail on TNF) 2026/10/02 ESHEET SOTFULL"
+                    },
+                    "deviceRestrictions": {
+                      "devices": [
+                        "settop",
+                        "tablet",
+                        "handset",
+                        "ipad",
+                        "desktop"
+                      ],
+                      "type": "whitelist"
+                    },
+                    "links": {
+                      "api": {
+                        "artwork": {
+                          "href": "https://artwork.api.espn.com/artwork/collections/media/cbcccb48-ec16-4390-9fb9-5ab42056f27e"
+                        },
+                        "self": {
+                          "href": "https://content.core.api.espn.com/v1/video/clips/50082179"
+                        }
+                      },
+                      "mobile": {
+                        "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf",
+                        "alert": {
+                          "href": "https://m.espn.com/general/video/videoAlert?vid=50082179"
+                        },
+                        "progressiveDownload": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf"
+                        },
+                        "source": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                        },
+                        "streaming": {
+                          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf"
+                        }
+                      },
+                      "source": {
+                        "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4",
+                        "HD": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                        },
+                        "HLS": {
+                          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8",
+                          "9x16": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                          },
+                          "HD": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                          },
+                          "cmaf": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8",
+                            "9x16": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                            },
+                            "cmb": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                            }
+                          },
+                          "cmb": {
+                            "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539/playlist.m3u8"
+                          },
+                          "shield": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/media/cbcccb48-ec16-4390-9fb9-5ab42056f27e/asset"
+                          }
+                        },
+                        "flash": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                        },
+                        "full": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                        },
+                        "mezzanine": {
+                          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1002/c55a602e-c339-46d9-a90f-45c33652d539/c55a602e-c339-46d9-a90f-45c33652d539.mp4"
+                        }
+                      },
+                      "sportscenter": {
+                        "href": "sportscenter://x-callback-url/showVideo?videoID=50082179&videoDSI=8893f49e15b8a"
+                      },
+                      "web": {
+                        "href": "https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf",
+                        "self": {
+                          "href": "https://www.espn.com/video/clip/_/id/50082179/browns-fend-steelers-late-surge-prevail-tnf",
+                          "dsi": {
+                            "href": "https://www.espn.com/video/clip?id=8893f49e15b8a"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "$delete": {
+            "situation": {
+              "lastPlay": {
+                "id": "4018729643644",
+                "type": {
+                  "id": "24",
+                  "text": "Pass Reception",
+                  "abbreviation": "REC"
+                },
+                "text": "(Shotgun) D.Watson pass short left to Q.Judkins to CLV 40 for 10 yards (K.Benton).",
+                "scoreValue": 0,
+                "team": {
+                  "id": "5"
+                },
+                "probability": {
+                  "tiePercentage": 0.0,
+                  "homeWinPercentage": 0.7615,
+                  "awayWinPercentage": 0.23850000000000005,
+                  "secondsLeft": 0
+                },
+                "statYardage": 10,
+                "drive": {
+                  "description": "2 plays, 6 yards, 0:44",
+                  "start": {
+                    "yardLine": 34,
+                    "text": "CLE 34"
+                  },
+                  "timeElapsed": {
+                    "displayValue": "0:44"
+                  }
+                },
+                "start": {
+                  "yardLine": 30,
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "end": {
+                  "yardLine": 40,
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4685702",
+                    "fullName": "Quinshon Judkins",
+                    "displayName": "Quinshon Judkins",
+                    "shortName": "Q. Judkins",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4685702.png",
+                    "jersey": "10",
+                    "position": "RB",
+                    "team": {
+                      "id": "5"
+                    }
+                  }
+                ]
+              },
+              "down": 3,
+              "yardLine": 40,
+              "distance": 4,
+              "downDistanceText": "3rd & 4 at CLE 40",
+              "shortDownDistanceText": "3rd & 4",
+              "possessionText": "CLE 40",
+              "isRedZone": false,
+              "homeTimeouts": 3,
+              "awayTimeouts": 3,
+              "possession": "5"
+            }
+          }
+        }
+      },
+      "links": {
+        "0": {
+          "rel": {
+            "$insert": [
+              [
+                0,
+                "summary"
+              ]
+            ],
+            "$delete": [
+              [
+                0,
+                "live"
+              ]
+            ]
+          },
+          "href": [
+            "https://www.espn.com/nfl/game?gameId=401872964",
+            "https://www.espn.com/nfl/game/_/gameId/401872964/steelers-browns"
+          ]
+        },
+        "$insert": [
+          [
+            2,
+            {
+              "language": "en-US",
+              "rel": [
+                "highlights",
+                "desktop"
+              ],
+              "href": "https://www.espn.com/nfl/video?gameId=401872964",
+              "text": "Highlights",
+              "shortText": "Highlights",
+              "isExternal": false,
+              "isPremium": false
+            }
+          ],
+          [
+            4,
+            {
+              "language": "en-US",
+              "rel": [
+                "recap",
+                "desktop",
+                "event"
+              ],
+              "href": "https://www.espn.com/nfl/recap?gameId=401872964",
+              "text": "Recap",
+              "shortText": "Recap",
+              "isExternal": false,
+              "isPremium": false
+            }
+          ]
+        ]
+      },
+      "status": {
+        "clock": [
+          525.0,
+          0.0
+        ],
+        "displayClock": [
+          "8:45",
+          "0:00"
+        ],
+        "type": {
+          "id": [
+            "2",
+            "3"
+          ],
+          "name": [
+            "STATUS_IN_PROGRESS",
+            "STATUS_FINAL"
+          ],
+          "state": [
+            "in",
+            "post"
+          ],
+          "completed": [
+            false,
+            true
+          ],
+          "description": [
+            "In Progress",
+            "Final"
+          ],
+          "detail": [
+            "8:45 - 4th Quarter",
+            "Final"
+          ],
+          "shortDetail": [
+            "8:45 - 4th",
+            "Final"
+          ]
+        }
+      },
+      "tuneInPrompt": {
+        "title": [
+          "Consecutive Completions",
+          "Team Dominance"
+        ],
+        "caption": [
+          "Deshaun Watson has 13 completions in a row.",
+          "Can't be stopped: Three straight touchdown drives."
+        ],
+        "shortText": [
+          "Deshaun Watson has 13 completions in a row.",
+          "Can't be stopped: Three straight touchdown drives."
+        ],
+        "images": {
+          "16": {
+            "href": [
+              "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_white.png"
+            ],
+            "$insert": {
+              "width": 4096,
+              "height": 4096,
+              "rel": [
+                "full",
+                "secondary_logo_white"
+              ]
+            },
+            "$delete": {
+              "alt": "Deshaun Watson"
+            }
+          },
+          "$insert": [
+            [
+              0,
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+                "width": 500,
+                "height": 500,
+                "rel": [
+                  "full",
+                  "default"
+                ]
+              }
+            ],
+            [
+              1,
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/pit.png",
+                "width": 500,
+                "height": 500,
+                "rel": [
+                  "full",
+                  "dark"
+                ]
+              }
+            ],
+            [
+              2,
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+                "width": 500,
+                "height": 500,
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ]
+              }
+            ],
+            [
+              3,
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/pit.png",
+                "width": 500,
+                "height": 500,
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ]
+              }
+            ],
+            [
+              4,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/grayscale.png",
+                "width": 500,
+                "height": 500,
+                "rel": [
+                  "full",
+                  "grayscale"
+                ]
+              }
+            ],
+            [
+              5,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_white_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "primary_logo_on_white_color"
+                ]
+              }
+            ],
+            [
+              6,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_black_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "primary_logo_on_black_color"
+                ]
+              }
+            ],
+            [
+              7,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_primary_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "primary_logo_on_primary_color"
+                ]
+              }
+            ],
+            [
+              8,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_secondary_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "primary_logo_on_secondary_color"
+                ]
+              }
+            ],
+            [
+              9,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_black.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "primary_logo_black"
+                ]
+              }
+            ],
+            [
+              10,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_white.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "primary_logo_white"
+                ]
+              }
+            ],
+            [
+              11,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_white_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "secondary_logo_on_white_color"
+                ]
+              }
+            ],
+            [
+              12,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_black_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "secondary_logo_on_black_color"
+                ]
+              }
+            ],
+            [
+              13,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_primary_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "secondary_logo_on_primary_color"
+                ]
+              }
+            ],
+            [
+              14,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_secondary_color.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "secondary_logo_on_secondary_color"
+                ]
+              }
+            ],
+            [
+              15,
+              {
+                "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_black.png",
+                "width": 4096,
+                "height": 4096,
+                "rel": [
+                  "full",
+                  "secondary_logo_black"
+                ]
+              }
+            ]
+          ]
+        },
+        "imageType": [
+          "playerHeadshot",
+          "teamLogo"
+        ],
+        "color": [
+          "472a08",
+          "000000"
+        ],
+        "alternateColor": [
+          "ff3c00",
+          "ffb612"
+        ],
+        "$delete": {
+          "backgroundImages": [
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+              "width": 500,
+              "height": 500,
+              "rel": [
+                "full",
+                "default"
+              ]
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png",
+              "width": 500,
+              "height": 500,
+              "rel": [
+                "full",
+                "dark"
+              ]
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+              "width": 500,
+              "height": 500,
+              "rel": [
+                "full",
+                "scoreboard"
+              ]
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png",
+              "width": 500,
+              "height": 500,
+              "rel": [
+                "full",
+                "scoreboard",
+                "dark"
+              ]
+            }
+          ]
+        }
+      },
+      "$delete": {
+        "weather": {
+          "displayValue": "7",
+          "temperature": 79,
+          "highTemperature": 79,
+          "conditionId": "Cloudy",
+          "link": {
+            "language": "en-US",
+            "rel": [
+              "44114"
+            ],
+            "href": "http://www.accuweather.com/en/us/huntington-bank-field-oh/44113/current-weather/41494_poi?lang=en-us",
+            "text": "Weather",
+            "shortText": "Weather",
+            "isExternal": true,
+            "isPremium": false
+          }
+        }
+      }
+    },
+    "1": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $63",
+                "Tickets as low as $91"
+              ],
+              "numberAvailable": [
+                1230,
+                1043
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "details": [
+                "IND -3.5",
+                "IND -4.5"
+              ],
+              "overUnder": [
+                48.5,
+                47.5
+              ],
+              "spread": [
+                3.5,
+                4.5
+              ],
+              "moneyline": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "+160",
+                      "+170"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "-192",
+                      "-205"
+                    ]
+                  }
+                }
+              },
+              "pointSpread": {
+                "home": {
+                  "close": {
+                    "line": [
+                      "+3.5",
+                      "+4.5"
+                    ],
+                    "odds": [
+                      "-110",
+                      "-115"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0HC84695494P350_1",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0HC84695494P450_1"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Spread:WSH+3.5",
+                            "Spread:WSH+4.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "away": {
+                  "close": {
+                    "line": [
+                      "-3.5",
+                      "-4.5"
+                    ],
+                    "odds": [
+                      "-110",
+                      "-105"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0HC84695494N350_3",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0HC84695494N450_3"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Spread:IND-3.5",
+                            "Spread:IND-4.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "total": {
+                "over": {
+                  "close": {
+                    "line": [
+                      "o48.5",
+                      "o47.5"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0OU84695494O4850_1",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0OU84695494O4750_1"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Over:48.5",
+                            "Over:47.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "under": {
+                  "close": {
+                    "line": [
+                      "u48.5",
+                      "u47.5"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0OU84695494U4850_3",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118061%3Foutcomes%3D0OU84695494U4750_3"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Under:48.5",
+                            "Under:47.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "2": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $243",
+                "Tickets as low as $238"
+              ],
+              "numberAvailable": [
+                2802,
+                2516
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "overUnder": [
+                48.5,
+                49.5
+              ],
+              "moneyline": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-298",
+                      "-305"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "+240",
+                      "+245"
+                    ]
+                  }
+                }
+              },
+              "total": {
+                "over": {
+                  "close": {
+                    "line": [
+                      "o48.5",
+                      "o49.5"
+                    ],
+                    "odds": [
+                      "-115",
+                      "-112"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118207%3Foutcomes%3D0OU84695640O4850_1",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118207%3Foutcomes%3D0OU84695640O4950_1"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Over:48.5",
+                            "Over:49.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "under": {
+                  "close": {
+                    "line": [
+                      "u48.5",
+                      "u49.5"
+                    ],
+                    "odds": [
+                      "-105",
+                      "-108"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118207%3Foutcomes%3D0OU84695640U4850_3",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118207%3Foutcomes%3D0OU84695640U4950_3"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Under:48.5",
+                            "Under:49.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                2972,
+                2845
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "moneyline": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-175",
+                      "-185"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "+145",
+                      "+154"
+                    ]
+                  }
+                }
+              },
+              "pointSpread": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-105",
+                      "-112"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "-115",
+                      "-108"
+                    ]
+                  }
+                }
+              },
+              "total": {
+                "over": {
+                  "close": {
+                    "odds": [
+                      "-102",
+                      "+100"
+                    ]
+                  }
+                },
+                "under": {
+                  "close": {
+                    "odds": [
+                      "-118",
+                      "-120"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/soldier-field-il/60608/hourly-weather-forecast/18170_poi?day=4&hbhhour=12&lang=en-us",
+            "http://www.accuweather.com/en/us/soldier-field-il/60608/hourly-weather-forecast/18170_poi?day=3&hbhhour=12&lang=en-us"
+          ]
+        }
+      }
+    },
+    "4": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $108",
+                "Tickets as low as $114"
+              ],
+              "numberAvailable": [
+                3392,
+                3650
+              ]
+            }
+          }
+        }
+      },
+      "weather": {
+        "temperature": [
+          68,
+          69
+        ],
+        "highTemperature": [
+          68,
+          69
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/paycor-stadium-oh/45212/hourly-weather-forecast/53622_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/paycor-stadium-oh/45212/hourly-weather-forecast/53622_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "5": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $45",
+                "Tickets as low as $48"
+              ],
+              "numberAvailable": [
+                5838,
+                6465
+              ]
+            }
+          }
+        }
+      },
+      "weather": {
+        "temperature": [
+          65,
+          66
+        ],
+        "highTemperature": [
+          65,
+          66
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/metlife-stadium-nj/07073/hourly-weather-forecast/52866_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/metlife-stadium-nj/07073/hourly-weather-forecast/52866_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "6": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $140",
+                "Tickets as low as $130"
+              ],
+              "numberAvailable": [
+                3749,
+                3775
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "total": {
+                "over": {
+                  "close": {
+                    "odds": [
+                      "-118",
+                      "-112"
+                    ]
+                  }
+                },
+                "under": {
+                  "close": {
+                    "odds": [
+                      "-102",
+                      "-108"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "displayValue": [
+          "Intermittent clouds",
+          "Cloudy"
+        ],
+        "temperature": [
+          63,
+          64
+        ],
+        "highTemperature": [
+          63,
+          64
+        ],
+        "conditionId": [
+          "4",
+          "7"
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/lincoln-financial-field-pa/19107/hourly-weather-forecast/43025_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/lincoln-financial-field-pa/19107/hourly-weather-forecast/43025_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "7": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $92",
+                "Tickets as low as $99"
+              ],
+              "numberAvailable": [
+                5029,
+                5327
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "overUnder": [
+                38.5,
+                39.5
+              ],
+              "total": {
+                "over": {
+                  "close": {
+                    "line": [
+                      "o38.5",
+                      "o39.5"
+                    ],
+                    "odds": [
+                      "-112",
+                      "-105"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118141%3Foutcomes%3D0OU84695574O3850_1",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118141%3Foutcomes%3D0OU84695574O3950_1"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Over:38.5",
+                            "Over:39.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "under": {
+                  "close": {
+                    "line": [
+                      "u38.5",
+                      "u39.5"
+                    ],
+                    "odds": [
+                      "-108",
+                      "-115"
+                    ],
+                    "link": {
+                      "href": [
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118141%3Foutcomes%3D0OU84695574U3850_3",
+                        "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118141%3Foutcomes%3D0OU84695574U3950_3"
+                      ],
+                      "tracking": {
+                        "tags": {
+                          "betDetails": [
+                            "Under:38.5",
+                            "Under:39.5"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "temperature": [
+          88,
+          87
+        ],
+        "highTemperature": [
+          88,
+          87
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/raymond-james-stadium-fl/33602/hourly-weather-forecast/53558_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/raymond-james-stadium-fl/33602/hourly-weather-forecast/53558_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "8": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $61",
+                "Tickets as low as $57"
+              ],
+              "numberAvailable": [
+                5354,
+                5351
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "moneyline": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-650",
+                      "-675"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "+470",
+                      "+490"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "displayValue": [
+          "Cloudy",
+          "Rain"
+        ],
+        "temperature": [
+          62,
+          63
+        ],
+        "highTemperature": [
+          62,
+          63
+        ],
+        "conditionId": [
+          "7",
+          "18"
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/m-t-bank-stadium-md/21202/hourly-weather-forecast/43035_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/m-t-bank-stadium-md/21202/hourly-weather-forecast/43035_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "9": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $124",
+                "Tickets as low as $153"
+              ],
+              "numberAvailable": [
+                3695,
+                4423
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "pointSpread": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-112",
+                      "-110"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "-108",
+                      "-110"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "temperature": [
+          79,
+          80
+        ],
+        "highTemperature": [
+          79,
+          80
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/nrg-stadium-tx/77002/hourly-weather-forecast/43039_poi?day=4&hbhhour=12&lang=en-us",
+            "http://www.accuweather.com/en/us/nrg-stadium-tx/77002/hourly-weather-forecast/43039_poi?day=3&hbhhour=12&lang=en-us"
+          ]
+        }
+      }
+    },
+    "10": {
+      "competitions": {
+        "0": {
+          "competitors": {
+            "0": {
+              "leaders": {
+                "2": {
+                  "leaders": {
+                    "0": {
+                      "displayValue": [
+                        "13 REC, 179 YDS, 2 TD",
+                        "7 REC, 111 YDS, 1 TD"
+                      ],
+                      "value": [
+                        179.0,
+                        111.0
+                      ],
+                      "athlete": {
+                        "id": [
+                          "4262921",
+                          "4429205"
+                        ],
+                        "fullName": [
+                          "Justin Jefferson",
+                          "Jordan Addison"
+                        ],
+                        "displayName": [
+                          "Justin Jefferson",
+                          "Jordan Addison"
+                        ],
+                        "shortName": [
+                          "J. Jefferson",
+                          "J. Addison"
+                        ],
+                        "links": {
+                          "0": {
+                            "href": [
+                              "https://www.espn.com/nfl/player/_/id/4262921/justin-jefferson",
+                              "https://www.espn.com/nfl/player/_/id/4429205/jordan-addison"
+                            ]
+                          }
+                        },
+                        "headshot": [
+                          "https://a.espncdn.com/i/headshots/nfl/players/full/4262921.png",
+                          "https://a.espncdn.com/i/headshots/nfl/players/full/4429205.png"
+                        ],
+                        "jersey": [
+                          "18",
+                          "3"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "leaders": {
+            "2": {
+              "leaders": {
+                "0": {
+                  "displayValue": [
+                    "13 REC, 179 YDS, 2 TD",
+                    "12 REC, 152 YDS"
+                  ],
+                  "value": [
+                    179.0,
+                    152.0
+                  ],
+                  "athlete": {
+                    "id": [
+                      "4262921",
+                      "4569603"
+                    ],
+                    "fullName": [
+                      "Justin Jefferson",
+                      "Malik Washington"
+                    ],
+                    "displayName": [
+                      "Justin Jefferson",
+                      "Malik Washington"
+                    ],
+                    "shortName": [
+                      "J. Jefferson",
+                      "M. Washington"
+                    ],
+                    "links": {
+                      "0": {
+                        "href": [
+                          "https://www.espn.com/nfl/player/_/id/4262921/justin-jefferson",
+                          "https://www.espn.com/nfl/player/_/id/4569603/malik-washington"
+                        ]
+                      }
+                    },
+                    "headshot": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4262921.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4569603.png"
+                    ],
+                    "jersey": [
+                      "18",
+                      "6"
+                    ],
+                    "team": {
+                      "id": [
+                        "16",
+                        "15"
+                      ]
+                    }
+                  },
+                  "team": {
+                    "id": [
+                      "16",
+                      "15"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $104",
+                "Tickets as low as $90"
+              ],
+              "numberAvailable": [
+                4817,
+                5508
+              ]
+            }
+          }
+        }
+      },
+      "weather": {
+        "displayValue": [
+          "Sunny",
+          "Mostly sunny"
+        ],
+        "conditionId": [
+          "1",
+          "2"
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/us-bank-stadium-mn/55415/hourly-weather-forecast/35911_poi?day=4&hbhhour=15&lang=en-us",
+            "http://www.accuweather.com/en/us/us-bank-stadium-mn/55415/hourly-weather-forecast/35911_poi?day=3&hbhhour=15&lang=en-us"
+          ]
+        }
+      }
+    },
+    "11": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $295",
+                "Tickets as low as $274"
+              ],
+              "numberAvailable": [
+                4765,
+                5376
+              ]
+            }
+          }
+        }
+      },
+      "weather": {
+        "temperature": [
+          93,
+          92
+        ],
+        "highTemperature": [
+          93,
+          92
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/allegiant-stadium-nv/89101/hourly-weather-forecast/209206_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/allegiant-stadium-nv/89101/hourly-weather-forecast/209206_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "12": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $128",
+                "Tickets as low as $115"
+              ],
+              "numberAvailable": [
+                6312,
+                6023
+              ]
+            }
+          }
+        }
+      },
+      "weather": {
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/levis-stadium-ca/95050/hourly-weather-forecast/53539_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/levis-stadium-ca/95050/hourly-weather-forecast/53539_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "13": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $169",
+                "Tickets as low as $159"
+              ],
+              "numberAvailable": [
+                3089,
+                3228
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "moneyline": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-375",
+                      "-380"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "+295",
+                      "+300"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/lumen-field-wa/98104/hourly-weather-forecast/53660_poi?day=4&hbhhour=13&lang=en-us",
+            "http://www.accuweather.com/en/us/lumen-field-wa/98104/hourly-weather-forecast/53660_poi?day=3&hbhhour=13&lang=en-us"
+          ]
+        }
+      }
+    },
+    "14": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $122",
+                "Tickets as low as $112"
+              ],
+              "numberAvailable": [
+                3033,
+                3068
+              ]
+            }
+          }
+        }
+      },
+      "weather": {
+        "displayValue": [
+          "Rain",
+          "Cloudy"
+        ],
+        "temperature": [
+          66,
+          64
+        ],
+        "highTemperature": [
+          66,
+          64
+        ],
+        "conditionId": [
+          "18",
+          "7"
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/bank-of-america-stadium-nc/28202/hourly-weather-forecast/53601_poi?day=4&hbhhour=20&lang=en-us",
+            "http://www.accuweather.com/en/us/bank-of-america-stadium-nc/28202/hourly-weather-forecast/53601_poi?day=3&hbhhour=20&lang=en-us"
+          ]
+        }
+      }
+    },
+    "15": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $93",
+                "Tickets as low as $109"
+              ],
+              "numberAvailable": [
+                2623,
+                2382
+              ]
+            }
+          },
+          "odds": {
+            "0": {
+              "moneyline": {
+                "home": {
+                  "close": {
+                    "odds": [
+                      "-142",
+                      "-135"
+                    ]
+                  }
+                },
+                "away": {
+                  "close": {
+                    "odds": [
+                      "+120",
+                      "+114"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "weather": {
+        "displayValue": [
+          "Thunderstorms",
+          "Cloudy"
+        ],
+        "temperature": [
+          80,
+          79
+        ],
+        "highTemperature": [
+          80,
+          79
+        ],
+        "conditionId": [
+          "15",
+          "7"
+        ],
+        "link": {
+          "href": [
+            "http://www.accuweather.com/en/us/caesars-superdome-la/70112/hourly-weather-forecast/19245_poi?day=5&hbhhour=19&lang=en-us",
+            "http://www.accuweather.com/en/us/caesars-superdome-la/70112/hourly-weather-forecast/19245_poi?day=4&hbhhour=19&lang=en-us"
+          ]
+        }
+      }
+    }
+  }
+}

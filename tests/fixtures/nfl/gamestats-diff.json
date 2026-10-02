@@ -1,0 +1,5929 @@
+{
+  "boxscore": {
+    "teams": {
+      "0": {
+        "statistics": {
+          "0": {
+            "displayValue": [
+              "16",
+              "19"
+            ],
+            "value": [
+              16.0,
+              19.0
+            ]
+          },
+          "1": {
+            "displayValue": [
+              "5",
+              "7"
+            ],
+            "value": [
+              5.0,
+              7.0
+            ]
+          },
+          "2": {
+            "displayValue": [
+              "7",
+              "8"
+            ],
+            "value": [
+              7.0,
+              8.0
+            ]
+          },
+          "4": {
+            "displayValue": [
+              "3-10",
+              "4-11"
+            ],
+            "value": [
+              0.3,
+              0.3636363636
+            ]
+          },
+          "6": {
+            "displayValue": [
+              "47",
+              "52"
+            ],
+            "value": [
+              47.0,
+              52.0
+            ]
+          },
+          "7": {
+            "displayValue": [
+              "204",
+              "279"
+            ]
+          },
+          "8": {
+            "displayValue": [
+              "4.3",
+              "5.4"
+            ],
+            "value": [
+              4.3404255319,
+              5.3653846154
+            ]
+          },
+          "10": {
+            "displayValue": [
+              "119",
+              "192"
+            ],
+            "value": [
+              119.0,
+              192.0
+            ]
+          },
+          "11": {
+            "displayValue": [
+              "13/26",
+              "16/29"
+            ]
+          },
+          "12": {
+            "displayValue": [
+              "4.0",
+              "5.6"
+            ],
+            "value": [
+              3.966666666666667,
+              5.647058823529412
+            ]
+          },
+          "14": {
+            "displayValue": [
+              "4-26",
+              "5-30"
+            ]
+          },
+          "15": {
+            "displayValue": [
+              "85",
+              "87"
+            ],
+            "value": [
+              85.0,
+              87.0
+            ]
+          },
+          "16": {
+            "displayValue": [
+              "17",
+              "18"
+            ],
+            "value": [
+              17.0,
+              18.0
+            ]
+          },
+          "17": {
+            "displayValue": [
+              "5.0",
+              "4.8"
+            ],
+            "value": [
+              5.0,
+              4.833
+            ]
+          },
+          "19": {
+            "displayValue": [
+              "5-35",
+              "7-45"
+            ]
+          },
+          "24": {
+            "displayValue": [
+              "24:05",
+              "28:06"
+            ],
+            "value": [
+              1445,
+              1686
+            ]
+          }
+        }
+      },
+      "1": {
+        "statistics": {
+          "0": {
+            "displayValue": [
+              "17",
+              "19"
+            ],
+            "value": [
+              17.0,
+              19.0
+            ]
+          },
+          "2": {
+            "displayValue": [
+              "5",
+              "6"
+            ],
+            "value": [
+              5.0,
+              6.0
+            ]
+          },
+          "3": {
+            "displayValue": [
+              "1",
+              "2"
+            ],
+            "value": [
+              1.0,
+              2.0
+            ]
+          },
+          "4": {
+            "displayValue": [
+              "3-6",
+              "4-7"
+            ],
+            "value": [
+              0.5,
+              0.5714285714
+            ]
+          },
+          "6": {
+            "displayValue": [
+              "44",
+              "47"
+            ],
+            "value": [
+              44.0,
+              47.0
+            ]
+          },
+          "7": {
+            "displayValue": [
+              "279",
+              "306"
+            ]
+          },
+          "8": {
+            "displayValue": [
+              "6.3",
+              "6.5"
+            ],
+            "value": [
+              6.3409090909,
+              6.5106382979
+            ]
+          },
+          "9": {
+            "displayValue": [
+              "9",
+              "10"
+            ],
+            "value": [
+              9.0,
+              10.0
+            ]
+          },
+          "10": {
+            "displayValue": [
+              "197",
+              "203"
+            ],
+            "value": [
+              197.0,
+              203.0
+            ]
+          },
+          "11": {
+            "displayValue": [
+              "17/23",
+              "18/24"
+            ]
+          },
+          "12": {
+            "displayValue": [
+              "8.6",
+              "8.1"
+            ],
+            "value": [
+              8.565217391304348,
+              8.12
+            ]
+          },
+          "14": {
+            "displayValue": [
+              "0-0",
+              "1-4"
+            ]
+          },
+          "15": {
+            "displayValue": [
+              "82",
+              "103"
+            ],
+            "value": [
+              82.0,
+              103.0
+            ]
+          },
+          "16": {
+            "displayValue": [
+              "21",
+              "22"
+            ],
+            "value": [
+              21.0,
+              22.0
+            ]
+          },
+          "17": {
+            "displayValue": [
+              "3.9",
+              "4.7"
+            ],
+            "value": [
+              3.905,
+              4.682
+            ]
+          },
+          "24": {
+            "displayValue": [
+              "21:44",
+              "23:09"
+            ],
+            "value": [
+              1304,
+              1389
+            ]
+          }
+        }
+      }
+    },
+    "players": {
+      "0": {
+        "statistics": {
+          "0": {
+            "athletes": {
+              "0": {
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "16/29"
+                    ],
+                    [
+                      1,
+                      "222"
+                    ],
+                    [
+                      2,
+                      "7.7"
+                    ],
+                    [
+                      3,
+                      "2"
+                    ],
+                    [
+                      5,
+                      "5-30"
+                    ],
+                    [
+                      6,
+                      "88.6"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      6,
+                      "63.8"
+                    ],
+                    [
+                      5,
+                      "4-26"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ],
+                    [
+                      2,
+                      "5.6"
+                    ],
+                    [
+                      1,
+                      "145"
+                    ],
+                    [
+                      0,
+                      "13/26"
+                    ]
+                  ]
+                }
+              }
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "16/29"
+                ],
+                [
+                  1,
+                  "192"
+                ],
+                [
+                  2,
+                  "7.7"
+                ],
+                [
+                  3,
+                  "2"
+                ],
+                [
+                  5,
+                  "5-30"
+                ],
+                [
+                  6,
+                  "88.6"
+                ]
+              ],
+              "$delete": [
+                [
+                  6,
+                  "63.8"
+                ],
+                [
+                  5,
+                  "4-26"
+                ],
+                [
+                  3,
+                  "1"
+                ],
+                [
+                  2,
+                  "5.6"
+                ],
+                [
+                  1,
+                  "119"
+                ],
+                [
+                  0,
+                  "13/26"
+                ]
+              ]
+            }
+          },
+          "1": {
+            "athletes": {
+              "0": {
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "16"
+                    ],
+                    [
+                      1,
+                      "88"
+                    ],
+                    [
+                      2,
+                      "5.5"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      2,
+                      "5.7"
+                    ],
+                    [
+                      1,
+                      "86"
+                    ],
+                    [
+                      0,
+                      "15"
+                    ]
+                  ]
+                }
+              }
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "18"
+                ],
+                [
+                  1,
+                  "87"
+                ],
+                [
+                  2,
+                  "4.8"
+                ]
+              ],
+              "$delete": [
+                [
+                  2,
+                  "5.0"
+                ],
+                [
+                  1,
+                  "85"
+                ],
+                [
+                  0,
+                  "17"
+                ]
+              ]
+            }
+          },
+          "2": {
+            "athletes": {
+              "2": {
+                "athlete": {
+                  "id": [
+                    "4047650",
+                    "4569987"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4047650",
+                    "s:20~l:28~a:4569987"
+                  ],
+                  "guid": [
+                    "c6727be7-1ac0-315c-437d-e281fe9a2e84",
+                    "224e4c1e-625d-b1b2-b8ea-1316942fa7ac"
+                  ],
+                  "firstName": [
+                    "DK",
+                    "Jaylen"
+                  ],
+                  "lastName": [
+                    "Metcalf",
+                    "Warren"
+                  ],
+                  "displayName": [
+                    "DK Metcalf",
+                    "Jaylen Warren"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4047650/dk-metcalf",
+                        "https://www.espn.com/nfl/player/_/id/4569987/jaylen-warren"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4047650.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4569987.png"
+                    ],
+                    "alt": [
+                      "DK Metcalf",
+                      "Jaylen Warren"
+                    ]
+                  },
+                  "jersey": [
+                    "4",
+                    "30"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "3"
+                    ],
+                    [
+                      1,
+                      "33"
+                    ],
+                    [
+                      4,
+                      "13"
+                    ],
+                    [
+                      5,
+                      "5"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "6"
+                    ],
+                    [
+                      4,
+                      "15"
+                    ],
+                    [
+                      1,
+                      "22"
+                    ],
+                    [
+                      0,
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              "3": {
+                "athlete": {
+                  "id": [
+                    "4569987",
+                    "4430802"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4569987",
+                    "s:20~l:28~a:4430802"
+                  ],
+                  "guid": [
+                    "224e4c1e-625d-b1b2-b8ea-1316942fa7ac",
+                    "cc423765-e806-35e3-ae40-863502fa6122"
+                  ],
+                  "firstName": [
+                    "Jaylen",
+                    "Darnell"
+                  ],
+                  "lastName": [
+                    "Warren",
+                    "Washington"
+                  ],
+                  "displayName": [
+                    "Jaylen Warren",
+                    "Darnell Washington"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4569987/jaylen-warren",
+                        "https://www.espn.com/nfl/player/_/id/4430802/darnell-washington"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4569987.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png"
+                    ],
+                    "alt": [
+                      "Jaylen Warren",
+                      "Darnell Washington"
+                    ]
+                  },
+                  "jersey": [
+                    "30",
+                    "80"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "3"
+                    ],
+                    [
+                      1,
+                      "27"
+                    ],
+                    [
+                      2,
+                      "9.0"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ],
+                    [
+                      4,
+                      "21"
+                    ],
+                    [
+                      5,
+                      "3"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "4"
+                    ],
+                    [
+                      4,
+                      "11"
+                    ],
+                    [
+                      3,
+                      "0"
+                    ],
+                    [
+                      2,
+                      "10.0"
+                    ],
+                    [
+                      1,
+                      "20"
+                    ],
+                    [
+                      0,
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              "$insert": [
+                [
+                  0,
+                  {
+                    "athlete": {
+                      "id": "4047650",
+                      "uid": "s:20~l:28~a:4047650",
+                      "guid": "c6727be7-1ac0-315c-437d-e281fe9a2e84",
+                      "firstName": "DK",
+                      "lastName": "Metcalf",
+                      "displayName": "DK Metcalf",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nfl/player/_/id/4047650/dk-metcalf",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4047650.png",
+                        "alt": "DK Metcalf"
+                      },
+                      "jersey": "4"
+                    },
+                    "stats": [
+                      "3",
+                      "65",
+                      "21.7",
+                      "0",
+                      "43",
+                      "7"
+                    ]
+                  }
+                ]
+              ],
+              "$delete": [
+                [
+                  6,
+                  {
+                    "athlete": {
+                      "id": "4430802",
+                      "uid": "s:20~l:28~a:4430802",
+                      "guid": "cc423765-e806-35e3-ae40-863502fa6122",
+                      "firstName": "Darnell",
+                      "lastName": "Washington",
+                      "displayName": "Darnell Washington",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nfl/player/_/id/4430802/darnell-washington",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png",
+                        "alt": "Darnell Washington"
+                      },
+                      "jersey": "80"
+                    },
+                    "stats": [
+                      "2",
+                      "6",
+                      "3.0",
+                      "0",
+                      "6",
+                      "2"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "16"
+                ],
+                [
+                  1,
+                  "222"
+                ],
+                [
+                  2,
+                  "13.9"
+                ],
+                [
+                  3,
+                  "2"
+                ],
+                [
+                  5,
+                  "28"
+                ]
+              ],
+              "$delete": [
+                [
+                  5,
+                  "25"
+                ],
+                [
+                  3,
+                  "1"
+                ],
+                [
+                  2,
+                  "11.2"
+                ],
+                [
+                  1,
+                  "145"
+                ],
+                [
+                  0,
+                  "13"
+                ]
+              ]
+            }
+          },
+          "4": {
+            "athletes": {
+              "4": {
+                "athlete": {
+                  "id": [
+                    "4820584",
+                    "3045282"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4820584",
+                    "s:20~l:28~a:3045282"
+                  ],
+                  "guid": [
+                    "28a6ba42-138c-386b-9c1e-39901938bfbe",
+                    "fa239d3e-e2c0-2e06-6856-2a52abea3f2c"
+                  ],
+                  "firstName": [
+                    "Robert",
+                    "T.J."
+                  ],
+                  "lastName": [
+                    "Spears-Jennings",
+                    "Watt"
+                  ],
+                  "displayName": [
+                    "Robert Spears-Jennings",
+                    "T.J. Watt"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4820584/robert-spears-jennings",
+                        "https://www.espn.com/nfl/player/_/id/3045282/tj-watt"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4820584.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png"
+                    ],
+                    "alt": [
+                      "Robert Spears-Jennings",
+                      "T.J. Watt"
+                    ]
+                  },
+                  "jersey": [
+                    "28",
+                    "90"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      1,
+                      "4"
+                    ],
+                    [
+                      2,
+                      "1"
+                    ],
+                    [
+                      4,
+                      "1"
+                    ],
+                    [
+                      5,
+                      "2"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "0"
+                    ],
+                    [
+                      3,
+                      "0"
+                    ],
+                    [
+                      2,
+                      "0"
+                    ],
+                    [
+                      1,
+                      "3"
+                    ]
+                  ]
+                }
+              },
+              "6": {
+                "athlete": {
+                  "id": [
+                    "3045282",
+                    "4685327"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:3045282",
+                    "s:20~l:28~a:4685327"
+                  ],
+                  "guid": [
+                    "fa239d3e-e2c0-2e06-6856-2a52abea3f2c",
+                    "c4f37108-302c-3730-b2eb-a6926cdb02bc"
+                  ],
+                  "firstName": [
+                    "T.J.",
+                    "Daylen"
+                  ],
+                  "lastName": [
+                    "Watt",
+                    "Everette"
+                  ],
+                  "displayName": [
+                    "T.J. Watt",
+                    "Daylen Everette"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/3045282/tj-watt",
+                        "https://www.espn.com/nfl/player/_/id/4685327/daylen-everette"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4685327.png"
+                    ],
+                    "alt": [
+                      "T.J. Watt",
+                      "Daylen Everette"
+                    ]
+                  },
+                  "jersey": [
+                    "90",
+                    "23"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      3,
+                      "0"
+                    ],
+                    [
+                      5,
+                      "0"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      4,
+                      "1"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ]
+                }
+              },
+              "7": {
+                "athlete": {
+                  "id": [
+                    "4685327",
+                    "4430947"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4685327",
+                    "s:20~l:28~a:4430947"
+                  ],
+                  "guid": [
+                    "c4f37108-302c-3730-b2eb-a6926cdb02bc",
+                    "719d67dc-96d8-3b44-9a9c-8ac9a3f58075"
+                  ],
+                  "firstName": [
+                    "Daylen",
+                    "Yahya"
+                  ],
+                  "lastName": [
+                    "Everette",
+                    "Black"
+                  ],
+                  "displayName": [
+                    "Daylen Everette",
+                    "Yahya Black"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4685327/daylen-everette",
+                        "https://www.espn.com/nfl/player/_/id/4430947/yahya-black"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4685327.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4430947.png"
+                    ],
+                    "alt": [
+                      "Daylen Everette",
+                      "Yahya Black"
+                    ]
+                  },
+                  "jersey": [
+                    "23",
+                    "94"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      1,
+                      "2"
+                    ],
+                    [
+                      4,
+                      "0"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      4,
+                      "1"
+                    ],
+                    [
+                      0,
+                      "3"
+                    ]
+                  ]
+                }
+              },
+              "8": {
+                "athlete": {
+                  "id": [
+                    "4430947",
+                    "3116689"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4430947",
+                    "s:20~l:28~a:3116689"
+                  ],
+                  "guid": [
+                    "719d67dc-96d8-3b44-9a9c-8ac9a3f58075",
+                    "e34a3e1f-6169-a875-d6ae-76d9417b9320"
+                  ],
+                  "firstName": [
+                    "Yahya",
+                    "Cole"
+                  ],
+                  "lastName": [
+                    "Black",
+                    "Holcomb"
+                  ],
+                  "displayName": [
+                    "Yahya Black",
+                    "Cole Holcomb"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4430947/yahya-black",
+                        "https://www.espn.com/nfl/player/_/id/3116689/cole-holcomb"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4430947.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3116689.png"
+                    ],
+                    "alt": [
+                      "Yahya Black",
+                      "Cole Holcomb"
+                    ]
+                  },
+                  "jersey": [
+                    "94",
+                    "55"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      1,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      1,
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              "10": {
+                "athlete": {
+                  "id": [
+                    "4429164",
+                    "4426694"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4429164",
+                    "s:20~l:28~a:4426694"
+                  ],
+                  "guid": [
+                    "b5a6a0e4-88c9-3a7f-ae1c-8c7ecb944815",
+                    "1b33cedc-29a8-f9f6-53dc-05a3d0ebcc07"
+                  ],
+                  "firstName": [
+                    "Nick",
+                    "Keeanu"
+                  ],
+                  "lastName": [
+                    "Herbig",
+                    "Benton"
+                  ],
+                  "displayName": [
+                    "Nick Herbig",
+                    "Keeanu Benton"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4429164/nick-herbig",
+                        "https://www.espn.com/nfl/player/_/id/4426694/keeanu-benton"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4429164.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4426694.png"
+                    ],
+                    "alt": [
+                      "Nick Herbig",
+                      "Keeanu Benton"
+                    ]
+                  },
+                  "jersey": [
+                    "51",
+                    "95"
+                  ]
+                }
+              },
+              "11": {
+                "athlete": {
+                  "id": [
+                    "3047495",
+                    "4429164"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:3047495",
+                    "s:20~l:28~a:4429164"
+                  ],
+                  "guid": [
+                    "23ac2df6-b423-cfe9-5527-7a09058b5b4b",
+                    "b5a6a0e4-88c9-3a7f-ae1c-8c7ecb944815"
+                  ],
+                  "firstName": [
+                    "Sebastian",
+                    "Nick"
+                  ],
+                  "lastName": [
+                    "Joseph-Day",
+                    "Herbig"
+                  ],
+                  "displayName": [
+                    "Sebastian Joseph-Day",
+                    "Nick Herbig"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/3047495/sebastian-joseph-day",
+                        "https://www.espn.com/nfl/player/_/id/4429164/nick-herbig"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3047495.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4429164.png"
+                    ],
+                    "alt": [
+                      "Sebastian Joseph-Day",
+                      "Nick Herbig"
+                    ]
+                  },
+                  "jersey": [
+                    "69",
+                    "51"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      1,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      1,
+                      "0"
+                    ]
+                  ]
+                }
+              },
+              "12": {
+                "athlete": {
+                  "id": [
+                    "3116689",
+                    "3047495"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:3116689",
+                    "s:20~l:28~a:3047495"
+                  ],
+                  "guid": [
+                    "e34a3e1f-6169-a875-d6ae-76d9417b9320",
+                    "23ac2df6-b423-cfe9-5527-7a09058b5b4b"
+                  ],
+                  "firstName": [
+                    "Cole",
+                    "Sebastian"
+                  ],
+                  "lastName": [
+                    "Holcomb",
+                    "Joseph-Day"
+                  ],
+                  "displayName": [
+                    "Cole Holcomb",
+                    "Sebastian Joseph-Day"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/3116689/cole-holcomb",
+                        "https://www.espn.com/nfl/player/_/id/3047495/sebastian-joseph-day"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3116689.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3047495.png"
+                    ],
+                    "alt": [
+                      "Cole Holcomb",
+                      "Sebastian Joseph-Day"
+                    ]
+                  },
+                  "jersey": [
+                    "55",
+                    "69"
+                  ]
+                }
+              },
+              "$insert": [
+                [
+                  1,
+                  {
+                    "athlete": {
+                      "id": "4820584",
+                      "uid": "s:20~l:28~a:4820584",
+                      "guid": "28a6ba42-138c-386b-9c1e-39901938bfbe",
+                      "firstName": "Robert",
+                      "lastName": "Spears-Jennings",
+                      "displayName": "Robert Spears-Jennings",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nfl/player/_/id/4820584/robert-spears-jennings",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4820584.png",
+                        "alt": "Robert Spears-Jennings"
+                      },
+                      "jersey": "28"
+                    },
+                    "stats": [
+                      "5",
+                      "4",
+                      "0",
+                      "0",
+                      "2",
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              ],
+              "$delete": [
+                [
+                  18,
+                  {
+                    "athlete": {
+                      "id": "4426694",
+                      "uid": "s:20~l:28~a:4426694",
+                      "guid": "1b33cedc-29a8-f9f6-53dc-05a3d0ebcc07",
+                      "firstName": "Keeanu",
+                      "lastName": "Benton",
+                      "displayName": "Keeanu Benton",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nfl/player/_/id/4426694/keeanu-benton",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4426694.png",
+                        "alt": "Keeanu Benton"
+                      },
+                      "jersey": "95"
+                    },
+                    "stats": [
+                      "1",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "54"
+                ],
+                [
+                  1,
+                  "33"
+                ],
+                [
+                  2,
+                  "1"
+                ],
+                [
+                  4,
+                  "7"
+                ],
+                [
+                  5,
+                  "4"
+                ]
+              ],
+              "$delete": [
+                [
+                  4,
+                  "7"
+                ],
+                [
+                  3,
+                  "2"
+                ],
+                [
+                  2,
+                  "0"
+                ],
+                [
+                  1,
+                  "29"
+                ],
+                [
+                  0,
+                  "50"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "statistics": {
+          "0": {
+            "athletes": {
+              "0": {
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "18/24"
+                    ],
+                    [
+                      1,
+                      "207"
+                    ],
+                    [
+                      5,
+                      "1-4"
+                    ],
+                    [
+                      6,
+                      "97.0"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      6,
+                      "95.7"
+                    ],
+                    [
+                      5,
+                      "0-0"
+                    ],
+                    [
+                      1,
+                      "197"
+                    ],
+                    [
+                      0,
+                      "17/23"
+                    ]
+                  ]
+                }
+              }
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "18/24"
+                ],
+                [
+                  1,
+                  "203"
+                ],
+                [
+                  5,
+                  "1-4"
+                ],
+                [
+                  6,
+                  "97.0"
+                ]
+              ],
+              "$delete": [
+                [
+                  6,
+                  "95.7"
+                ],
+                [
+                  5,
+                  "0-0"
+                ],
+                [
+                  1,
+                  "197"
+                ],
+                [
+                  0,
+                  "17/23"
+                ]
+              ]
+            }
+          },
+          "1": {
+            "athletes": {
+              "2": {
+                "athlete": {
+                  "id": [
+                    "4601080",
+                    "3122840"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4601080",
+                    "s:20~l:28~a:3122840"
+                  ],
+                  "guid": [
+                    "7065be65-729f-30dc-891c-97c90744eaa9",
+                    "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20"
+                  ],
+                  "firstName": [
+                    "Raheim",
+                    "Deshaun"
+                  ],
+                  "lastName": [
+                    "Sanders",
+                    "Watson"
+                  ],
+                  "displayName": [
+                    "Raheim Sanders",
+                    "Deshaun Watson"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4601080/raheim-sanders",
+                        "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4601080.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png"
+                    ],
+                    "alt": [
+                      "Raheim Sanders",
+                      "Deshaun Watson"
+                    ]
+                  },
+                  "jersey": [
+                    "23",
+                    "4"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "4"
+                    ],
+                    [
+                      1,
+                      "15"
+                    ],
+                    [
+                      2,
+                      "3.8"
+                    ],
+                    [
+                      4,
+                      "21"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      4,
+                      "6"
+                    ],
+                    [
+                      2,
+                      "4.5"
+                    ],
+                    [
+                      1,
+                      "9"
+                    ],
+                    [
+                      0,
+                      "2"
+                    ]
+                  ]
+                }
+              },
+              "3": {
+                "athlete": {
+                  "id": [
+                    "3122840",
+                    "4601080"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:3122840",
+                    "s:20~l:28~a:4601080"
+                  ],
+                  "guid": [
+                    "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+                    "7065be65-729f-30dc-891c-97c90744eaa9"
+                  ],
+                  "firstName": [
+                    "Deshaun",
+                    "Raheim"
+                  ],
+                  "lastName": [
+                    "Watson",
+                    "Sanders"
+                  ],
+                  "displayName": [
+                    "Deshaun Watson",
+                    "Raheim Sanders"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson",
+                        "https://www.espn.com/nfl/player/_/id/4601080/raheim-sanders"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4601080.png"
+                    ],
+                    "alt": [
+                      "Deshaun Watson",
+                      "Raheim Sanders"
+                    ]
+                  },
+                  "jersey": [
+                    "4",
+                    "23"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "2"
+                    ],
+                    [
+                      1,
+                      "9"
+                    ],
+                    [
+                      2,
+                      "4.5"
+                    ],
+                    [
+                      4,
+                      "6"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      4,
+                      "7"
+                    ],
+                    [
+                      2,
+                      "-2.0"
+                    ],
+                    [
+                      1,
+                      "-6"
+                    ],
+                    [
+                      0,
+                      "3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "22"
+                ],
+                [
+                  1,
+                  "103"
+                ],
+                [
+                  2,
+                  "4.7"
+                ]
+              ],
+              "$delete": [
+                [
+                  2,
+                  "3.9"
+                ],
+                [
+                  1,
+                  "82"
+                ],
+                [
+                  0,
+                  "21"
+                ]
+              ]
+            }
+          },
+          "2": {
+            "athletes": {
+              "2": {
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "5"
+                    ],
+                    [
+                      1,
+                      "42"
+                    ],
+                    [
+                      2,
+                      "8.4"
+                    ],
+                    [
+                      5,
+                      "6"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "5"
+                    ],
+                    [
+                      2,
+                      "8.0"
+                    ],
+                    [
+                      1,
+                      "32"
+                    ],
+                    [
+                      0,
+                      "4"
+                    ]
+                  ]
+                }
+              }
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "18"
+                ],
+                [
+                  1,
+                  "207"
+                ],
+                [
+                  2,
+                  "11.5"
+                ],
+                [
+                  5,
+                  "24"
+                ]
+              ],
+              "$delete": [
+                [
+                  5,
+                  "23"
+                ],
+                [
+                  2,
+                  "11.6"
+                ],
+                [
+                  1,
+                  "197"
+                ],
+                [
+                  0,
+                  "17"
+                ]
+              ]
+            }
+          },
+          "4": {
+            "athletes": {
+              "0": {
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "8"
+                    ],
+                    [
+                      1,
+                      "3"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      1,
+                      "2"
+                    ],
+                    [
+                      0,
+                      "7"
+                    ]
+                  ]
+                }
+              },
+              "1": {
+                "athlete": {
+                  "id": [
+                    "4379397",
+                    "4242208"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4379397",
+                    "s:20~l:28~a:4242208"
+                  ],
+                  "guid": [
+                    "5235f9a5-e8e2-d876-2ed4-83deb390b1b3",
+                    "a779bb68-fefd-f56b-6f64-bad23a1063d7"
+                  ],
+                  "firstName": [
+                    "Tyson",
+                    "Grant"
+                  ],
+                  "lastName": [
+                    "Campbell",
+                    "Delpit"
+                  ],
+                  "displayName": [
+                    "Tyson Campbell",
+                    "Grant Delpit"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4379397/tyson-campbell",
+                        "https://www.espn.com/nfl/player/_/id/4242208/grant-delpit"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4379397.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4242208.png"
+                    ],
+                    "alt": [
+                      "Tyson Campbell",
+                      "Grant Delpit"
+                    ]
+                  },
+                  "jersey": [
+                    "7",
+                    "9"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "6"
+                    ],
+                    [
+                      4,
+                      "0"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      4,
+                      "1"
+                    ],
+                    [
+                      0,
+                      "5"
+                    ]
+                  ]
+                }
+              },
+              "2": {
+                "athlete": {
+                  "id": [
+                    "4242208",
+                    "4379397"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4242208",
+                    "s:20~l:28~a:4379397"
+                  ],
+                  "guid": [
+                    "a779bb68-fefd-f56b-6f64-bad23a1063d7",
+                    "5235f9a5-e8e2-d876-2ed4-83deb390b1b3"
+                  ],
+                  "firstName": [
+                    "Grant",
+                    "Tyson"
+                  ],
+                  "lastName": [
+                    "Delpit",
+                    "Campbell"
+                  ],
+                  "displayName": [
+                    "Grant Delpit",
+                    "Tyson Campbell"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4242208/grant-delpit",
+                        "https://www.espn.com/nfl/player/_/id/4379397/tyson-campbell"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4242208.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4379397.png"
+                    ],
+                    "alt": [
+                      "Grant Delpit",
+                      "Tyson Campbell"
+                    ]
+                  },
+                  "jersey": [
+                    "9",
+                    "7"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      1,
+                      "4"
+                    ],
+                    [
+                      4,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      2,
+                      "0"
+                    ],
+                    [
+                      1,
+                      "3"
+                    ]
+                  ]
+                }
+              },
+              "8": {
+                "stats": {
+                  "$insert": [
+                    [
+                      5,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "0"
+                    ]
+                  ]
+                }
+              },
+              "10": {
+                "athlete": {
+                  "id": [
+                    "4578085",
+                    "4567242"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4578085",
+                    "s:20~l:28~a:4567242"
+                  ],
+                  "guid": [
+                    "766e5e7b-7a10-7546-f027-91f35983a982",
+                    "030235b2-19ec-d391-8cec-490cc45098fd"
+                  ],
+                  "firstName": [
+                    "Jared",
+                    "Sam"
+                  ],
+                  "lastName": [
+                    "Verse",
+                    "Williams"
+                  ],
+                  "displayName": [
+                    "Jared Verse",
+                    "Sam Williams"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4578085/jared-verse",
+                        "https://www.espn.com/nfl/player/_/id/4567242/sam-williams"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4578085.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4567242.png"
+                    ],
+                    "alt": [
+                      "Jared Verse",
+                      "Sam Williams"
+                    ]
+                  },
+                  "jersey": [
+                    "8",
+                    "54"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      3,
+                      "1"
+                    ],
+                    [
+                      4,
+                      "1"
+                    ],
+                    [
+                      5,
+                      "2"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "0"
+                    ],
+                    [
+                      4,
+                      "0"
+                    ],
+                    [
+                      2,
+                      "0"
+                    ]
+                  ]
+                }
+              },
+              "11": {
+                "athlete": {
+                  "id": [
+                    "4686027",
+                    "4578085"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4686027",
+                    "s:20~l:28~a:4578085"
+                  ],
+                  "guid": [
+                    "1f250052-307a-30d5-a62b-0a0ffe844acd",
+                    "766e5e7b-7a10-7546-f027-91f35983a982"
+                  ],
+                  "firstName": [
+                    "Donovan",
+                    "Jared"
+                  ],
+                  "lastName": [
+                    "McMillon",
+                    "Verse"
+                  ],
+                  "displayName": [
+                    "Donovan McMillon",
+                    "Jared Verse"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4686027/donovan-mcmillon",
+                        "https://www.espn.com/nfl/player/_/id/4578085/jared-verse"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4686027.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4578085.png"
+                    ],
+                    "alt": [
+                      "Donovan McMillon",
+                      "Jared Verse"
+                    ]
+                  },
+                  "jersey": [
+                    "31",
+                    "8"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      2,
+                      "0"
+                    ]
+                  ]
+                }
+              },
+              "12": {
+                "athlete": {
+                  "id": [
+                    "4600415",
+                    "4686027"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4600415",
+                    "s:20~l:28~a:4686027"
+                  ],
+                  "guid": [
+                    "06ef637c-936e-33bf-b601-913d43d221ce",
+                    "1f250052-307a-30d5-a62b-0a0ffe844acd"
+                  ],
+                  "firstName": [
+                    "Mike",
+                    "Donovan"
+                  ],
+                  "lastName": [
+                    "Hall Jr.",
+                    "McMillon"
+                  ],
+                  "displayName": [
+                    "Mike Hall Jr.",
+                    "Donovan McMillon"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4600415/mike-hall-jr",
+                        "https://www.espn.com/nfl/player/_/id/4686027/donovan-mcmillon"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4600415.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4686027.png"
+                    ],
+                    "alt": [
+                      "Mike Hall Jr.",
+                      "Donovan McMillon"
+                    ]
+                  },
+                  "jersey": [
+                    "51",
+                    "31"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "2"
+                    ],
+                    [
+                      3,
+                      "0"
+                    ],
+                    [
+                      4,
+                      "0"
+                    ],
+                    [
+                      5,
+                      "0"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "1"
+                    ],
+                    [
+                      2,
+                      "1"
+                    ],
+                    [
+                      1,
+                      "1"
+                    ],
+                    [
+                      0,
+                      "1"
+                    ]
+                  ]
+                }
+              },
+              "13": {
+                "athlete": {
+                  "id": [
+                    "4362018",
+                    "4695783"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4362018",
+                    "s:20~l:28~a:4695783"
+                  ],
+                  "guid": [
+                    "f183a787-3a2d-48c3-9e68-c2c11b8be162",
+                    "e8e65c70-6780-3165-a4c7-bf12252b4351"
+                  ],
+                  "firstName": [
+                    "Blake",
+                    "Myles"
+                  ],
+                  "lastName": [
+                    "Whiteheart",
+                    "Harden"
+                  ],
+                  "displayName": [
+                    "Blake Whiteheart",
+                    "Myles Harden"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4362018/blake-whiteheart",
+                        "https://www.espn.com/nfl/player/_/id/4695783/myles-harden"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4362018.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4695783.png"
+                    ],
+                    "alt": [
+                      "Blake Whiteheart",
+                      "Myles Harden"
+                    ]
+                  },
+                  "jersey": [
+                    "86",
+                    "26"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "2"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      0,
+                      "1"
+                    ]
+                  ]
+                }
+              },
+              "14": {
+                "athlete": {
+                  "id": [
+                    "4613104",
+                    "4600415"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4613104",
+                    "s:20~l:28~a:4600415"
+                  ],
+                  "guid": [
+                    "a63d2bd9-8318-332e-93d4-4e3f012161f5",
+                    "06ef637c-936e-33bf-b601-913d43d221ce"
+                  ],
+                  "firstName": [
+                    "Malachi",
+                    "Mike"
+                  ],
+                  "lastName": [
+                    "Corley",
+                    "Hall Jr."
+                  ],
+                  "displayName": [
+                    "Malachi Corley",
+                    "Mike Hall Jr."
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4613104/malachi-corley",
+                        "https://www.espn.com/nfl/player/_/id/4600415/mike-hall-jr"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4613104.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4600415.png"
+                    ],
+                    "alt": [
+                      "Malachi Corley",
+                      "Mike Hall Jr."
+                    ]
+                  },
+                  "jersey": [
+                    "11",
+                    "51"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      2,
+                      "1"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ],
+                    [
+                      5,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      4,
+                      "0"
+                    ],
+                    [
+                      3,
+                      "0"
+                    ],
+                    [
+                      2,
+                      "0"
+                    ]
+                  ]
+                }
+              },
+              "15": {
+                "athlete": {
+                  "id": [
+                    "4832800",
+                    "4362018"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4832800",
+                    "s:20~l:28~a:4362018"
+                  ],
+                  "guid": [
+                    "1cb83812-2715-3ded-bb86-4c276fc0060c",
+                    "f183a787-3a2d-48c3-9e68-c2c11b8be162"
+                  ],
+                  "firstName": [
+                    "Denzel",
+                    "Blake"
+                  ],
+                  "lastName": [
+                    "Boston",
+                    "Whiteheart"
+                  ],
+                  "displayName": [
+                    "Denzel Boston",
+                    "Blake Whiteheart"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston",
+                        "https://www.espn.com/nfl/player/_/id/4362018/blake-whiteheart"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4832800.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4362018.png"
+                    ],
+                    "alt": [
+                      "Denzel Boston",
+                      "Blake Whiteheart"
+                    ]
+                  },
+                  "jersey": [
+                    "12",
+                    "86"
+                  ]
+                }
+              },
+              "16": {
+                "athlete": {
+                  "id": [
+                    "5085888",
+                    "4613104"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:5085888",
+                    "s:20~l:28~a:4613104"
+                  ],
+                  "guid": [
+                    "ff811ebc-2005-32cc-a69a-a133f34e00be",
+                    "a63d2bd9-8318-332e-93d4-4e3f012161f5"
+                  ],
+                  "firstName": [
+                    "Easton",
+                    "Malachi"
+                  ],
+                  "lastName": [
+                    "Mascarenas-Arnold",
+                    "Corley"
+                  ],
+                  "displayName": [
+                    "Easton Mascarenas-Arnold",
+                    "Malachi Corley"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/5085888/easton-mascarenas-arnold",
+                        "https://www.espn.com/nfl/player/_/id/4613104/malachi-corley"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/5085888.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4613104.png"
+                    ],
+                    "alt": [
+                      "Easton Mascarenas-Arnold",
+                      "Malachi Corley"
+                    ]
+                  },
+                  "jersey": [
+                    "42",
+                    "11"
+                  ]
+                }
+              },
+              "17": {
+                "athlete": {
+                  "id": [
+                    "4035505",
+                    "4832800"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4035505",
+                    "s:20~l:28~a:4832800"
+                  ],
+                  "guid": [
+                    "f95868cf-b161-276f-2bb1-ef19556b718b",
+                    "1cb83812-2715-3ded-bb86-4c276fc0060c"
+                  ],
+                  "firstName": [
+                    "Daniel",
+                    "Denzel"
+                  ],
+                  "lastName": [
+                    "Thomas",
+                    "Boston"
+                  ],
+                  "displayName": [
+                    "Daniel Thomas",
+                    "Denzel Boston"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4035505/daniel-thomas",
+                        "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4035505.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4832800.png"
+                    ],
+                    "alt": [
+                      "Daniel Thomas",
+                      "Denzel Boston"
+                    ]
+                  },
+                  "jersey": [
+                    "24",
+                    "12"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      1,
+                      "1"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      1,
+                      "0"
+                    ]
+                  ]
+                }
+              },
+              "18": {
+                "athlete": {
+                  "id": [
+                    "4567242",
+                    "5085888"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4567242",
+                    "s:20~l:28~a:5085888"
+                  ],
+                  "guid": [
+                    "030235b2-19ec-d391-8cec-490cc45098fd",
+                    "ff811ebc-2005-32cc-a69a-a133f34e00be"
+                  ],
+                  "firstName": [
+                    "Sam",
+                    "Easton"
+                  ],
+                  "lastName": [
+                    "Williams",
+                    "Mascarenas-Arnold"
+                  ],
+                  "displayName": [
+                    "Sam Williams",
+                    "Easton Mascarenas-Arnold"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4567242/sam-williams",
+                        "https://www.espn.com/nfl/player/_/id/5085888/easton-mascarenas-arnold"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4567242.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/5085888.png"
+                    ],
+                    "alt": [
+                      "Sam Williams",
+                      "Easton Mascarenas-Arnold"
+                    ]
+                  },
+                  "jersey": [
+                    "54",
+                    "42"
+                  ]
+                },
+                "stats": {
+                  "$insert": [
+                    [
+                      0,
+                      "1"
+                    ],
+                    [
+                      5,
+                      "0"
+                    ]
+                  ],
+                  "$delete": [
+                    [
+                      5,
+                      "1"
+                    ],
+                    [
+                      4,
+                      "1"
+                    ]
+                  ]
+                }
+              },
+              "19": {
+                "athlete": {
+                  "id": [
+                    "4695783",
+                    "4035505"
+                  ],
+                  "uid": [
+                    "s:20~l:28~a:4695783",
+                    "s:20~l:28~a:4035505"
+                  ],
+                  "guid": [
+                    "e8e65c70-6780-3165-a4c7-bf12252b4351",
+                    "f95868cf-b161-276f-2bb1-ef19556b718b"
+                  ],
+                  "firstName": [
+                    "Myles",
+                    "Daniel"
+                  ],
+                  "lastName": [
+                    "Harden",
+                    "Thomas"
+                  ],
+                  "displayName": [
+                    "Myles Harden",
+                    "Daniel Thomas"
+                  ],
+                  "links": {
+                    "0": {
+                      "href": [
+                        "https://www.espn.com/nfl/player/_/id/4695783/myles-harden",
+                        "https://www.espn.com/nfl/player/_/id/4035505/daniel-thomas"
+                      ]
+                    }
+                  },
+                  "headshot": {
+                    "href": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4695783.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/4035505.png"
+                    ],
+                    "alt": [
+                      "Myles Harden",
+                      "Daniel Thomas"
+                    ]
+                  },
+                  "jersey": [
+                    "26",
+                    "24"
+                  ]
+                }
+              }
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "59"
+                ],
+                [
+                  1,
+                  "29"
+                ],
+                [
+                  2,
+                  "5"
+                ],
+                [
+                  3,
+                  "7"
+                ],
+                [
+                  5,
+                  "10"
+                ]
+              ],
+              "$delete": [
+                [
+                  5,
+                  "8"
+                ],
+                [
+                  3,
+                  "6"
+                ],
+                [
+                  2,
+                  "4"
+                ],
+                [
+                  1,
+                  "25"
+                ],
+                [
+                  0,
+                  "55"
+                ]
+              ]
+            }
+          },
+          "6": {
+            "athletes": {
+              "$insert": [
+                [
+                  1,
+                  {
+                    "athlete": {
+                      "id": "4613104",
+                      "uid": "s:20~l:28~a:4613104",
+                      "guid": "a63d2bd9-8318-332e-93d4-4e3f012161f5",
+                      "firstName": "Malachi",
+                      "lastName": "Corley",
+                      "displayName": "Malachi Corley",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nfl/player/_/id/4613104/malachi-corley",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4613104.png",
+                        "alt": "Malachi Corley"
+                      },
+                      "jersey": "11"
+                    },
+                    "stats": [
+                      "1",
+                      "33",
+                      "33.0",
+                      "33",
+                      "0"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "totals": {
+              "$insert": [
+                [
+                  0,
+                  "3"
+                ],
+                [
+                  1,
+                  "73"
+                ],
+                [
+                  2,
+                  "24.3"
+                ],
+                [
+                  3,
+                  "33"
+                ]
+              ],
+              "$delete": [
+                [
+                  3,
+                  "24"
+                ],
+                [
+                  2,
+                  "20.0"
+                ],
+                [
+                  1,
+                  "40"
+                ],
+                [
+                  0,
+                  "2"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "drives": {
+    "current": {
+      "id": [
+        "40187296418",
+        "40187296419"
+      ],
+      "description": [
+        "1 play, 7 yards, 0:00",
+        "3 plays, 32 yards, 1:25"
+      ],
+      "team": {
+        "id": [
+          "23",
+          "5"
+        ],
+        "name": [
+          "Steelers",
+          "Browns"
+        ],
+        "abbreviation": [
+          "PIT",
+          "CLE"
+        ],
+        "displayName": [
+          "Pittsburgh Steelers",
+          "Cleveland Browns"
+        ],
+        "shortDisplayName": [
+          "Steelers",
+          "Browns"
+        ],
+        "logos": {
+          "0": {
+            "href": [
+              "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+              "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+            ],
+            "lastUpdated": [
+              "2024-06-25T18:56Z",
+              "2024-06-25T18:47Z"
+            ]
+          },
+          "1": {
+            "href": [
+              "https://a.espncdn.com/i/teamlogos/nfl/500-dark/pit.png",
+              "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png"
+            ],
+            "lastUpdated": [
+              "2024-06-25T18:56Z",
+              "2024-06-25T18:47Z"
+            ]
+          },
+          "2": {
+            "href": [
+              "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+              "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png"
+            ],
+            "lastUpdated": [
+              "2024-06-25T18:56Z",
+              "2024-06-25T18:47Z"
+            ]
+          },
+          "3": {
+            "href": [
+              "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/pit.png",
+              "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png"
+            ],
+            "lastUpdated": [
+              "2024-06-25T18:56Z",
+              "2024-06-25T18:47Z"
+            ]
+          },
+          "4": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/grayscale.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/grayscale.png"
+            ],
+            "lastUpdated": [
+              "2026-03-31T12:53Z",
+              "2026-03-30T20:28Z"
+            ]
+          },
+          "5": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_white_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_white_color.png"
+            ]
+          },
+          "6": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_black_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_black_color.png"
+            ]
+          },
+          "7": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_primary_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_primary_color.png"
+            ]
+          },
+          "8": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_secondary_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_secondary_color.png"
+            ]
+          },
+          "9": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_black.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_black.png"
+            ]
+          },
+          "10": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_white.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_white.png"
+            ]
+          },
+          "11": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_white_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_white_color.png"
+            ]
+          },
+          "12": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_black_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_black_color.png"
+            ]
+          },
+          "13": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_primary_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_primary_color.png"
+            ]
+          },
+          "14": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_secondary_color.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_secondary_color.png"
+            ]
+          },
+          "15": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_black.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_black.png"
+            ]
+          },
+          "16": {
+            "href": [
+              "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_white.png",
+              "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_white.png"
+            ]
+          }
+        }
+      },
+      "start": {
+        "clock": {
+          "displayValue": [
+            "14:11",
+            "10:10"
+          ]
+        },
+        "yardLine": [
+          77,
+          34
+        ],
+        "text": [
+          "PIT 23",
+          "CLE 34"
+        ]
+      },
+      "timeElapsed": {
+        "displayValue": [
+          "0:00",
+          "1:25"
+        ]
+      },
+      "yards": [
+        7,
+        32
+      ],
+      "offensivePlays": [
+        1,
+        3
+      ],
+      "plays": {
+        "3": {
+          "id": [
+            "4018729643359",
+            "4018729643669"
+          ],
+          "sequenceNumber": [
+            "335900",
+            "366900"
+          ],
+          "text": [
+            "(Shotgun) J.Warren right guard to PIT 30 for 7 yards (I.McGuire; E.McNeil-Warren).",
+            " (Shotgun) D.Watson scrambles left end to PIT 39 for 21 yards (R.Spears-Jennings).\nPENALTY on PIT-A.Samuel, Defensive Holding, 5 yards, enforced at PIT 39."
+          ],
+          "awayScore": [
+            10,
+            16
+          ],
+          "clock": {
+            "displayValue": [
+              "14:11",
+              "8:45"
+            ]
+          },
+          "modified": [
+            "2026-10-02T02:51Z",
+            "2026-10-02T03:02Z"
+          ],
+          "participants": {
+            "0": {
+              "athlete": {
+                "id": [
+                  "4569987",
+                  "3122840"
+                ],
+                "uid": [
+                  "s:20~l:28~a:4569987",
+                  "s:20~l:28~a:3122840"
+                ],
+                "guid": [
+                  "224e4c1e-625d-b1b2-b8ea-1316942fa7ac",
+                  "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20"
+                ],
+                "lastName": [
+                  "Warren",
+                  "Watson"
+                ],
+                "fullName": [
+                  "Jaylen Warren",
+                  "Deshaun Watson"
+                ],
+                "displayName": [
+                  "Jaylen Warren",
+                  "Deshaun Watson"
+                ],
+                "shortName": [
+                  "J. Warren",
+                  "D. Watson"
+                ],
+                "links": {
+                  "0": {
+                    "href": [
+                      "https://www.espn.com/nfl/player/_/id/4569987/jaylen-warren",
+                      "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson"
+                    ]
+                  }
+                },
+                "headshot": {
+                  "href": [
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4569987.png",
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png"
+                  ],
+                  "alt": [
+                    "Jaylen Warren",
+                    "Deshaun Watson"
+                  ]
+                },
+                "jersey": [
+                  "30",
+                  "4"
+                ],
+                "position": {
+                  "name": [
+                    "Running Back",
+                    "Quarterback"
+                  ],
+                  "displayName": [
+                    "Running Back",
+                    "Quarterback"
+                  ],
+                  "abbreviation": [
+                    "RB",
+                    "QB"
+                  ]
+                },
+                "team": {
+                  "abbreviation": [
+                    "PIT",
+                    "CLE"
+                  ]
+                },
+                "collegeAthlete": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4569987?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/3122840?lang=en&region=us"
+                  ]
+                }
+              },
+              "playStatistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/participants/4569987/statistics/0?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/participants/3122840/statistics/0?lang=en&region=us"
+                ]
+              }
+            },
+            "1": {
+              "athlete": {
+                "id": [
+                  "4427963",
+                  "4820584"
+                ],
+                "uid": [
+                  "s:20~l:28~a:4427963",
+                  "s:20~l:28~a:4820584"
+                ],
+                "guid": [
+                  "b300b6e5-47a7-5f58-c938-3795674da9d0",
+                  "28a6ba42-138c-386b-9c1e-39901938bfbe"
+                ],
+                "lastName": [
+                  "McGuire",
+                  "Spears-Jennings"
+                ],
+                "fullName": [
+                  "Isaiah McGuire",
+                  "Robert Spears-Jennings"
+                ],
+                "displayName": [
+                  "Isaiah McGuire",
+                  "Robert Spears-Jennings"
+                ],
+                "shortName": [
+                  "I. McGuire",
+                  "R. Spears-Jennings"
+                ],
+                "links": {
+                  "0": {
+                    "href": [
+                      "https://www.espn.com/nfl/player/_/id/4427963/isaiah-mcguire",
+                      "https://www.espn.com/nfl/player/_/id/4820584/robert-spears-jennings"
+                    ]
+                  }
+                },
+                "headshot": {
+                  "href": [
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4427963.png",
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4820584.png"
+                  ],
+                  "alt": [
+                    "Isaiah McGuire",
+                    "Robert Spears-Jennings"
+                  ]
+                },
+                "jersey": [
+                  "57",
+                  "28"
+                ],
+                "position": {
+                  "name": [
+                    "Defensive End",
+                    "Safety"
+                  ],
+                  "displayName": [
+                    "Defensive End",
+                    "Safety"
+                  ],
+                  "abbreviation": [
+                    "DE",
+                    "S"
+                  ]
+                },
+                "team": {
+                  "abbreviation": [
+                    "CLE",
+                    "PIT"
+                  ]
+                },
+                "collegeAthlete": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4427963?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4820584?lang=en&region=us"
+                  ]
+                }
+              },
+              "playStatistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/participants/4427963/statistics/0?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/participants/4820584/statistics/0?lang=en&region=us"
+                ]
+              },
+              "type": [
+                "assistedBy",
+                "tackler"
+              ]
+            },
+            "2": {
+              "athlete": {
+                "id": [
+                  "4837186",
+                  "4363034"
+                ],
+                "uid": [
+                  "s:20~l:28~a:4837186",
+                  "s:20~l:28~a:4363034"
+                ],
+                "guid": [
+                  "4f7f3680-fcb2-3a1f-a474-c578525bef08",
+                  "d3e870a4-6ef6-23a2-d633-1ed041ea905e"
+                ],
+                "lastName": [
+                  "McNeil-Warren",
+                  "Samuel Jr."
+                ],
+                "fullName": [
+                  "Emmanuel McNeil-Warren",
+                  "Asante Samuel Jr."
+                ],
+                "displayName": [
+                  "Emmanuel McNeil-Warren",
+                  "Asante Samuel Jr."
+                ],
+                "shortName": [
+                  "E. McNeil-Warren",
+                  "A. Samuel Jr."
+                ],
+                "links": {
+                  "0": {
+                    "href": [
+                      "https://www.espn.com/nfl/player/_/id/4837186/emmanuel-mcneil-warren",
+                      "https://www.espn.com/nfl/player/_/id/4363034/asante-samuel-jr"
+                    ]
+                  }
+                },
+                "headshot": {
+                  "href": [
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4837186.png",
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4363034.png"
+                  ],
+                  "alt": [
+                    "Emmanuel McNeil-Warren",
+                    "Asante Samuel Jr."
+                  ]
+                },
+                "jersey": [
+                  "28",
+                  "22"
+                ],
+                "position": {
+                  "name": [
+                    "Safety",
+                    "Cornerback"
+                  ],
+                  "displayName": [
+                    "Safety",
+                    "Cornerback"
+                  ],
+                  "abbreviation": [
+                    "S",
+                    "CB"
+                  ]
+                },
+                "team": {
+                  "abbreviation": [
+                    "CLE",
+                    "PIT"
+                  ]
+                },
+                "collegeAthlete": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4837186?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4363034?lang=en&region=us"
+                  ]
+                }
+              },
+              "playStatistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/participants/4837186/statistics/0?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/participants/4363034/statistics/0?lang=en&region=us"
+                ]
+              },
+              "type": [
+                "assistedBy",
+                "penalized"
+              ]
+            }
+          },
+          "wallclock": [
+            "2026-10-02T02:50:14Z",
+            "2026-10-02T03:01:37Z"
+          ],
+          "teamParticipants": {
+            "0": {
+              "team": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                ]
+              },
+              "id": [
+                "23",
+                "5"
+              ],
+              "statistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/23/statistics/1?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/5/statistics/1?lang=en&region=us"
+                ]
+              },
+              "playStatistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/23/statistics/0?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/5/statistics/0?lang=en&region=us"
+                ]
+              }
+            },
+            "1": {
+              "team": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                ]
+              },
+              "id": [
+                "5",
+                "23"
+              ],
+              "statistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/5/statistics/1?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/23/statistics/1?lang=en&region=us"
+                ]
+              },
+              "playStatistics": {
+                "$$ref": [
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/5/statistics/0?lang=en&region=us",
+                  "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/23/statistics/0?lang=en&region=us"
+                ]
+              }
+            }
+          },
+          "isPenalty": [
+            false,
+            true
+          ],
+          "statYardage": [
+            7,
+            21
+          ],
+          "start": {
+            "down": [
+              1,
+              3
+            ],
+            "distance": [
+              10,
+              4
+            ],
+            "yardLine": [
+              77,
+              40
+            ],
+            "yardsToEndzone": [
+              77,
+              60
+            ],
+            "downDistanceText": [
+              "1st & 10 at PIT 23",
+              "3rd & 4 at CLE 40"
+            ],
+            "shortDownDistanceText": [
+              "1st & 10",
+              "3rd & 4"
+            ],
+            "possessionText": [
+              "PIT 23",
+              "CLE 40"
+            ],
+            "team": {
+              "id": [
+                "23",
+                "5"
+              ]
+            }
+          },
+          "end": {
+            "down": [
+              2,
+              1
+            ],
+            "distance": [
+              3,
+              10
+            ],
+            "yardLine": [
+              70,
+              66
+            ],
+            "yardsToEndzone": [
+              70,
+              34
+            ],
+            "downDistanceText": [
+              "2nd & 3 at PIT 30",
+              "1st & 10 at PIT 34"
+            ],
+            "shortDownDistanceText": [
+              "2nd & 3",
+              "1st & 10"
+            ],
+            "possessionText": [
+              "PIT 30",
+              "PIT 34"
+            ],
+            "team": {
+              "id": [
+                "23",
+                "5"
+              ]
+            }
+          },
+          "$insert": {
+            "penalty": {
+              "yards": 5,
+              "type": {
+                "slug": "defensive-holding",
+                "text": "Defensive Holding"
+              },
+              "status": {
+                "slug": "accepted",
+                "text": "Accepted"
+              }
+            }
+          }
+        },
+        "$insert": [
+          [
+            0,
+            {
+              "id": "4018729643591",
+              "sequenceNumber": "359100",
+              "type": {
+                "id": "53",
+                "text": "Kickoff",
+                "abbreviation": "K"
+              },
+              "text": "C.Boswell kicks 64 yards from PIT 35 to CLV 1. M.Corley to CLV 34 for 33 yards (C.Holcomb).",
+              "awayScore": 16,
+              "homeScore": 21,
+              "period": {
+                "number": 4
+              },
+              "clock": {
+                "displayValue": "10:10"
+              },
+              "scoringPlay": false,
+              "priority": false,
+              "modified": "2026-10-02T03:01Z",
+              "wallclock": "2026-10-02T02:59:34Z",
+              "teamParticipants": [
+                {
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                  },
+                  "id": "5",
+                  "statistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/5/statistics/1?lang=en&region=us"
+                  },
+                  "playStatistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/5/statistics/0?lang=en&region=us"
+                  },
+                  "order": 1,
+                  "type": "offense"
+                },
+                {
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                  },
+                  "id": "23",
+                  "statistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/23/statistics/1?lang=en&region=us"
+                  },
+                  "playStatistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/23/statistics/0?lang=en&region=us"
+                  },
+                  "order": 2,
+                  "type": "defense"
+                }
+              ],
+              "isPenalty": false,
+              "statYardage": 33,
+              "start": {
+                "down": 0,
+                "distance": 0,
+                "yardLine": 65,
+                "yardsToEndzone": 65,
+                "team": {
+                  "id": "23"
+                }
+              },
+              "end": {
+                "down": 1,
+                "distance": 10,
+                "yardLine": 34,
+                "yardsToEndzone": 66,
+                "downDistanceText": "1st & 10 at CLE 34",
+                "shortDownDistanceText": "1st & 10",
+                "possessionText": "CLE 34",
+                "team": {
+                  "id": "5"
+                }
+              },
+              "isTurnover": false
+            }
+          ],
+          [
+            1,
+            {
+              "id": "4018729643624",
+              "sequenceNumber": "362400",
+              "type": {
+                "id": "7",
+                "text": "Sack"
+              },
+              "text": " (Shotgun) D.Watson sacked at CLV 30 for -4 yards (T.Watt).",
+              "awayScore": 16,
+              "homeScore": 21,
+              "period": {
+                "number": 4
+              },
+              "clock": {
+                "displayValue": "10:04"
+              },
+              "scoringPlay": false,
+              "priority": false,
+              "modified": "2026-10-02T03:00Z",
+              "wallclock": "2026-10-02T03:00:18Z",
+              "teamParticipants": [
+                {
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                  },
+                  "id": "5",
+                  "statistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/5/statistics/1?lang=en&region=us"
+                  },
+                  "playStatistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/5/statistics/0?lang=en&region=us"
+                  },
+                  "order": 1,
+                  "type": "offense"
+                },
+                {
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                  },
+                  "id": "23",
+                  "statistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/23/statistics/1?lang=en&region=us"
+                  },
+                  "playStatistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/23/statistics/0?lang=en&region=us"
+                  },
+                  "order": 2,
+                  "type": "defense"
+                }
+              ],
+              "isPenalty": false,
+              "statYardage": -4,
+              "start": {
+                "down": 1,
+                "distance": 10,
+                "yardLine": 34,
+                "yardsToEndzone": 66,
+                "downDistanceText": "1st & 10 at CLE 34",
+                "shortDownDistanceText": "1st & 10",
+                "possessionText": "CLE 34",
+                "team": {
+                  "id": "5"
+                }
+              },
+              "end": {
+                "down": 2,
+                "distance": 14,
+                "yardLine": 30,
+                "yardsToEndzone": 70,
+                "downDistanceText": "2nd & 14 at CLE 30",
+                "shortDownDistanceText": "2nd & 14",
+                "possessionText": "CLE 30",
+                "team": {
+                  "id": "5"
+                }
+              },
+              "isTurnover": false
+            }
+          ],
+          [
+            2,
+            {
+              "id": "4018729643644",
+              "sequenceNumber": "364400",
+              "type": {
+                "id": "24",
+                "text": "Pass Reception",
+                "abbreviation": "REC"
+              },
+              "text": "(Shotgun) D.Watson pass short left to Q.Judkins to CLV 40 for 10 yards (K.Benton).",
+              "awayScore": 16,
+              "homeScore": 21,
+              "period": {
+                "number": 4
+              },
+              "clock": {
+                "displayValue": "9:26"
+              },
+              "scoringPlay": false,
+              "priority": false,
+              "modified": "2026-10-02T03:01Z",
+              "wallclock": "2026-10-02T03:00:56Z",
+              "teamParticipants": [
+                {
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                  },
+                  "id": "5",
+                  "statistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/5/statistics/1?lang=en&region=us"
+                  },
+                  "playStatistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/5/statistics/0?lang=en&region=us"
+                  },
+                  "order": 1,
+                  "type": "offense"
+                },
+                {
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                  },
+                  "id": "23",
+                  "statistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/23/statistics/1?lang=en&region=us"
+                  },
+                  "playStatistics": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/23/statistics/0?lang=en&region=us"
+                  },
+                  "order": 2,
+                  "type": "defense"
+                }
+              ],
+              "isPenalty": false,
+              "statYardage": 10,
+              "start": {
+                "down": 2,
+                "distance": 14,
+                "yardLine": 30,
+                "yardsToEndzone": 70,
+                "downDistanceText": "2nd & 14 at CLE 30",
+                "shortDownDistanceText": "2nd & 14",
+                "possessionText": "CLE 30",
+                "team": {
+                  "id": "5"
+                }
+              },
+              "end": {
+                "down": 3,
+                "distance": 4,
+                "yardLine": 40,
+                "yardsToEndzone": 60,
+                "downDistanceText": "3rd & 4 at CLE 40",
+                "shortDownDistanceText": "3rd & 4",
+                "possessionText": "CLE 40",
+                "team": {
+                  "id": "5"
+                }
+              },
+              "yardsAfterCatch": 8,
+              "isTurnover": false
+            }
+          ]
+        ]
+      }
+    },
+    "previous": {
+      "16": {
+        "plays": {
+          "3": {
+            "text": [
+              " (Shotgun) Q.Judkins up the middle to CLV 35 for 7 yards (P.Queen; R.Spears-Jennings).",
+              "(Shotgun) Q.Judkins up the middle to CLV 35 for 7 yards (P.Queen; R.Spears-Jennings)."
+            ],
+            "modified": [
+              "2026-10-02T02:45Z",
+              "2026-10-02T02:55Z"
+            ]
+          },
+          "4": {
+            "text": [
+              "(Shotgun) D.Watson pass deep middle intended for D.Boston INTERCEPTED by R.Spears-Jennings [J.Sawyer] at PIT 23. R.Spears-Jennings to PIT 23 for no gain (D.Boston).PENALTY on PIT-D.Everette, Defensive Pass Interference, 42 yards, enforced at CLV 35 - No Play.Pittsburgh challenged the pass was not tipped ruling, and the play was REVERSED.(Shotgun) D.Watson pass deep middle intended for D.Boston INTERCEPTED by R.Spears-Jennings (J.Sawyer) [J.Sawyer] at PIT 23. R.Spears-Jennings to PIT 23 for no gain (D.Boston).",
+              "(Shotgun) D.Watson pass deep middle intended for D.Boston INTERCEPTED by R.Spears-Jennings [J.Sawyer] at PIT 23. R.Spears-Jennings to PIT 23 for no gain (D.Boston).PENALTY on PIT-D.Everette, Defensive Pass Interference, 42 yards, enforced at CLV 35 - No Play.The Replay Official reviewed the pass was not tipped ruling, and the play was REVERSED.(Shotgun) D.Watson pass deep middle intended for D.Boston INTERCEPTED by R.Spears-Jennings (J.Sawyer) [J.Sawyer] at PIT 23. R.Spears-Jennings to PIT 23 for no gain (D.Boston)."
+            ],
+            "modified": [
+              "2026-10-02T02:49Z",
+              "2026-10-02T02:51Z"
+            ]
+          }
+        }
+      },
+      "18": {
+        "id": [
+          "40187296418",
+          "40187296419"
+        ],
+        "description": [
+          "1 play, 7 yards, 0:00",
+          "3 plays, 32 yards, 1:25"
+        ],
+        "team": {
+          "id": [
+            "23",
+            "5"
+          ],
+          "name": [
+            "Steelers",
+            "Browns"
+          ],
+          "abbreviation": [
+            "PIT",
+            "CLE"
+          ],
+          "displayName": [
+            "Pittsburgh Steelers",
+            "Cleveland Browns"
+          ],
+          "shortDisplayName": [
+            "Steelers",
+            "Browns"
+          ],
+          "logos": {
+            "0": {
+              "href": [
+                "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+                "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+              ],
+              "lastUpdated": [
+                "2024-06-25T18:56Z",
+                "2024-06-25T18:47Z"
+              ]
+            },
+            "1": {
+              "href": [
+                "https://a.espncdn.com/i/teamlogos/nfl/500-dark/pit.png",
+                "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cle.png"
+              ],
+              "lastUpdated": [
+                "2024-06-25T18:56Z",
+                "2024-06-25T18:47Z"
+              ]
+            },
+            "2": {
+              "href": [
+                "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+                "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png"
+              ],
+              "lastUpdated": [
+                "2024-06-25T18:56Z",
+                "2024-06-25T18:47Z"
+              ]
+            },
+            "3": {
+              "href": [
+                "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/pit.png",
+                "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cle.png"
+              ],
+              "lastUpdated": [
+                "2024-06-25T18:56Z",
+                "2024-06-25T18:47Z"
+              ]
+            },
+            "4": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/grayscale.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/grayscale.png"
+              ],
+              "lastUpdated": [
+                "2026-03-31T12:53Z",
+                "2026-03-30T20:28Z"
+              ]
+            },
+            "5": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_white_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_white_color.png"
+              ]
+            },
+            "6": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_black_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_black_color.png"
+              ]
+            },
+            "7": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_primary_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_primary_color.png"
+              ]
+            },
+            "8": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_secondary_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_on_secondary_color.png"
+              ]
+            },
+            "9": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_black.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_black.png"
+              ]
+            },
+            "10": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_white.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/primary_logo_white.png"
+              ]
+            },
+            "11": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_white_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_white_color.png"
+              ]
+            },
+            "12": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_black_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_black_color.png"
+              ]
+            },
+            "13": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_primary_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_primary_color.png"
+              ]
+            },
+            "14": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_secondary_color.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_on_secondary_color.png"
+              ]
+            },
+            "15": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_black.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_black.png"
+              ]
+            },
+            "16": {
+              "href": [
+                "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_white.png",
+                "https://a.espncdn.com/guid/539babc5-e5fb-753b-8ae1-c15032a91ef4/logos/secondary_logo_white.png"
+              ]
+            }
+          }
+        },
+        "start": {
+          "clock": {
+            "displayValue": [
+              "14:11",
+              "10:10"
+            ]
+          },
+          "yardLine": [
+            77,
+            34
+          ],
+          "text": [
+            "PIT 23",
+            "CLE 34"
+          ]
+        },
+        "timeElapsed": {
+          "displayValue": [
+            "0:00",
+            "1:25"
+          ]
+        },
+        "yards": [
+          7,
+          32
+        ],
+        "offensivePlays": [
+          1,
+          3
+        ],
+        "plays": {
+          "1": {
+            "id": [
+              "4018729643359",
+              "4018729643624"
+            ],
+            "sequenceNumber": [
+              "335900",
+              "362400"
+            ],
+            "type": {
+              "id": [
+                "5",
+                "7"
+              ],
+              "text": [
+                "Rush",
+                "Sack"
+              ],
+              "$delete": {
+                "abbreviation": "RUSH"
+              }
+            },
+            "text": [
+              "(Shotgun) J.Warren right guard to PIT 30 for 7 yards (I.McGuire; E.McNeil-Warren).",
+              " (Shotgun) D.Watson sacked at CLV 30 for -4 yards (T.Watt)."
+            ],
+            "awayScore": [
+              10,
+              16
+            ],
+            "clock": {
+              "displayValue": [
+                "14:11",
+                "10:04"
+              ]
+            },
+            "modified": [
+              "2026-10-02T02:51Z",
+              "2026-10-02T03:00Z"
+            ],
+            "wallclock": [
+              "2026-10-02T02:50:14Z",
+              "2026-10-02T03:00:18Z"
+            ],
+            "teamParticipants": {
+              "0": {
+                "team": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                  ]
+                },
+                "id": [
+                  "23",
+                  "5"
+                ],
+                "statistics": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/23/statistics/1?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/5/statistics/1?lang=en&region=us"
+                  ]
+                },
+                "playStatistics": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/23/statistics/0?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/5/statistics/0?lang=en&region=us"
+                  ]
+                }
+              },
+              "1": {
+                "team": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                  ]
+                },
+                "id": [
+                  "5",
+                  "23"
+                ],
+                "statistics": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/5/statistics/1?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/23/statistics/1?lang=en&region=us"
+                  ]
+                },
+                "playStatistics": {
+                  "$$ref": [
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/5/statistics/0?lang=en&region=us",
+                    "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643624/teams/23/statistics/0?lang=en&region=us"
+                  ]
+                }
+              }
+            },
+            "statYardage": [
+              7,
+              -4
+            ],
+            "start": {
+              "yardLine": [
+                77,
+                34
+              ],
+              "yardsToEndzone": [
+                77,
+                66
+              ],
+              "downDistanceText": [
+                "1st & 10 at PIT 23",
+                "1st & 10 at CLE 34"
+              ],
+              "possessionText": [
+                "PIT 23",
+                "CLE 34"
+              ],
+              "team": {
+                "id": [
+                  "23",
+                  "5"
+                ]
+              }
+            },
+            "end": {
+              "distance": [
+                3,
+                14
+              ],
+              "yardLine": [
+                70,
+                30
+              ],
+              "downDistanceText": [
+                "2nd & 3 at PIT 30",
+                "2nd & 14 at CLE 30"
+              ],
+              "shortDownDistanceText": [
+                "2nd & 3",
+                "2nd & 14"
+              ],
+              "possessionText": [
+                "PIT 30",
+                "CLE 30"
+              ],
+              "team": {
+                "id": [
+                  "23",
+                  "5"
+                ]
+              }
+            }
+          },
+          "$insert": [
+            [
+              0,
+              {
+                "id": "4018729643591",
+                "sequenceNumber": "359100",
+                "type": {
+                  "id": "53",
+                  "text": "Kickoff",
+                  "abbreviation": "K"
+                },
+                "text": "C.Boswell kicks 64 yards from PIT 35 to CLV 1. M.Corley to CLV 34 for 33 yards (C.Holcomb).",
+                "awayScore": 16,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "10:10"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T03:01Z",
+                "wallclock": "2026-10-02T02:59:34Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643591/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 33,
+                "start": {
+                  "down": 0,
+                  "distance": 0,
+                  "yardLine": 65,
+                  "yardsToEndzone": 65,
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 34,
+                  "yardsToEndzone": 66,
+                  "downDistanceText": "1st & 10 at CLE 34",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "CLE 34",
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "isTurnover": false
+              }
+            ],
+            [
+              2,
+              {
+                "id": "4018729643644",
+                "sequenceNumber": "364400",
+                "type": {
+                  "id": "24",
+                  "text": "Pass Reception",
+                  "abbreviation": "REC"
+                },
+                "text": "(Shotgun) D.Watson pass short left to Q.Judkins to CLV 40 for 10 yards (K.Benton).",
+                "awayScore": 16,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "9:26"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T03:01Z",
+                "wallclock": "2026-10-02T03:00:56Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643644/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 10,
+                "start": {
+                  "down": 2,
+                  "distance": 14,
+                  "yardLine": 30,
+                  "yardsToEndzone": 70,
+                  "downDistanceText": "2nd & 14 at CLE 30",
+                  "shortDownDistanceText": "2nd & 14",
+                  "possessionText": "CLE 30",
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "end": {
+                  "down": 3,
+                  "distance": 4,
+                  "yardLine": 40,
+                  "yardsToEndzone": 60,
+                  "downDistanceText": "3rd & 4 at CLE 40",
+                  "shortDownDistanceText": "3rd & 4",
+                  "possessionText": "CLE 40",
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "yardsAfterCatch": 8,
+                "isTurnover": false
+              }
+            ],
+            [
+              3,
+              {
+                "id": "4018729643669",
+                "sequenceNumber": "366900",
+                "type": {
+                  "id": "5",
+                  "text": "Rush",
+                  "abbreviation": "RUSH"
+                },
+                "text": " (Shotgun) D.Watson scrambles left end to PIT 39 for 21 yards (R.Spears-Jennings).\nPENALTY on PIT-A.Samuel, Defensive Holding, 5 yards, enforced at PIT 39.",
+                "awayScore": 16,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "8:45"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T03:02Z",
+                "wallclock": "2026-10-02T03:01:37Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643669/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": true,
+                "statYardage": 21,
+                "start": {
+                  "down": 3,
+                  "distance": 4,
+                  "yardLine": 40,
+                  "yardsToEndzone": 60,
+                  "downDistanceText": "3rd & 4 at CLE 40",
+                  "shortDownDistanceText": "3rd & 4",
+                  "possessionText": "CLE 40",
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "end": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 66,
+                  "yardsToEndzone": 34,
+                  "downDistanceText": "1st & 10 at PIT 34",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "PIT 34",
+                  "team": {
+                    "id": "5"
+                  }
+                },
+                "penalty": {
+                  "yards": 5,
+                  "type": {
+                    "slug": "defensive-holding",
+                    "text": "Defensive Holding"
+                  },
+                  "status": {
+                    "slug": "accepted",
+                    "text": "Accepted"
+                  }
+                },
+                "isTurnover": false
+              }
+            ]
+          ]
+        }
+      },
+      "$insert": [
+        [
+          17,
+          {
+            "id": "40187296418",
+            "description": "6 plays, 77 yards, 4:01",
+            "team": {
+              "id": "23",
+              "name": "Steelers",
+              "abbreviation": "PIT",
+              "displayName": "Pittsburgh Steelers",
+              "shortDisplayName": "Steelers",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/pit.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/pit.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/grayscale.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "grayscale"
+                  ],
+                  "lastUpdated": "2026-03-31T12:53Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/primary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/debcd592-8d53-71f1-fc15-5c8b8ef9df6e/logos/secondary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                }
+              ]
+            },
+            "start": {
+              "period": {
+                "type": "quarter",
+                "number": 4
+              },
+              "clock": {
+                "displayValue": "14:11"
+              },
+              "yardLine": 77,
+              "text": "PIT 23"
+            },
+            "end": {
+              "period": {
+                "type": "quarter",
+                "number": 4
+              },
+              "clock": {
+                "displayValue": "10:10"
+              },
+              "yardLine": 0,
+              "text": "CLE 0"
+            },
+            "timeElapsed": {
+              "displayValue": "4:01"
+            },
+            "yards": 77,
+            "isScore": true,
+            "offensivePlays": 6,
+            "result": "TD",
+            "shortDisplayResult": "TD",
+            "displayResult": "Touchdown",
+            "plays": [
+              {
+                "id": "4018729643359",
+                "sequenceNumber": "335900",
+                "type": {
+                  "id": "5",
+                  "text": "Rush",
+                  "abbreviation": "RUSH"
+                },
+                "text": "(Shotgun) J.Warren right guard to PIT 30 for 7 yards (I.McGuire; E.McNeil-Warren).",
+                "awayScore": 10,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "14:11"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T02:57Z",
+                "wallclock": "2026-10-02T02:50:14Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643359/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 7,
+                "start": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 77,
+                  "yardsToEndzone": 77,
+                  "downDistanceText": "1st & 10 at PIT 23",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "PIT 23",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 2,
+                  "distance": 3,
+                  "yardLine": 70,
+                  "yardsToEndzone": 70,
+                  "downDistanceText": "2nd & 3 at PIT 30",
+                  "shortDownDistanceText": "2nd & 3",
+                  "possessionText": "PIT 30",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643424",
+                "sequenceNumber": "342400",
+                "type": {
+                  "id": "8",
+                  "text": "Penalty",
+                  "abbreviation": "PEN"
+                },
+                "text": "J.Warren left tackle to PIT 33 for 3 yards (T.Campbell).PENALTY on PIT-M.Pittman, Illegal Shift, 5 yards, enforced at PIT 30 - No Play.",
+                "awayScore": 10,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "13:36"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T02:58Z",
+                "wallclock": "2026-10-02T02:50:49Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643424/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643424/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": true,
+                "statYardage": -5,
+                "start": {
+                  "down": 2,
+                  "distance": 3,
+                  "yardLine": 70,
+                  "yardsToEndzone": 70,
+                  "downDistanceText": "2nd & 3 at PIT 30",
+                  "shortDownDistanceText": "2nd & 3",
+                  "possessionText": "PIT 30",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 2,
+                  "distance": 8,
+                  "yardLine": 75,
+                  "yardsToEndzone": 75,
+                  "downDistanceText": "2nd & 8 at PIT 25",
+                  "shortDownDistanceText": "2nd & 8",
+                  "possessionText": "PIT 25",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "penalty": {
+                  "yards": 5,
+                  "type": {
+                    "slug": "illegal-shift",
+                    "text": "Illegal Shift"
+                  },
+                  "status": {
+                    "slug": "accepted",
+                    "text": "Accepted"
+                  }
+                },
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643457",
+                "sequenceNumber": "345700",
+                "type": {
+                  "id": "24",
+                  "text": "Pass Reception",
+                  "abbreviation": "REC"
+                },
+                "text": "A.Rodgers pass deep right to D.Metcalf to CLV 32 for 43 yards (M.Harden) [D.Ward].",
+                "awayScore": 10,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "13:07"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T03:00Z",
+                "wallclock": "2026-10-02T02:51:49Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643457/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643457/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643457/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643457/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 43,
+                "start": {
+                  "down": 2,
+                  "distance": 8,
+                  "yardLine": 75,
+                  "yardsToEndzone": 75,
+                  "downDistanceText": "2nd & 8 at PIT 25",
+                  "shortDownDistanceText": "2nd & 8",
+                  "possessionText": "PIT 25",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 32,
+                  "yardsToEndzone": 32,
+                  "downDistanceText": "1st & 10 at CLE 32",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "CLE 32",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "yardsAfterCatch": 0,
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643482",
+                "sequenceNumber": "348200",
+                "type": {
+                  "id": "7",
+                  "text": "Sack"
+                },
+                "text": "(Shotgun) A.Rodgers sacked at CLV 36 for -4 yards (S.Williams).",
+                "awayScore": 10,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "12:27"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T02:58Z",
+                "wallclock": "2026-10-02T02:52:29Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643482/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643482/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643482/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643482/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": -4,
+                "start": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 32,
+                  "yardsToEndzone": 32,
+                  "downDistanceText": "1st & 10 at CLE 32",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "CLE 32",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 2,
+                  "distance": 14,
+                  "yardLine": 36,
+                  "yardsToEndzone": 36,
+                  "downDistanceText": "2nd & 14 at CLE 36",
+                  "shortDownDistanceText": "2nd & 14",
+                  "possessionText": "CLE 36",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643502",
+                "sequenceNumber": "350200",
+                "type": {
+                  "id": "24",
+                  "text": "Pass Reception",
+                  "abbreviation": "REC"
+                },
+                "text": "(Shotgun) A.Rodgers pass short right to J.Warren to CLV 23 for 13 yards (G.Delpit). CLV-G.Delpit was injured during the play.",
+                "awayScore": 10,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "11:42"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T02:57Z",
+                "wallclock": "2026-10-02T02:53:13Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643502/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643502/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643502/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643502/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 13,
+                "start": {
+                  "down": 2,
+                  "distance": 14,
+                  "yardLine": 36,
+                  "yardsToEndzone": 36,
+                  "downDistanceText": "2nd & 14 at CLE 36",
+                  "shortDownDistanceText": "2nd & 14",
+                  "possessionText": "CLE 36",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 3,
+                  "distance": 1,
+                  "yardLine": 23,
+                  "yardsToEndzone": 23,
+                  "downDistanceText": "3rd & 1 at CLE 23",
+                  "shortDownDistanceText": "3rd & 1",
+                  "possessionText": "CLE 23",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "yardsAfterCatch": 18,
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643527",
+                "sequenceNumber": "352700",
+                "type": {
+                  "id": "5",
+                  "text": "Rush",
+                  "abbreviation": "RUSH"
+                },
+                "text": "(Shotgun) J.Warren left guard to CLV 21 for 2 yards (C.Schwesinger).",
+                "awayScore": 10,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "10:57"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T03:02Z",
+                "wallclock": "2026-10-02T02:54:46Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643527/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643527/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643527/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643527/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 2,
+                "start": {
+                  "down": 3,
+                  "distance": 1,
+                  "yardLine": 23,
+                  "yardsToEndzone": 23,
+                  "downDistanceText": "3rd & 1 at CLE 23",
+                  "shortDownDistanceText": "3rd & 1",
+                  "possessionText": "CLE 23",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 21,
+                  "yardsToEndzone": 21,
+                  "downDistanceText": "1st & 10 at CLE 21",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "CLE 21",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643552",
+                "sequenceNumber": "355200",
+                "type": {
+                  "id": "67",
+                  "text": "Passing Touchdown",
+                  "abbreviation": "TD"
+                },
+                "text": "(Shotgun) A.Rodgers pass deep middle to D.Washington for 21 yards, TOUCHDOWN. TWO-POINT CONVERSION ATTEMPT. A.Rodgers pass to J.Warren is complete. ATTEMPT FAILS. ** Injury Update: CLV-G.Delpit has returned to the game.",
+                "awayScore": 16,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "10:10"
+                },
+                "scoringPlay": true,
+                "priority": false,
+                "modified": "2026-10-02T02:57Z",
+                "wallclock": "2026-10-02T02:55:26Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643552/teams/23/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643552/teams/23/statistics/0?lang=en&region=us"
+                    },
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "statistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643552/teams/5/statistics/1?lang=en&region=us"
+                    },
+                    "playStatistics": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401872964/competitions/401872964/plays/4018729643552/teams/5/statistics/0?lang=en&region=us"
+                    },
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 21,
+                "start": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 21,
+                  "yardsToEndzone": 21,
+                  "downDistanceText": "1st & 10 at CLE 21",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "CLE 21",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": -1,
+                  "distance": 10,
+                  "yardLine": 0,
+                  "yardsToEndzone": 0,
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "scoringType": {
+                  "name": "touchdown",
+                  "displayName": "Touchdown",
+                  "abbreviation": "TD"
+                },
+                "pointAfterAttempt": {
+                  "id": 15,
+                  "text": "Two Point Pass",
+                  "abbreviation": "Two Point Pass",
+                  "value": 2
+                },
+                "yardsAfterCatch": 0,
+                "isTurnover": false
+              },
+              {
+                "id": "4018729643585",
+                "sequenceNumber": "358500",
+                "type": {
+                  "id": "74",
+                  "text": "Official Timeout",
+                  "abbreviation": "Off TO"
+                },
+                "text": "Official Timeout at 10:10.",
+                "awayScore": 16,
+                "homeScore": 21,
+                "period": {
+                  "number": 4
+                },
+                "clock": {
+                  "displayValue": "10:10"
+                },
+                "scoringPlay": false,
+                "priority": false,
+                "modified": "2026-10-02T02:57Z",
+                "wallclock": "2026-10-02T02:57:13Z",
+                "teamParticipants": [
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                    },
+                    "id": "23",
+                    "order": 1,
+                    "type": "offense"
+                  },
+                  {
+                    "team": {
+                      "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/5?lang=en&region=us"
+                    },
+                    "id": "5",
+                    "order": 2,
+                    "type": "defense"
+                  }
+                ],
+                "isPenalty": false,
+                "statYardage": 0,
+                "start": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 65,
+                  "yardsToEndzone": 0,
+                  "downDistanceText": "1st & 10 at PIT 35",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "PIT 35",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "end": {
+                  "down": 1,
+                  "distance": 10,
+                  "yardLine": 65,
+                  "yardsToEndzone": 65,
+                  "downDistanceText": "1st & 10 at PIT 35",
+                  "shortDownDistanceText": "1st & 10",
+                  "possessionText": "PIT 35",
+                  "team": {
+                    "id": "23"
+                  }
+                },
+                "isTurnover": false
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "leaders": {
+    "0": {
+      "leaders": {
+        "0": {
+          "leaders": {
+            "0": {
+              "displayValue": [
+                "17/23, 197 YDS, 1 TD, 1 INT",
+                "18/24, 207 YDS, 1 TD, 1 INT"
+              ],
+              "value": [
+                197.0,
+                207.0
+              ],
+              "mainStat": {
+                "value": [
+                  "197",
+                  "207"
+                ]
+              },
+              "summary": [
+                "17/23, 1 TD, 1 INT",
+                "18/24, 1 TD, 1 INT"
+              ]
+            }
+          }
+        },
+        "4": {
+          "leaders": {
+            "0": {
+              "displayValue": [
+                "7",
+                "8"
+              ],
+              "value": [
+                7.0,
+                8.0
+              ],
+              "mainStat": {
+                "value": [
+                  "7",
+                  "8"
+                ]
+              },
+              "summary": [
+                "2 SOLO",
+                "3 SOLO"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "1": {
+      "leaders": {
+        "0": {
+          "leaders": {
+            "0": {
+              "displayValue": [
+                "13/26, 145 YDS, 1 TD, 1 INT",
+                "16/29, 222 YDS, 2 TD, 1 INT"
+              ],
+              "value": [
+                145.0,
+                222.0
+              ],
+              "mainStat": {
+                "value": [
+                  "145",
+                  "222"
+                ]
+              },
+              "summary": [
+                "13/26, 1 TD, 1 INT",
+                "16/29, 2 TD, 1 INT"
+              ]
+            }
+          }
+        },
+        "1": {
+          "leaders": {
+            "0": {
+              "displayValue": [
+                "15 CAR, 86 YDS",
+                "16 CAR, 88 YDS"
+              ],
+              "value": [
+                86.0,
+                88.0
+              ],
+              "mainStat": {
+                "value": [
+                  "86",
+                  "88"
+                ]
+              },
+              "summary": [
+                "15 CAR",
+                "16 CAR"
+              ]
+            }
+          }
+        },
+        "2": {
+          "leaders": {
+            "0": {
+              "displayValue": [
+                "2 REC, 61 YDS, 1 TD",
+                "3 REC, 65 YDS"
+              ],
+              "value": [
+                61.0,
+                65.0
+              ],
+              "athlete": {
+                "id": [
+                  "4431492",
+                  "4047650"
+                ],
+                "uid": [
+                  "s:20~l:28~a:4431492",
+                  "s:20~l:28~a:4047650"
+                ],
+                "guid": [
+                  "26f43986-7674-3ef9-b523-f3f66dbd16a4",
+                  "c6727be7-1ac0-315c-437d-e281fe9a2e84"
+                ],
+                "lastName": [
+                  "Wilson",
+                  "Metcalf"
+                ],
+                "fullName": [
+                  "Roman Wilson",
+                  "DK Metcalf"
+                ],
+                "displayName": [
+                  "Roman Wilson",
+                  "DK Metcalf"
+                ],
+                "shortName": [
+                  "R. Wilson",
+                  "D. Metcalf"
+                ],
+                "links": {
+                  "0": {
+                    "href": [
+                      "https://www.espn.com/nfl/player/_/id/4431492/roman-wilson",
+                      "https://www.espn.com/nfl/player/_/id/4047650/dk-metcalf"
+                    ]
+                  }
+                },
+                "headshot": {
+                  "href": [
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4431492.png",
+                    "https://a.espncdn.com/i/headshots/nfl/players/full/4047650.png"
+                  ],
+                  "alt": [
+                    "Roman Wilson",
+                    "DK Metcalf"
+                  ]
+                },
+                "jersey": [
+                  "14",
+                  "4"
+                ],
+                "injuries": {
+                  "date": [
+                    "2026-09-28T02:49Z",
+                    "2026-09-27T22:39Z"
+                  ]
+                }
+              },
+              "mainStat": {
+                "value": [
+                  "61",
+                  "65"
+                ]
+              },
+              "summary": [
+                "2 REC, 1 TD",
+                "3 REC"
+              ]
+            }
+          }
+        },
+        "3": {
+          "$insert": {
+            "leaders": [
+              {
+                "displayValue": "1",
+                "value": 1.0,
+                "athlete": {
+                  "id": "3045282",
+                  "uid": "s:20~l:28~a:3045282",
+                  "guid": "fa239d3e-e2c0-2e06-6856-2a52abea3f2c",
+                  "lastName": "Watt",
+                  "fullName": "T.J. Watt",
+                  "displayName": "T.J. Watt",
+                  "shortName": "T.J. Watt",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/3045282/tj-watt",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3045282.png",
+                    "alt": "T.J. Watt"
+                  },
+                  "jersey": "90",
+                  "position": {
+                    "name": "Linebacker",
+                    "displayName": "Linebacker",
+                    "abbreviation": "LB"
+                  },
+                  "team": {
+                    "$$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/23?lang=en&region=us"
+                  },
+                  "status": "Active",
+                  "injuries": {
+                    "status": "Active",
+                    "date": "2026-09-30T03:21Z",
+                    "type": {
+                      "id": "0",
+                      "name": "INJURY_STATUS_ACTIVE",
+                      "description": "active",
+                      "abbreviation": "A"
+                    }
+                  }
+                },
+                "mainStat": {
+                  "value": "1",
+                  "label": "SACKS"
+                },
+                "summary": ""
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "injuries": {
+    "1": {
+      "injuries": {
+        "0": {
+          "date": [
+            "2026-10-02T02:22Z",
+            "2026-10-02T02:41Z"
+          ],
+          "athlete": {
+            "id": [
+              "3873935",
+              "4682980"
+            ],
+            "uid": [
+              "s:20~l:28~a:3873935",
+              "s:20~l:28~a:4682980"
+            ],
+            "guid": [
+              "537896f1-aa7f-dc2b-5a56-b9bdae0e9c06",
+              "dda3e155-2461-3379-8a26-0218bf5962c7"
+            ],
+            "lastName": [
+              "Dean",
+              "Harmon"
+            ],
+            "fullName": [
+              "Jamel Dean",
+              "Derrick Harmon"
+            ],
+            "displayName": [
+              "Jamel Dean",
+              "Derrick Harmon"
+            ],
+            "shortName": [
+              "J. Dean",
+              "D. Harmon"
+            ],
+            "links": {
+              "0": {
+                "href": [
+                  "https://www.espn.com/nfl/player/_/id/3873935/jamel-dean",
+                  "https://www.espn.com/nfl/player/_/id/4682980/derrick-harmon"
+                ]
+              }
+            },
+            "headshot": {
+              "href": [
+                "https://a.espncdn.com/i/headshots/nfl/players/full/3873935.png",
+                "https://a.espncdn.com/i/headshots/nfl/players/full/4682980.png"
+              ],
+              "alt": [
+                "Jamel Dean",
+                "Derrick Harmon"
+              ]
+            },
+            "jersey": [
+              "35",
+              "99"
+            ],
+            "position": {
+              "name": [
+                "Cornerback",
+                "Defensive Tackle"
+              ],
+              "displayName": [
+                "Cornerback",
+                "Defensive Tackle"
+              ],
+              "abbreviation": [
+                "CB",
+                "DT"
+              ]
+            },
+            "collegeAthlete": {
+              "$$ref": [
+                "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/3873935?lang=en&region=us",
+                "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4682980?lang=en&region=us"
+              ]
+            }
+          },
+          "details": {
+            "type": [
+              "Ankle",
+              "Foot"
+            ]
+          }
+        },
+        "1": {
+          "date": [
+            "2026-10-02T01:16Z",
+            "2026-10-02T02:22Z"
+          ],
+          "athlete": {
+            "id": [
+              "4682980",
+              "3873935"
+            ],
+            "uid": [
+              "s:20~l:28~a:4682980",
+              "s:20~l:28~a:3873935"
+            ],
+            "guid": [
+              "dda3e155-2461-3379-8a26-0218bf5962c7",
+              "537896f1-aa7f-dc2b-5a56-b9bdae0e9c06"
+            ],
+            "lastName": [
+              "Harmon",
+              "Dean"
+            ],
+            "fullName": [
+              "Derrick Harmon",
+              "Jamel Dean"
+            ],
+            "displayName": [
+              "Derrick Harmon",
+              "Jamel Dean"
+            ],
+            "shortName": [
+              "D. Harmon",
+              "J. Dean"
+            ],
+            "links": {
+              "0": {
+                "href": [
+                  "https://www.espn.com/nfl/player/_/id/4682980/derrick-harmon",
+                  "https://www.espn.com/nfl/player/_/id/3873935/jamel-dean"
+                ]
+              }
+            },
+            "headshot": {
+              "href": [
+                "https://a.espncdn.com/i/headshots/nfl/players/full/4682980.png",
+                "https://a.espncdn.com/i/headshots/nfl/players/full/3873935.png"
+              ],
+              "alt": [
+                "Derrick Harmon",
+                "Jamel Dean"
+              ]
+            },
+            "jersey": [
+              "99",
+              "35"
+            ],
+            "position": {
+              "name": [
+                "Defensive Tackle",
+                "Cornerback"
+              ],
+              "displayName": [
+                "Defensive Tackle",
+                "Cornerback"
+              ],
+              "abbreviation": [
+                "DT",
+                "CB"
+              ]
+            },
+            "collegeAthlete": {
+              "$$ref": [
+                "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4682980?lang=en&region=us",
+                "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/3873935?lang=en&region=us"
+              ]
+            }
+          },
+          "details": {
+            "type": [
+              "Foot",
+              "Ankle"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "pickcenter": {
+    "0": {
+      "moneyline": {
+        "home": {
+          "live": {
+            "odds": [
+              "-1300",
+              "-292"
+            ]
+          }
+        },
+        "away": {
+          "live": {
+            "odds": [
+              "+670",
+              "+193"
+            ]
+          }
+        }
+      },
+      "pointSpread": {
+        "home": {
+          "live": {
+            "line": [
+              "-8.5",
+              "-3.5"
+            ],
+            "odds": [
+              "-114",
+              "-113"
+            ],
+            "link": {
+              "href": [
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0HC86546712N850_1",
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0HC86546712N350_1"
+              ],
+              "tracking": {
+                "tags": {
+                  "betDetails": [
+                    "Spread:CLE-8.5",
+                    "Spread:CLE-3.5"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "away": {
+          "live": {
+            "line": [
+              "+8.5",
+              "+3.5"
+            ],
+            "odds": [
+              "-115",
+              "-117"
+            ],
+            "link": {
+              "href": [
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0HC86546712P850_3",
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0HC86546712P350_3"
+              ],
+              "tracking": {
+                "tags": {
+                  "betDetails": [
+                    "Spread:PIT+8.5",
+                    "Spread:PIT+3.5"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "total": {
+        "over": {
+          "live": {
+            "line": [
+              "o41.5",
+              "o45.5"
+            ],
+            "odds": [
+              "-105",
+              "-104"
+            ],
+            "link": {
+              "href": [
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0OU86546712O4150_1",
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0OU86546712O4550_1"
+              ],
+              "tracking": {
+                "tags": {
+                  "betDetails": [
+                    "Over:41.5",
+                    "Over:45.5"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "under": {
+          "live": {
+            "line": [
+              "u41.5",
+              "u45.5"
+            ],
+            "odds": [
+              "-125",
+              "-127"
+            ],
+            "link": {
+              "href": [
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0OU86546712U4150_3",
+                "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118083%3Foutcomes%3D0OU86546712U4550_3"
+              ],
+              "tracking": {
+                "tags": {
+                  "betDetails": [
+                    "Under:41.5",
+                    "Under:45.5"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scoringPlays": {
+    "$insert": [
+      [
+        5,
+        {
+          "id": "4018729643552",
+          "type": {
+            "id": "67",
+            "text": "Passing Touchdown",
+            "abbreviation": "TD"
+          },
+          "text": "Darnell Washington 21 Yd pass from Aaron Rodgers (Two-Point Pass Conversion Failed)",
+          "awayScore": 16,
+          "homeScore": 21,
+          "period": {
+            "number": 4
+          },
+          "clock": {
+            "value": 610.0,
+            "displayValue": "10:10"
+          },
+          "team": {
+            "id": "23",
+            "uid": "s:20~l:28~t:23",
+            "displayName": "Pittsburgh Steelers",
+            "abbreviation": "PIT",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/pit/pittsburgh-steelers",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/pit",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:56Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/pit.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:56Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:56Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/pit.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:56Z"
+              }
+            ]
+          },
+          "scoringType": {
+            "name": "touchdown",
+            "displayName": "Touchdown",
+            "abbreviation": "TD"
+          }
+        }
+      ]
+    ]
+  },
+  "winprobability": {
+    "$insert": [
+      [
+        140,
+        {
+          "homeWinPercentage": 0.8888,
+          "tiePercentage": 0.0,
+          "playId": "4018729643424"
+        }
+      ],
+      [
+        141,
+        {
+          "homeWinPercentage": 0.8207,
+          "tiePercentage": 0.0,
+          "playId": "4018729643457"
+        }
+      ],
+      [
+        142,
+        {
+          "homeWinPercentage": 0.863,
+          "tiePercentage": 0.0,
+          "playId": "4018729643482"
+        }
+      ],
+      [
+        143,
+        {
+          "homeWinPercentage": 0.7908,
+          "tiePercentage": 0.0,
+          "playId": "4018729643502"
+        }
+      ],
+      [
+        144,
+        {
+          "homeWinPercentage": 0.8138,
+          "tiePercentage": 0.0,
+          "playId": "4018729643527"
+        }
+      ],
+      [
+        145,
+        {
+          "homeWinPercentage": 0.7412,
+          "tiePercentage": 0.0,
+          "playId": "4018729643552"
+        }
+      ],
+      [
+        146,
+        {
+          "homeWinPercentage": 0.7023,
+          "tiePercentage": 0.0,
+          "playId": "4018729643585"
+        }
+      ],
+      [
+        147,
+        {
+          "homeWinPercentage": 0.7645,
+          "tiePercentage": 0.0,
+          "playId": "4018729643591"
+        }
+      ],
+      [
+        148,
+        {
+          "homeWinPercentage": 0.7134,
+          "tiePercentage": 0.0,
+          "playId": "4018729643624"
+        }
+      ],
+      [
+        149,
+        {
+          "homeWinPercentage": 0.7615,
+          "tiePercentage": 0.0,
+          "playId": "4018729643644"
+        }
+      ],
+      [
+        150,
+        {
+          "homeWinPercentage": 0.8418,
+          "tiePercentage": 0.0,
+          "playId": "4018729643669"
+        }
+      ]
+    ]
+  },
+  "header": {
+    "competitions": {
+      "0": {
+        "competitors": {
+          "0": {
+            "possession": [
+              false,
+              true
+            ]
+          },
+          "1": {
+            "score": [
+              "10",
+              "16"
+            ],
+            "linescores": {
+              "3": {
+                "displayValue": [
+                  "0",
+                  "6"
+                ]
+              }
+            },
+            "possession": [
+              true,
+              false
+            ]
+          }
+        },
+        "status": {
+          "displayClock": [
+            "14:11",
+            "8:19"
+          ],
+          "type": {
+            "detail": [
+              "14:11 - 4th Quarter",
+              "8:19 - 4th Quarter"
+            ],
+            "shortDetail": [
+              "14:11 - 4th",
+              "8:19 - 4th"
+            ],
+            "statusPrimary": [
+              "14:11",
+              "8:19"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "lastUpdatedAt": [
+      "2026-10-02T02:50:14Z",
+      "2026-10-02T03:01:37Z"
+    ],
+    "lastPlayWallClock": [
+      "2026-10-02T02:50:14Z",
+      "2026-10-02T03:01:37Z"
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "events": {
+    "0": {
+      "competitions": {
+        "0": {
+          "competitors": {
+            "1": {
+              "score": [
+                "10",
+                "16"
+              ],
+              "linescores": {
+                "3": {
+                  "value": [
+                    0.0,
+                    6.0
+                  ],
+                  "displayValue": [
+                    "0",
+                    "6"
+                  ]
+                }
+              }
+            }
+          },
+          "situation": {
+            "lastPlay": {
+              "id": [
+                "4018729643279",
+                "4018729643644"
+              ],
+              "type": {
+                "id": [
+                  "2",
+                  "24"
+                ],
+                "text": [
+                  "End Period",
+                  "Pass Reception"
+                ],
+                "abbreviation": [
+                  "EP",
+                  "REC"
+                ]
+              },
+              "text": [
+                "END QUARTER 3",
+                "(Shotgun) D.Watson pass short left to Q.Judkins to CLV 40 for 10 yards (K.Benton)."
+              ],
+              "probability": {
+                "homeWinPercentage": [
+                  0.8898,
+                  0.7615
+                ],
+                "awayWinPercentage": [
+                  0.11019999999999996,
+                  0.23850000000000005
+                ]
+              },
+              "statYardage": [
+                0,
+                10
+              ],
+              "drive": {
+                "description": [
+                  "2 plays, 8 yards, 1:13",
+                  "2 plays, 6 yards, 0:44"
+                ],
+                "start": {
+                  "yardLine": [
+                    20,
+                    34
+                  ],
+                  "text": [
+                    "CLE 20",
+                    "CLE 34"
+                  ]
+                },
+                "timeElapsed": {
+                  "displayValue": [
+                    "1:13",
+                    "0:44"
+                  ]
+                }
+              },
+              "start": {
+                "yardLine": [
+                  27,
+                  30
+                ]
+              },
+              "end": {
+                "yardLine": [
+                  27,
+                  40
+                ]
+              },
+              "$insert": {
+                "athletesInvolved": [
+                  {
+                    "id": "4685702",
+                    "fullName": "Quinshon Judkins",
+                    "displayName": "Quinshon Judkins",
+                    "shortName": "Q. Judkins",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4685702.png",
+                    "jersey": "10",
+                    "position": "RB",
+                    "team": {
+                      "id": "5"
+                    }
+                  }
+                ]
+              }
+            },
+            "yardLine": [
+              27,
+              40
+            ],
+            "distance": [
+              3,
+              4
+            ],
+            "downDistanceText": [
+              "3rd & 3 at CLE 27",
+              "3rd & 4 at CLE 40"
+            ],
+            "shortDownDistanceText": [
+              "3rd & 3",
+              "3rd & 4"
+            ],
+            "possessionText": [
+              "CLE 27",
+              "CLE 40"
+            ]
+          },
+          "status": {
+            "clock": [
+              900.0,
+              525.0
+            ],
+            "displayClock": [
+              "15:00",
+              "8:45"
+            ],
+            "type": {
+              "detail": [
+                "15:00 - 4th Quarter",
+                "8:45 - 4th Quarter"
+              ],
+              "shortDetail": [
+                "15:00 - 4th",
+                "8:45 - 4th"
+              ]
+            }
+          },
+          "leaders": {
+            "0": {
+              "leaders": {
+                "0": {
+                  "displayValue": [
+                    "17/22, 197 YDS, 1 TD",
+                    "16/29, 222 YDS, 2 TD, 1 INT"
+                  ],
+                  "value": [
+                    197.0,
+                    222.0
+                  ],
+                  "athlete": {
+                    "id": [
+                      "3122840",
+                      "8439"
+                    ],
+                    "fullName": [
+                      "Deshaun Watson",
+                      "Aaron Rodgers"
+                    ],
+                    "displayName": [
+                      "Deshaun Watson",
+                      "Aaron Rodgers"
+                    ],
+                    "shortName": [
+                      "D. Watson",
+                      "A. Rodgers"
+                    ],
+                    "links": {
+                      "0": {
+                        "href": [
+                          "https://www.espn.com/nfl/player/_/id/3122840/deshaun-watson",
+                          "https://www.espn.com/nfl/player/_/id/8439/aaron-rodgers"
+                        ]
+                      }
+                    },
+                    "headshot": [
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+                      "https://a.espncdn.com/i/headshots/nfl/players/full/8439.png"
+                    ],
+                    "jersey": [
+                      "4",
+                      "8"
+                    ],
+                    "team": {
+                      "id": [
+                        "5",
+                        "23"
+                      ]
+                    }
+                  },
+                  "team": {
+                    "id": [
+                      "5",
+                      "23"
+                    ]
+                  }
+                }
+              }
+            },
+            "1": {
+              "leaders": {
+                "0": {
+                  "displayValue": [
+                    "14 CAR, 79 YDS",
+                    "16 CAR, 88 YDS"
+                  ],
+                  "value": [
+                    79.0,
+                    88.0
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "clock": [
+          900.0,
+          525.0
+        ],
+        "displayClock": [
+          "15:00",
+          "8:45"
+        ],
+        "type": {
+          "detail": [
+            "15:00 - 4th Quarter",
+            "8:45 - 4th Quarter"
+          ],
+          "shortDetail": [
+            "15:00 - 4th",
+            "8:45 - 4th"
+          ]
+        }
+      }
+    },
+    "1": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                1232,
+                1230
+              ]
+            }
+          }
+        }
+      }
+    },
+    "2": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                2794,
+                2802
+              ]
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                3424,
+                3392
+              ]
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                5829,
+                5838
+              ]
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                3676,
+                3749
+              ]
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $129",
+                "Tickets as low as $124"
+              ],
+              "numberAvailable": [
+                3630,
+                3695
+              ]
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                4797,
+                4817
+              ]
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                4637,
+                4765
+              ]
+            }
+          }
+        }
+      }
+    },
+    "13": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "summary": [
+                "Tickets as low as $186",
+                "Tickets as low as $169"
+              ],
+              "numberAvailable": [
+                3016,
+                3089
+              ]
+            }
+          }
+        }
+      }
+    },
+    "14": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                3029,
+                3033
+              ]
+            }
+          }
+        }
+      }
+    },
+    "15": {
+      "competitions": {
+        "0": {
+          "tickets": {
+            "0": {
+              "numberAvailable": [
+                2594,
+                2623
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
