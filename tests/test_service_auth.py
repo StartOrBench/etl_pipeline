@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import pytest
+import pipeline.service
 import pipeline.thirdpartyfantasy as tpf
 
 KEY = 'test-service-key'
@@ -13,6 +14,7 @@ def api(monkeypatch, token_server):
     url, received = token_server
     monkeypatch.setenv('STATS_SERVICE_KEY', KEY)
     monkeypatch.setattr(tpf, 'SOB_API_URL', url)
+    monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
     return received
 
 

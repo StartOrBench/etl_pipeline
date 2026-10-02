@@ -5,12 +5,11 @@ import python.espn_fetch_clean
 import python.db
 import httpx
 import os
-from service import service_token
+from pipeline.service import service_token
 
 logger = logging.getLogger(__name__)
 
 SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
-service_token_url = "/service-auth/token"
 standings_batch_url = "/fantasy/teams/standings/batch"
 rosters_batch_url = "/fantasy/rosters/batch"
 
