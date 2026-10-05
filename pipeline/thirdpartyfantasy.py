@@ -1,18 +1,15 @@
-import hashlib
-import hmac
 import logging
-import os
-import time
 import python.sleeper_fetch
 import python.sleeper_clean
 import python.espn_fetch_clean
 import python.db
 import httpx
+import os
+from pipeline.service import service_token
 
 logger = logging.getLogger(__name__)
 
 SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
-service_token_url = "/service-auth/token"
 standings_batch_url = "/fantasy/teams/standings/batch"
 rosters_batch_url = "/fantasy/rosters/batch"
 
@@ -111,23 +108,6 @@ def warn_if_empty(rows: list[dict], provider: str, external_id) -> None:
     # teams missing from the batch aren't cleared, so an empty league keeps its old rosters
     if not rows:
         logger.warning(f'No roster rows for {provider} league {external_id}; its rosters are left unchanged.')
-
-
-def service_token(client: httpx.Client) -> str:
-    """
-    Exchanges an HMAC-SHA256 signature of the current epoch-millis timestamp (hex, keyed with STATS_SERVICE_KEY) for a
-    short-lived SERVICE-role JWT -- the batch endpoints reject user tokens. The key itself never goes over the wire.
-    """
-    key = os.getenv('STATS_SERVICE_KEY')
-    if not key:
-        raise RuntimeError('STATS_SERVICE_KEY is not set')
-    timestamp = int(time.time() * 1000)
-    signature = hmac.new(key.encode(), str(timestamp).encode(), hashlib.sha256).hexdigest()
-    response = client.post(SOB_API_URL + service_token_url,
-                           json={'timestamp': timestamp, 'signature': signature},
-                           timeout=10)
-    response.raise_for_status()
-    return response.json()['token']
 
 def send_rosters_batch(rosters: list[dict]) -> bool:
     """

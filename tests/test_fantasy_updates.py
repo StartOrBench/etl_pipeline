@@ -42,6 +42,7 @@ def load_api_query(path: str) -> str:
 
 STANDINGS = load_queries('fantasy_standings_weekly.sql')
 ROSTERS = load_queries('fantasy_rosters_daily.sql')
+SCOREBOARD = load_queries('nfl_scores_concurrent.sql')
 IMPORT = {} if not API_SQL.is_dir() else {name: load_api_query(path) for name, path in {
     'insert_league': 'thirdparty/import/insertLeague.sql',
     'league_id': 'thirdparty/import/findLeagueId.sql',
@@ -325,3 +326,38 @@ def test_import_rerun_is_idempotent(cur, players):
     assert links(cur, league_id) == {1: user, 2: None}
     count = cur.execute('select count(*) from fantasy_rosters where roster_id = %s', (ids[1],)).fetchone()[0]
     assert count == 2
+
+
+GAME_ID = -1
+
+
+def upsert_game(cur, state, period, clock, home_score, away_score):
+    cur.execute(SCOREBOARD['upsert_scoreboard'], (GAME_ID, 2026, 4, '2026-10-02T00:15Z', state, 'STATUS_TEST', period,
+                                                   clock, 'CLE', home_score, 'PIT', away_score))
+
+
+def game(cur):
+    return cur.execute('select game_state, period, gameclock, home_score, away_score from nfl_scoreboard '
+                       'where gameid = %s', (GAME_ID,)).fetchone()
+
+
+def test_scoreboard_upsert_updates_live_game(cur):
+    upsert_game(cur, 'in', 4, '15:00', 21, 10)
+    upsert_game(cur, 'in', 4, '8:45', 21, 16)
+
+    assert game(cur) == ('in', 4, '8:45', 21, 16)
+
+
+def test_scoreboard_upsert_ignores_earlier_period(cur):
+    """A stale CDN response from an earlier period doesn't move the game backwards."""
+    upsert_game(cur, 'in', 4, '8:45', 21, 16)
+    upsert_game(cur, 'in', 3, '2:00', 21, 10)
+
+    assert game(cur) == ('in', 4, '8:45', 21, 16)
+
+
+def test_scoreboard_upsert_never_reopens_final(cur):
+    upsert_game(cur, 'post', 4, '0:00', 27, 24)
+    upsert_game(cur, 'in', 4, '2:00', 21, 20)
+
+    assert game(cur) == ('post', 4, '0:00', 27, 24)

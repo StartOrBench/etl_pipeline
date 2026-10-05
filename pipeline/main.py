@@ -8,7 +8,8 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy
+from pipeline import thirdpartyfantasy, nfl_scoreboard
+import python.db
 
 load_dotenv()
 DB_HOST = os.getenv('PGHOST')
@@ -27,16 +28,30 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
+# any constant works; it only has to be the same for every scoreboard run
+SCOREBOARD_LOCK_ID = 7_301_001
+
+def run_scoreboard():
+    """Runs the scoreboard poller unless another run already holds the lock, so overlapping cron runs don't
+    interleave their writes. The lock is released when the connection closes."""
+    with python.db.connect() as conn:
+        if not conn.execute('select pg_try_advisory_lock(%s)', (SCOREBOARD_LOCK_ID,)).fetchone()[0]:
+            logger.info('Another scoreboard run is in progress; exiting.')
+            return
+        conn.commit()
+        nfl_scoreboard.update_nfl_scoreboard()
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("process", choices=["standings", "rosters"])
+    parser.add_argument("process", choices=["standings", "rosters", "scoreboard"])
     args = parser.parse_args()
 
     if args.process == "standings":
         thirdpartyfantasy.update_league_standings()
     elif args.process == "rosters":
         thirdpartyfantasy.update_rosters()
+    elif args.process == "scoreboard":
+        run_scoreboard()
     else:
         print(f"{args.process} Not yet implemented")
 
