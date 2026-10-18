@@ -13,6 +13,7 @@ numpy>=2.0
 espn-api>=0.46              # ESPN fantasy leagues
 httpx>=0.28                 # Sleeper API + the SpringAPI batch endpoints
 jsondiff>=2.2               # finds the live games between scoreboard polls
+nflreadpy                   # final stats for postgame
 
 # --- Tests ---
 pytest>=9.0

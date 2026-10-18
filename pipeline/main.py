@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy, nfl_scoreboard
+from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats
 import python.db
 
 load_dotenv()
@@ -43,7 +43,7 @@ def run_scoreboard():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("process", choices=["standings", "rosters", "scoreboard"])
+    parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "final_stats"])
     args = parser.parse_args()
 
     if args.process == "standings":
@@ -52,6 +52,8 @@ def main():
         thirdpartyfantasy.update_rosters()
     elif args.process == "scoreboard":
         run_scoreboard()
+    elif args.process == "final_stats":
+        nfl_final_stats.update_final_stats()
     else:
         print(f"{args.process} Not yet implemented")
 
