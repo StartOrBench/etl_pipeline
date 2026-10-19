@@ -1,0 +1,121 @@
+"""Final stats tests. nflreadpy and the database are faked; only test_fetching_live hits nflverse."""
+import os
+import uuid
+import pytest
+import pipeline.nfl_final_stats as fs
+import pipeline.service
+from tests.conftest import make_capture_handler, run_server
+
+MAHOMES, KELCE = '00-0033873', '00-0030506'
+MAHOMES_ID, KELCE_ID = uuid.uuid4(), uuid.uuid4()
+ID_LINK = [(MAHOMES, MAHOMES_ID), (KELCE, KELCE_ID)]
+
+
+class FakeConn:
+    """Stands in for both `with conn:` and `with conn.cursor() as cur:`, answering with nfl_player_id_link rows."""
+    def __init__(self, rows):
+        self.rows = rows
+        self.query = None
+
+    def cursor(self):
+        return self
+
+    def execute(self, query, params=None):
+        self.query = query
+
+    def fetchall(self):
+        return self.rows
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+@pytest.mark.skipif(not os.getenv('NFL_LIVE'), reason='set NFL_LIVE=1 to hit nflverse')
+def test_fetching_live():
+    rows = fs.python.nfl_stats_clean.clean_nfl_player_weekly_stats(fs.get_final_player_stats_week())
+
+    assert rows and all(row['player_id'].startswith('00-') for row in rows)
+
+
+def test_link_swaps_gsis_for_uuid():
+    rows = [{'player_id': MAHOMES, 'week': 1, 'passing_yards': 300}]
+
+    linked = fs.link_player_ids(dict(ID_LINK), rows)
+
+    assert linked == [{'player_id': str(MAHOMES_ID), 'week': 1, 'passing_yards': 300}]
+    assert rows[0]['player_id'] == MAHOMES                            # input rows aren't mutated
+
+
+def test_link_drops_unknown_players():
+    rows = [{'player_id': MAHOMES}, {'player_id': '00-9999999'}, {'player_id': None}]
+
+    assert [row['player_id'] for row in fs.link_player_ids(dict(ID_LINK), rows)] == [str(MAHOMES_ID)]
+
+
+def test_link_empty():
+    assert fs.link_player_ids(dict(ID_LINK), []) == []
+    assert fs.link_player_ids({}, [{'player_id': MAHOMES}]) == []
+
+
+def test_clean_stats_links_players_not_teams(monkeypatch):
+    conn = FakeConn(ID_LINK)
+    monkeypatch.setattr(fs.python.db, 'connect', lambda: conn)
+    for name in ('player_stats_week', 'player_stats_season', 'team_stats_week', 'team_stats_season'):
+        monkeypatch.setattr(fs, f'get_final_{name}', lambda: None)
+    clean = fs.python.nfl_stats_clean
+    monkeypatch.setattr(clean, 'clean_nfl_player_weekly_stats',
+                        lambda _: [{'player_id': MAHOMES, 'week': 1}, {'player_id': '00-9999999', 'week': 1}])
+    monkeypatch.setattr(clean, 'clean_nfl_player_season_stats', lambda _: [{'player_id': KELCE, 'season': 2026}])
+    monkeypatch.setattr(clean, 'clean_nfl_team_weekly_stats', lambda _: [{'team': 'KC', 'week': 1}])
+    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', lambda _: [{'team': 'KC', 'season': 2026}])
+
+    player_week, player_season, team_week, team_season = fs.clean_stats()
+
+    assert 'nfl_player_id_link' in conn.query
+    assert player_week == [{'player_id': str(MAHOMES_ID), 'week': 1}]
+    assert player_season == [{'player_id': str(KELCE_ID), 'season': 2026}]
+    assert team_week == [{'team': 'KC', 'week': 1}]
+    assert team_season == [{'team': 'KC', 'season': 2026}]
+
+
+STATS = ([{'player_id': str(MAHOMES_ID), 'week': 1}], [{'player_id': str(MAHOMES_ID), 'season': 2026}],
+         [{'team': 'KC', 'week': 1}], [{'team': 'KC', 'season': 2026}])
+
+
+def test_send_stats_batch_splits_week_and_season(monkeypatch, token_server):
+    url, received = token_server
+    monkeypatch.setenv('STATS_SERVICE_KEY', 'test-service-key')
+    monkeypatch.setattr(fs, 'SOB_API_URL', url)
+    monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
+    player_week, player_season, team_week, team_season = STATS
+
+    assert fs.send_stats_batch(STATS)
+
+    week_token, week_request, season_token, season_request = received
+    assert week_token['path'] == season_token['path'] == '/service-auth/token'
+    assert week_request['path'] == '/stats/weekly/final/batch'
+    assert week_request['body'] == [player_week, team_week]
+    assert season_request['path'] == '/stats/season/final/batch'
+    assert season_request['body'] == [player_season, team_season]
+    assert all(r['headers']['Authorization'] == 'Bearer service.jwt' for r in (week_request, season_request))
+
+
+def test_send_nothing_skips_request(monkeypatch, token_server):
+    url, received = token_server
+    monkeypatch.setattr(fs, 'SOB_API_URL', url)
+
+    assert fs.send_stats_batch(())
+    assert received == []
+
+
+def test_send_failure_returns_false(monkeypatch):
+    handler, _ = make_capture_handler(status=500)
+    monkeypatch.setenv('STATS_SERVICE_KEY', 'test-service-key')
+    with run_server(handler) as url:
+        monkeypatch.setattr(fs, 'SOB_API_URL', url)
+        monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
+
+        assert not fs.send_stats_batch(STATS)
