@@ -16,12 +16,27 @@ def to_pandas(data) -> pd.DataFrame:
         return pd.DataFrame(data.to_dicts())
     return pd.DataFrame(data)
 
+def select_table_columns(df: pd.DataFrame, columns: list[str], table: str) -> pd.DataFrame:
+    """Keeps exactly the table's columns in table order: extras dropped, missing ones added as None."""
+    if not columns:
+        raise ValueError(f'no columns found for {table}')
+    extra = sorted(set(df.columns) - set(columns))
+    missing = [col for col in columns if col not in df.columns]
+    if extra:
+        logger.info(f'{table}: dropping columns not in the table: {extra}')
+    if missing:
+        logger.warning(f'{table}: columns missing from source, sent as null: {missing}')
+    df = df.assign(**{col: None for col in missing})
+    return df[columns]
 
-def clean_nfl_player_weekly_stats(data: pd.DataFrame | list) -> list[dict]:
+def pre_link(columns: list[str]) -> list[str]:
+    """Team frames keep nflverse's team abbreviation where team_id goes; link_team_ids swaps it."""
+    return ['team' if col == 'team_id' else col for col in columns]
+
+
+def clean_nfl_player_weekly_stats(data: pd.DataFrame | list, columns: dict[str, str]) -> list[dict]:
     df = to_pandas(data)
     try:
-        df = df.drop(columns=['player_name', 'headshot_url', 'player_display_name', 'position', 'position_group', 'gwfg_made', 'gwfg_att',
-                              'gwfg_missed', 'gwfg_blocked', 'gwfg_distance', 'game_id'])
         int_cols = ['season', 'week', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions',
                  'sacks_suffered', 'sack_yards_lost', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
                  'passing_yards_after_catch', 'passing_first_downs', 'passing_2pt_conversions',
@@ -48,6 +63,7 @@ def clean_nfl_player_weekly_stats(data: pd.DataFrame | list) -> list[dict]:
         float_cols = ['passing_epa', 'passing_cpoe', 'pacr', 'rushing_epa', 'receiving_epa', 'racr', 'target_share',
                  'air_yards_share', 'wopr', 'def_sacks', 'fg_pct', 'pat_pct', 'fantasy_points', 'fantasy_points_ppr']
         df[float_cols] = df[float_cols].astype(float).round(2)
+        df = select_table_columns(df, list(columns), 'nfl_player_weekly_stats')
 
     except Exception as e:
         logger.error(f'Error altering weekly player stats dataframe: {e}. Returning no rows.')
@@ -56,12 +72,9 @@ def clean_nfl_player_weekly_stats(data: pd.DataFrame | list) -> list[dict]:
     logger.info('Player weekly stats cleaned.')
     return to_records(df)
 
-def clean_nfl_player_season_stats(data: pd.DataFrame | list) -> list[dict]:
+def clean_nfl_player_season_stats(data: pd.DataFrame | list, columns: dict[str, str]) -> list[dict]:
     df = to_pandas(data)
     try:
-        df = df.drop(
-            columns=['player_name', 'headshot_url', 'player_display_name', 'position', 'position_group', 'gwfg_made',
-                     'gwfg_att', 'gwfg_missed', 'gwfg_blocked', 'gwfg_distance_list'])
         df = df.rename(columns={'recent_team': 'team'})
         int_cols = ['season', 'games', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions',
                     'sacks_suffered', 'sack_yards_lost', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
@@ -90,6 +103,7 @@ def clean_nfl_player_season_stats(data: pd.DataFrame | list) -> list[dict]:
                       'air_yards_share', 'wopr', 'def_sacks', 'fg_pct', 'pat_pct', 'fantasy_points',
                       'fantasy_points_ppr']
         df[float_cols] = df[float_cols].astype(float).round(2)
+        df = select_table_columns(df, list(columns), 'nfl_player_seasonal_stats')
 
     except Exception as e:
         logger.error(f'Error altering player seasonal stats dataframe: {e}. Returning no rows.')
@@ -98,10 +112,9 @@ def clean_nfl_player_season_stats(data: pd.DataFrame | list) -> list[dict]:
     logger.info('Player season stats cleaned.')
     return to_records(df)
 
-def clean_nfl_team_weekly_stats(data: pd.DataFrame | list) -> list[dict]:
+def clean_nfl_team_weekly_stats(data: pd.DataFrame | list, columns: dict[str, str]) -> list[dict]:
     df = to_pandas(data)
     try:
-        df = df.drop(columns=['gwfg_made', 'gwfg_att', 'gwfg_missed', 'gwfg_blocked', 'gwfg_distance', 'game_id'])
         int_cols = ['season', 'week', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions',
                  'sacks_suffered', 'sack_yards_lost', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
                  'passing_yards_after_catch', 'passing_first_downs', 'passing_2pt_conversions',
@@ -118,6 +131,7 @@ def clean_nfl_team_weekly_stats(data: pd.DataFrame | list) -> list[dict]:
 
         float_cols = ['passing_epa', 'passing_cpoe', 'rushing_epa', 'receiving_epa','def_sacks','fg_pct', 'pat_pct']
         df[float_cols] = df[float_cols].astype(float).round(2)
+        df = select_table_columns(df, pre_link(list(columns)), 'nfl_team_weekly_stats')
 
     except Exception as e:
         logger.error(f'Error altering weekly team stats dataframe: {e}. Returning no rows.')
@@ -126,10 +140,9 @@ def clean_nfl_team_weekly_stats(data: pd.DataFrame | list) -> list[dict]:
     logger.info('Team weekly stats cleaned.')
     return to_records(df)
 
-def clean_nfl_team_seasonal_stats(data: pd.DataFrame | list) -> list[dict]:
+def clean_nfl_team_seasonal_stats(data: pd.DataFrame | list, columns: dict[str, str]) -> list[dict]:
     df = to_pandas(data)
     try:
-        df = df.drop(columns=['gwfg_made', 'gwfg_att', 'gwfg_missed', 'gwfg_blocked', 'gwfg_distance_list'])
         int_cols = ['season', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions',
                  'sacks_suffered', 'sack_yards_lost', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
                  'passing_yards_after_catch', 'passing_first_downs', 'passing_2pt_conversions',
@@ -146,6 +159,7 @@ def clean_nfl_team_seasonal_stats(data: pd.DataFrame | list) -> list[dict]:
 
         float_cols = ['passing_epa', 'passing_cpoe', 'rushing_epa', 'receiving_epa','def_sacks', 'fg_pct', 'pat_pct']
         df[float_cols] = df[float_cols].astype(float).round(2)
+        df = select_table_columns(df, pre_link(list(columns)), 'nfl_team_seasonal_stats')
 
     except Exception as e:
         logger.error(f'Error altering seasonal team stats dataframe: {e}. Returning no rows.')

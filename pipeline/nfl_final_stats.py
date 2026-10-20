@@ -11,6 +11,7 @@ final_stats_urls = ('/stats/weekly/final/batch',         # player week
                     '/stats/season/final/batch',         # player season
                     '/stats/weekly/team/final/batch',    # team week
                     '/stats/season/team/final/batch')    # team season
+stats_tables = ('nfl_player_weekly_stats', 'nfl_player_seasonal_stats', 'nfl_team_weekly_stats', 'nfl_team_seasonal_stats')
 logger = logging.getLogger(__name__)
 SEASON = 2026
 
@@ -38,19 +39,22 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     """
     Clean the final stats data
     """
-    player_week = python.nfl_stats_clean.clean_nfl_player_weekly_stats(get_final_player_stats_week())
-    player_season = python.nfl_stats_clean.clean_nfl_player_season_stats(get_final_player_stats_season())
-    team_week = python.nfl_stats_clean.clean_nfl_team_weekly_stats(get_final_team_stats_week())
-    team_season = python.nfl_stats_clean.clean_nfl_team_seasonal_stats(get_final_team_stats_season())
-
-    # Join given ids (gsis_id, team abbreviation) to our player and team ids (uuid)
     conn = python.db.connect()
     with conn:
         with conn.cursor() as cur:
+            player_week_cols, player_season_cols, team_week_cols, team_season_cols = (
+                table_columns(cur, table) for table in stats_tables)
+            # Join given ids (gsis_id, team abbreviation) to our player and team ids (uuid)
             cur.execute('''select gsis_id, player_id from nfl_player_id_link where gsis_id is not null;''')
             ids = dict(cur.fetchall())
             cur.execute('''select team_key, team_id from nfl_team_info where team_key is not null;''')
             team_ids = dict(cur.fetchall())
+
+    clean = python.nfl_stats_clean
+    player_week = clean.clean_nfl_player_weekly_stats(get_final_player_stats_week(), player_week_cols)
+    player_season = clean.clean_nfl_player_season_stats(get_final_player_stats_season(), player_season_cols)
+    team_week = clean.clean_nfl_team_weekly_stats(get_final_team_stats_week(), team_week_cols)
+    team_season = clean.clean_nfl_team_seasonal_stats(get_final_team_stats_season(), team_season_cols)
 
     player_week = link_player_ids(ids, player_week)
     player_season = link_player_ids(ids, player_season)
@@ -58,6 +62,12 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     team_season = link_team_ids(team_ids, team_season)
 
     return player_week, player_season, team_week, team_season
+
+def table_columns(cur, table: str) -> dict[str, str]:
+    """Column name -> data type for a public table, in table order."""
+    cur.execute('''select column_name, data_type from information_schema.columns
+                   where table_schema = 'public' and table_name = %s order by ordinal_position;''', (table,))
+    return dict(cur.fetchall())
 
 def link_player_ids(ids: dict, rows: list[dict]) -> list[dict]:
     """

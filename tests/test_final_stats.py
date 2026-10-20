@@ -1,9 +1,11 @@
 """Final stats tests. nflreadpy and the database are faked; only test_fetching_live hits nflverse."""
 import os
 import uuid
+import pandas as pd
 import pytest
 import pipeline.nfl_final_stats as fs
 import pipeline.service
+import python.nfl_stats_clean as clean
 from tests.conftest import make_capture_handler, run_server
 
 MAHOMES, KELCE = '00-0033873', '00-0030506'
@@ -25,7 +27,8 @@ class FakeConn:
 
     def execute(self, query, params=None):
         self.queries.append(query)
-        self.rows = next(rows for table, rows in self.answers.items() if table in query)
+        text = ' '.join([query, *map(str, params or ())])
+        self.rows = next(rows for table, rows in self.answers.items() if table in text)
 
     def fetchall(self):
         return self.rows
@@ -39,9 +42,12 @@ class FakeConn:
 
 @pytest.mark.skipif(not os.getenv('NFL_LIVE'), reason='set NFL_LIVE=1 to hit nflverse')
 def test_fetching_live():
-    rows = fs.python.nfl_stats_clean.clean_nfl_player_weekly_stats(fs.get_final_player_stats_week())
+    columns = {'player_id': 'uuid', 'season': 'integer', 'week': 'integer'}
+    rows = fs.python.nfl_stats_clean.clean_nfl_player_weekly_stats(fs.get_final_player_stats_week(), columns)
 
-    assert rows and all(row['player_id'].startswith('00-') for row in rows)
+    assert rows and all(list(row) == list(columns) for row in rows)
+    # nflverse has a nameless row with no player_id each week; link_player_ids drops it
+    assert all(row['player_id'] is None or row['player_id'].startswith('00-') for row in rows)
 
 
 def test_link_swaps_gsis_for_uuid():
@@ -88,22 +94,47 @@ def test_link_team_empty():
     assert fs.link_team_ids({}, [{'team': 'KC'}]) == []
 
 
+def test_select_table_columns_drops_extras_and_adds_missing_in_table_order(caplog):
+    df = pd.DataFrame([{'week': 1, 'player_id': 'p', 'headshot_url': 'x'}])
+
+    with caplog.at_level('INFO'):
+        out = clean.select_table_columns(df, ['player_id', 'season', 'week'], 'nfl_player_weekly_stats')
+
+    assert out.to_dict('records') == [{'player_id': 'p', 'season': None, 'week': 1}]
+    assert list(out.columns) == ['player_id', 'season', 'week']
+    assert "dropping columns not in the table: ['headshot_url']" in caplog.text
+    assert "sent as null: ['season']" in caplog.text
+
+
+def test_select_table_columns_refuses_a_table_with_no_columns():
+    with pytest.raises(ValueError):
+        clean.select_table_columns(pd.DataFrame([{'week': 1}]), [], 'nfl_missing_table')
+
+
+def test_pre_link_keeps_team_where_team_id_goes():
+    assert clean.pre_link(['team_id', 'season', 'week']) == ['team', 'season', 'week']
+
+
 def test_clean_stats_links_players_and_teams(monkeypatch):
-    conn = FakeConn({'nfl_player_id_link': ID_LINK, 'nfl_team_info': TEAM_LINK})
+    columns = {table: [(f'{table}_col', 'integer')] for table in fs.stats_tables}
+    conn = FakeConn({**columns, 'nfl_player_id_link': ID_LINK, 'nfl_team_info': TEAM_LINK})
     monkeypatch.setattr(fs.python.db, 'connect', lambda: conn)
     for name in ('player_stats_week', 'player_stats_season', 'team_stats_week', 'team_stats_season'):
         monkeypatch.setattr(fs, f'get_final_{name}', lambda: None)
-    clean = fs.python.nfl_stats_clean
+    got_columns = []
+    def fake_clean(rows):
+        return lambda _, cols: got_columns.append(cols) or rows
     monkeypatch.setattr(clean, 'clean_nfl_player_weekly_stats',
-                        lambda _: [{'player_id': MAHOMES, 'week': 1}, {'player_id': '00-9999999', 'week': 1}])
-    monkeypatch.setattr(clean, 'clean_nfl_player_season_stats', lambda _: [{'player_id': KELCE, 'season': 2026}])
+                        fake_clean([{'player_id': MAHOMES, 'week': 1}, {'player_id': '00-9999999', 'week': 1}]))
+    monkeypatch.setattr(clean, 'clean_nfl_player_season_stats', fake_clean([{'player_id': KELCE, 'season': 2026}]))
     monkeypatch.setattr(clean, 'clean_nfl_team_weekly_stats',
-                        lambda _: [{'team': 'KC', 'week': 1, 'opponent_team': 'LV'}, {'team': 'XYZ', 'week': 1}])
-    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', lambda _: [{'team': 'LA', 'season': 2026}])
+                        fake_clean([{'team': 'KC', 'week': 1, 'opponent_team': 'LV'}, {'team': 'XYZ', 'week': 1}]))
+    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', fake_clean([{'team': 'LA', 'season': 2026}]))
 
     player_week, player_season, team_week, team_season = fs.clean_stats()
 
-    assert len(conn.queries) == 2                                     # both lookups share one connection
+    assert len(conn.queries) == 6                                     # all lookups share one connection
+    assert got_columns == [{f'{table}_col': 'integer'} for table in fs.stats_tables]
     assert player_week == [{'player_id': str(MAHOMES_ID), 'week': 1}]
     assert player_season == [{'player_id': str(KELCE_ID), 'season': 2026}]
     assert team_week == [{'team_id': str(KC_ID), 'week': 1, 'opponent_team': 'LV'}]
