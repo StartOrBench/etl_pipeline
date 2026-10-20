@@ -10,7 +10,7 @@ the API lives in [SpringAPI](https://github.com/StartOrBench/SpringAPI).
 |---|---|---|---|
 | Rosters | `python -m pipeline.main rosters` | Daily, 8:00 AM ET | Refetches every imported Sleeper/ESPN league's rosters and replaces them via `POST /fantasy/rosters/batch` |
 | Standings | `python -m pipeline.main standings` | Tuesdays, 8:00 AM ET | Refetches wins/losses/points and each league's current week, and upserts them via `POST /fantasy/teams/standings/batch` |
-| Scoreboard | `python -m pipeline.main scoreboard` | Game days, shortly before each kickoff window | Polls ESPN's NFL scoreboard every 30s and upserts the games that changed via `POST /nfl/scoreboard/batch` (endpoint not in SpringAPI yet). Exits once no game is live or kicking off within 15 minutes; a second run started while one is going exits immediately |
+| Scoreboard | `python -m pipeline.main scoreboard` | Game days, shortly before each kickoff window | Polls ESPN's NFL scoreboard every 30s and upserts the games that changed via `POST /nfl/scoreboard/batch`. Exits once no game is live or kicking off within 15 minutes; a second run started while one is going exits immediately |
 
 Leagues get into the database through the API's `POST /import` (a user linking their Sleeper or ESPN
 account). These jobs only refresh leagues that are already there.

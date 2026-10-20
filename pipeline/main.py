@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats
+from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores
 import python.db
 
 load_dotenv()
@@ -30,6 +30,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 # any constant works; it only has to be the same for every scoreboard run
 SCOREBOARD_LOCK_ID = 7_301_001
+BOXSCORES_LOCK_ID = 7_301_002
 
 def run_scoreboard():
     """Runs the scoreboard poller unless another run already holds the lock, so overlapping cron runs don't
@@ -41,9 +42,18 @@ def run_scoreboard():
         conn.commit()
         nfl_scoreboard.update_nfl_scoreboard()
 
+def run_boxscores():
+    """Runs the box score poller unless another run already holds the lock, same as run_scoreboard."""
+    with python.db.connect() as conn:
+        if not conn.execute('select pg_try_advisory_lock(%s)', (BOXSCORES_LOCK_ID,)).fetchone()[0]:
+            logger.info('Another boxscores run is in progress; exiting.')
+            return
+        conn.commit()
+        nfl_boxscores.update_nfl_boxscores()
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "final_stats"])
+    parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats"])
     args = parser.parse_args()
 
     if args.process == "standings":
@@ -52,6 +62,8 @@ def main():
         thirdpartyfantasy.update_rosters()
     elif args.process == "scoreboard":
         run_scoreboard()
+    elif args.process == "boxscores":
+        run_boxscores()
     elif args.process == "final_stats":
         nfl_final_stats.update_final_stats()
     else:

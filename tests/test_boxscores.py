@@ -1,0 +1,193 @@
+"""Box score poller tests. Sleeper, ESPN and the database are faked; only test_fetching_live hits Sleeper."""
+import json
+import os
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+import httpx
+import pytest
+import pipeline.nfl_boxscores as bx
+import pipeline.service
+
+FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'nfl'
+# an hour after the Thursday game in the fixtures kicked off; the next kickoff is Sunday
+GAME_NIGHT = datetime(2026, 10, 2, 1, 15, tzinfo=timezone.utc)
+MAHOMES, KELCE = 4046, 1466
+MAHOMES_ID, KELCE_ID = uuid.uuid4(), uuid.uuid4()
+IDS = {MAHOMES: MAHOMES_ID, KELCE: KELCE_ID}
+
+
+def scoreboard(n: int) -> dict:
+    with open(FIXTURES / f'scoreboard-{n}.json') as f:
+        return json.load(f)
+
+
+def line(player_id, **stats) -> dict:
+    """One raw Sleeper stats entry."""
+    return {'player_id': str(player_id), 'stats': stats}
+
+
+def rows(mahomes_yds=0, kelce_rec=0) -> list[dict]:
+    return bx.stat_line([line(MAHOMES, pass_yd=mahomes_yds), line(KELCE, rec=kelce_rec), line('KC', pts_allow=7)])
+
+
+@pytest.mark.skipif(not os.getenv('SLEEPER_LIVE'), reason='set SLEEPER_LIVE=1 to hit Sleeper')
+def test_fetching_live():
+    assert all(isinstance(row['player_id'], int) for row in bx.fetch_nfl_boxscores())
+
+
+def test_stat_line_skips_teams_and_fills_zeros():
+    stats = bx.stat_line([line(MAHOMES, pass_yd=312.0, pass_td=3, points_ppr=26.48), line('KC', pts_allow=7)])
+
+    assert len(stats) == 1
+    row = stats[0]
+    assert (row['player_id'], row['passing_yards'], row['passing_tds']) == (MAHOMES, 312, 3)
+    assert row['fantasy_points_ppr'] == 26.48
+    assert row['carries'] == row['fg_made'] == 0
+
+
+def test_diff_unchanged():
+    assert bx.fetch_boxscores_diff(rows(100), rows(100)) == []
+
+
+def test_diff_one_player_changed():
+    changed = bx.fetch_boxscores_diff(rows(100, 3), rows(150, 3))
+
+    assert [(row['player_id'], row['passing_yards']) for row in changed] == [(MAHOMES, 150)]
+
+
+def test_diff_new_player():
+    old = rows()[:1]
+
+    assert [row['player_id'] for row in bx.fetch_boxscores_diff(old, rows())] == [KELCE]
+
+
+def test_link_swaps_sleeper_id_for_uuid():
+    linked = bx.link_player_ids(IDS, rows() + bx.stat_line([line(9999)]))
+
+    assert [row['player_id'] for row in linked] == [str(MAHOMES_ID), str(KELCE_ID)]
+
+
+class FakeConn:
+    """Stands in for both `with conn:` and `with conn.cursor() as cur:`, answering with nfl_player_id_link rows."""
+    def cursor(self):
+        return self
+
+    def execute(self, query, params=None):
+        self.query = query
+
+    def fetchall(self):
+        return list(IDS.items())
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def test_load_player_ids(monkeypatch):
+    monkeypatch.setattr(bx.python.db, 'connect', FakeConn)
+
+    assert bx.load_player_ids() == IDS
+
+
+class Run:
+    """Drives update_nfl_boxscores with fake Sleeper polls and ESPN scoreboards, recording every send and sleep."""
+
+    def __init__(self, polls, scoreboards, send_results=()):
+        self.polls = list(polls)
+        self.scoreboards = list(scoreboards)
+        self.send_results = list(send_results)
+        self.sent, self.sleeps = [], 0
+        self.clock = GAME_NIGHT
+
+    def fetch(self):
+        poll = self.polls.pop(0)
+        if isinstance(poll, Exception):
+            raise poll
+        return poll
+
+    def fetch_sb(self):
+        board = self.scoreboards.pop(0) if len(self.scoreboards) > 1 else self.scoreboards[0]
+        if isinstance(board, Exception):
+            raise board
+        return scoreboard(board)
+
+    def send(self, rows):
+        self.sent.append(rows)
+        return self.send_results.pop(0) if self.send_results else True
+
+    def sleep(self, _):
+        self.sleeps += 1
+
+    def __call__(self):
+        bx.update_nfl_boxscores(fetch=self.fetch, fetch_sb=self.fetch_sb, send=self.send, sleep=self.sleep,
+                                now=lambda: self.clock, ids=IDS)
+        return self
+
+
+def test_loop_seeds_then_sends_changes_until_final():
+    run = Run([rows(100, 3), rows(150, 3), rows(150, 5)], [2, 2, 3])()
+
+    assert [row['player_id'] for row in run.sent[0]] == [str(MAHOMES_ID), str(KELCE_ID)]   # seed every player
+    assert [(r['player_id'], r['passing_yards']) for r in run.sent[1]] == [(str(MAHOMES_ID), 150)]
+    assert [(r['player_id'], r['receptions']) for r in run.sent[2]] == [(str(KELCE_ID), 5)]
+    assert run.polls == [] and run.sleeps == 2                        # exits once the scoreboard is final
+
+
+def test_loop_skips_send_when_nothing_changed():
+    run = Run([rows(100), rows(100), rows(100)], [2, 2, 3])()
+
+    assert len(run.sent) == 1 and run.polls == []
+
+
+def test_loop_resends_after_failed_send():
+    run = Run([rows(100), rows(150), rows(150), rows(150)], [2, 2, 3], send_results=[True, False])()
+
+    assert run.sent[1] == run.sent[2]                                 # the failed batch is in the next diff
+
+
+def test_loop_does_not_exit_until_last_lines_are_delivered():
+    run = Run([rows(100), rows(150)], [3], send_results=[False, True])()
+
+    assert len(run.sent) == 2 and run.polls == []                     # failed seed retried before stopping
+
+
+def test_loop_survives_fetch_errors():
+    run = Run([rows(100), httpx.ConnectError('down'), rows(150), rows(150)],
+              [httpx.ConnectError('espn down'), 2, 3])()
+
+    assert len(run.sent) == 2 and run.polls == []
+
+
+def test_loop_stops_at_max_runtime():
+    run = Run([rows(100)] * 5, [2])
+    run.sleep = lambda _: setattr(run, 'clock', run.clock + bx.MAX_RUNTIME / 4)
+    run()
+
+    assert len(run.polls) == 1                                        # 4 polls fit in MAX_RUNTIME
+
+
+def test_send_boxscores_batch(monkeypatch, token_server):
+    url, received = token_server
+    monkeypatch.setenv('STATS_SERVICE_KEY', 'test-service-key')
+    monkeypatch.setattr(bx, 'SOB_API_URL', url)
+    monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
+    linked = bx.link_player_ids(IDS, rows(100))
+
+    assert bx.send_boxscores_batch(linked)
+
+    token_request, batch_request = received
+    assert token_request['path'] == '/service-auth/token'
+    assert batch_request['path'] == '/stats/weekly/live/batch'
+    assert batch_request['headers']['Authorization'] == 'Bearer service.jwt'
+    assert batch_request['body'] == linked
+
+
+def test_send_nothing_skips_request(monkeypatch, token_server):
+    url, received = token_server
+    monkeypatch.setattr(bx, 'SOB_API_URL', url)
+
+    assert bx.send_boxscores_batch([])
+    assert received == []
