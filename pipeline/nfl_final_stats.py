@@ -1,4 +1,3 @@
-import datetime
 import nflreadpy as nfl
 import logging
 import python.nfl_stats_clean
@@ -8,8 +7,11 @@ import os
 from pipeline.service import service_token
 
 SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
-weekly_final_stats_url = '/stats/weekly/final/batch'
-season_final_stats_url = '/stats/season/final/batch'
+# one route per row type, in the same order as clean_stats() returns them
+final_stats_urls = ('/stats/weekly/final/batch',         # player week
+                    '/stats/season/final/batch',         # player season
+                    '/stats/weekly/team/final/batch',    # team week
+                    '/stats/season/team/final/batch')    # team season
 logger = logging.getLogger(__name__)
 SEASON = 2026
 
@@ -71,32 +73,27 @@ def link_player_ids(ids: dict, rows: list[dict]) -> list[dict]:
 
 def send_stats_batch(stats: tuple[list[dict], list[dict], list[dict], list[dict]]) -> bool:
     """
-    Sends stats to API endpoint: player_week, player_season, team_week, team_season.
-    Returns true if stats sent successfully.
+    Posts player_week, player_season, team_week and team_season each to its own route, as a bare list.
+    An empty list is skipped (the API rejects []). A failed post doesn't stop the rest.
+    Returns True only if every non-empty list was delivered.
     """
-    if not stats:
-        logger.info('No player or team stats to send.')
-        return True
-
-    try:
-        with httpx.Client() as client:
-            response = client.post(SOB_API_URL + weekly_final_stats_url,
-                                   json=[stats[0], stats[2]],
-                                   headers={'Authorization': f'Bearer {service_token(client)}'},
-                                   timeout=10)
-            response.raise_for_status()
-            logger.info(f'Sent weekly finalized stats for {datetime.date.today()}.')
-
-            response = client.post(SOB_API_URL + season_final_stats_url,
-                               json=[stats[1], stats[3]],
-                               headers={'Authorization': f'Bearer {service_token(client)}'},
-                               timeout=10)
-            response.raise_for_status()
-            logger.info(f'Sent season finalized stats for {datetime.date.today()}.')
-        return True
-    except Exception as e:
-        logger.error(f'Error sending finalized stats batch: {e}')
-        return False
+    delivered = True
+    with httpx.Client() as client:
+        for url, rows in zip(final_stats_urls, stats):
+            if not rows:
+                logger.info(f'No rows for {url}; skipped.')
+                continue
+            try:
+                response = client.post(SOB_API_URL + url,
+                                       json=rows,
+                                       headers={'Authorization': f'Bearer {service_token(client)}'},
+                                       timeout=10)
+                response.raise_for_status()
+                logger.info(f'Sent {len(rows)} rows to {url}.')
+            except Exception as e:
+                logger.error(f'Error sending {url}: {e}')
+                delivered = False
+    return delivered
 
 def update_final_stats():
     send_stats_batch(clean_stats())

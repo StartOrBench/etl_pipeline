@@ -85,22 +85,33 @@ STATS = ([{'player_id': str(MAHOMES_ID), 'week': 1}], [{'player_id': str(MAHOMES
          [{'team': 'KC', 'week': 1}], [{'team': 'KC', 'season': 2026}])
 
 
-def test_send_stats_batch_splits_week_and_season(monkeypatch, token_server):
+def test_send_stats_batch_posts_each_list_to_its_route(monkeypatch, token_server):
     url, received = token_server
     monkeypatch.setenv('STATS_SERVICE_KEY', 'test-service-key')
     monkeypatch.setattr(fs, 'SOB_API_URL', url)
     monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
-    player_week, player_season, team_week, team_season = STATS
 
     assert fs.send_stats_batch(STATS)
 
-    week_token, week_request, season_token, season_request = received
-    assert week_token['path'] == season_token['path'] == '/service-auth/token'
-    assert week_request['path'] == '/stats/weekly/final/batch'
-    assert week_request['body'] == [player_week, team_week]
-    assert season_request['path'] == '/stats/season/final/batch'
-    assert season_request['body'] == [player_season, team_season]
-    assert all(r['headers']['Authorization'] == 'Bearer service.jwt' for r in (week_request, season_request))
+    tokens, posts = received[0::2], received[1::2]                    # each post fetches its own token first
+    assert all(t['path'] == '/service-auth/token' for t in tokens)
+    assert [p['path'] for p in posts] == ['/stats/weekly/final/batch', '/stats/season/final/batch',
+                                          '/stats/weekly/team/final/batch', '/stats/season/team/final/batch']
+    assert [p['body'] for p in posts] == list(STATS)                  # each body is its own bare list
+    assert all(p['headers']['Authorization'] == 'Bearer service.jwt' for p in posts)
+
+
+def test_send_skips_empty_list_but_sends_the_rest(monkeypatch, token_server):
+    url, received = token_server
+    monkeypatch.setenv('STATS_SERVICE_KEY', 'test-service-key')
+    monkeypatch.setattr(fs, 'SOB_API_URL', url)
+    monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
+    player_week, _, team_week, team_season = STATS
+
+    assert fs.send_stats_batch((player_week, [], team_week, team_season))
+
+    assert [p['path'] for p in received[1::2]] == ['/stats/weekly/final/batch', '/stats/weekly/team/final/batch',
+                                                   '/stats/season/team/final/batch']
 
 
 def test_send_nothing_skips_request(monkeypatch, token_server):
@@ -111,11 +122,13 @@ def test_send_nothing_skips_request(monkeypatch, token_server):
     assert received == []
 
 
-def test_send_failure_returns_false(monkeypatch):
-    handler, _ = make_capture_handler(status=500)
+def test_send_failure_returns_false_but_tries_every_post(monkeypatch):
+    handler, received = make_capture_handler(status=500)
     monkeypatch.setenv('STATS_SERVICE_KEY', 'test-service-key')
     with run_server(handler) as url:
         monkeypatch.setattr(fs, 'SOB_API_URL', url)
         monkeypatch.setattr(pipeline.service, 'SOB_API_URL', url)
 
         assert not fs.send_stats_batch(STATS)
+
+    assert len(received) == 4                                         # one failed token request per list
