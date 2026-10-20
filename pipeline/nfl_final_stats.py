@@ -7,7 +7,6 @@ import os
 from pipeline.service import service_token
 
 SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
-# one route per row type, in the same order as clean_stats() returns them
 final_stats_urls = ('/stats/weekly/final/batch',         # player week
                     '/stats/season/final/batch',         # player season
                     '/stats/weekly/team/final/batch',    # team week
@@ -44,15 +43,19 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     team_week = python.nfl_stats_clean.clean_nfl_team_weekly_stats(get_final_team_stats_week())
     team_season = python.nfl_stats_clean.clean_nfl_team_seasonal_stats(get_final_team_stats_season())
 
-    # Join given ids (gsis_id) to our player ids (uuid)
+    # Join given ids (gsis_id, team abbreviation) to our player and team ids (uuid)
     conn = python.db.connect()
     with conn:
         with conn.cursor() as cur:
             cur.execute('''select gsis_id, player_id from nfl_player_id_link where gsis_id is not null;''')
             ids = dict(cur.fetchall())
+            cur.execute('''select team_key, team_id from nfl_team_info where team_key is not null;''')
+            team_ids = dict(cur.fetchall())
 
     player_week = link_player_ids(ids, player_week)
     player_season = link_player_ids(ids, player_season)
+    team_week = link_team_ids(team_ids, team_week)
+    team_season = link_team_ids(team_ids, team_season)
 
     return player_week, player_season, team_week, team_season
 
@@ -69,6 +72,21 @@ def link_player_ids(ids: dict, rows: list[dict]) -> list[dict]:
         linked.append({**row, 'player_id': str(player_id)})
     if len(linked) < len(rows):
         logger.info(f'Dropped {len(rows) - len(linked)} stat rows with no gsis_id link.')
+    return linked
+
+def link_team_ids(ids: dict, rows: list[dict]) -> list[dict]:
+    """
+    Swaps nflverse's team abbreviation (e.g. 'KC') for our uuid team_id
+    """
+    linked, unknown = [], set()
+    for row in rows:
+        team_id = ids.get(row.get('team'))
+        if team_id is None:
+            unknown.add(str(row.get('team')))
+            continue
+        linked.append({'team_id': str(team_id), **{k: v for k, v in row.items() if k != 'team'}})
+    if unknown:
+        logger.info(f'Dropped {len(rows) - len(linked)} team stat rows with unknown abbreviations: {sorted(unknown)}.')
     return linked
 
 def send_stats_batch(stats: tuple[list[dict], list[dict], list[dict], list[dict]]) -> bool:

@@ -9,19 +9,23 @@ from tests.conftest import make_capture_handler, run_server
 MAHOMES, KELCE = '00-0033873', '00-0030506'
 MAHOMES_ID, KELCE_ID = uuid.uuid4(), uuid.uuid4()
 ID_LINK = [(MAHOMES, MAHOMES_ID), (KELCE, KELCE_ID)]
+KC_ID, LA_ID = uuid.uuid4(), uuid.uuid4()
+TEAM_LINK = [('KC', KC_ID), ('LA', LA_ID)]
 
 
 class FakeConn:
-    """Stands in for both `with conn:` and `with conn.cursor() as cur:`, answering with nfl_player_id_link rows."""
-    def __init__(self, rows):
-        self.rows = rows
-        self.query = None
+    """Stands in for both `with conn:` and `with conn.cursor() as cur:`, answering each query by the table it reads."""
+    def __init__(self, answers):
+        self.answers = answers
+        self.queries = []
+        self.rows = []
 
     def cursor(self):
         return self
 
     def execute(self, query, params=None):
-        self.query = query
+        self.queries.append(query)
+        self.rows = next(rows for table, rows in self.answers.items() if table in query)
 
     def fetchall(self):
         return self.rows
@@ -60,8 +64,32 @@ def test_link_empty():
     assert fs.link_player_ids({}, [{'player_id': MAHOMES}]) == []
 
 
-def test_clean_stats_links_players_not_teams(monkeypatch):
-    conn = FakeConn(ID_LINK)
+def test_link_team_swaps_abbreviation_for_uuid():
+    rows = [{'team': 'KC', 'week': 1, 'opponent_team': 'LV', 'passing_yards': 300}]
+
+    linked = fs.link_team_ids(dict(TEAM_LINK), rows)
+
+    assert linked == [{'team_id': str(KC_ID), 'week': 1, 'opponent_team': 'LV', 'passing_yards': 300}]
+    assert rows[0]['team'] == 'KC'                                    # input rows aren't mutated
+
+
+def test_link_team_drops_unknown_abbreviations_and_logs_them(caplog):
+    rows = [{'team': 'KC'}, {'team': 'LAR'}, {'team': 'XYZ'}, {'team': 'LAR'}]
+
+    with caplog.at_level('INFO'):
+        linked = fs.link_team_ids(dict(TEAM_LINK), rows)
+
+    assert linked == [{'team_id': str(KC_ID)}]
+    assert "Dropped 3 team stat rows with unknown abbreviations: ['LAR', 'XYZ']" in caplog.text
+
+
+def test_link_team_empty():
+    assert fs.link_team_ids(dict(TEAM_LINK), []) == []
+    assert fs.link_team_ids({}, [{'team': 'KC'}]) == []
+
+
+def test_clean_stats_links_players_and_teams(monkeypatch):
+    conn = FakeConn({'nfl_player_id_link': ID_LINK, 'nfl_team_info': TEAM_LINK})
     monkeypatch.setattr(fs.python.db, 'connect', lambda: conn)
     for name in ('player_stats_week', 'player_stats_season', 'team_stats_week', 'team_stats_season'):
         monkeypatch.setattr(fs, f'get_final_{name}', lambda: None)
@@ -69,20 +97,21 @@ def test_clean_stats_links_players_not_teams(monkeypatch):
     monkeypatch.setattr(clean, 'clean_nfl_player_weekly_stats',
                         lambda _: [{'player_id': MAHOMES, 'week': 1}, {'player_id': '00-9999999', 'week': 1}])
     monkeypatch.setattr(clean, 'clean_nfl_player_season_stats', lambda _: [{'player_id': KELCE, 'season': 2026}])
-    monkeypatch.setattr(clean, 'clean_nfl_team_weekly_stats', lambda _: [{'team': 'KC', 'week': 1}])
-    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', lambda _: [{'team': 'KC', 'season': 2026}])
+    monkeypatch.setattr(clean, 'clean_nfl_team_weekly_stats',
+                        lambda _: [{'team': 'KC', 'week': 1, 'opponent_team': 'LV'}, {'team': 'XYZ', 'week': 1}])
+    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', lambda _: [{'team': 'LA', 'season': 2026}])
 
     player_week, player_season, team_week, team_season = fs.clean_stats()
 
-    assert 'nfl_player_id_link' in conn.query
+    assert len(conn.queries) == 2                                     # both lookups share one connection
     assert player_week == [{'player_id': str(MAHOMES_ID), 'week': 1}]
     assert player_season == [{'player_id': str(KELCE_ID), 'season': 2026}]
-    assert team_week == [{'team': 'KC', 'week': 1}]
-    assert team_season == [{'team': 'KC', 'season': 2026}]
+    assert team_week == [{'team_id': str(KC_ID), 'week': 1, 'opponent_team': 'LV'}]
+    assert team_season == [{'team_id': str(LA_ID), 'season': 2026}]
 
 
 STATS = ([{'player_id': str(MAHOMES_ID), 'week': 1}], [{'player_id': str(MAHOMES_ID), 'season': 2026}],
-         [{'team': 'KC', 'week': 1}], [{'team': 'KC', 'season': 2026}])
+         [{'team_id': str(KC_ID), 'week': 1}], [{'team_id': str(KC_ID), 'season': 2026}])
 
 
 def test_send_stats_batch_posts_each_list_to_its_route(monkeypatch, token_server):
