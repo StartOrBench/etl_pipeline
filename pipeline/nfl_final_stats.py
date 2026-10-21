@@ -26,12 +26,12 @@ def get_final_player_stats_season():
     logger.info('Player season stats fetched.')
     return data
 
-def get_final_team_stats_week():
-    data = nfl.load_team_stats(SEASON, summary_level='week')
+def get_final_team_stats_week(season: int = SEASON):
+    data = nfl.load_team_stats(season, summary_level='week')
     logger.info('Team weekly stats fetched.')
     return data
-def get_final_team_stats_season():
-    data = nfl.load_team_stats(SEASON, summary_level='reg+post')
+def get_final_team_stats_season(season: int = SEASON):
+    data = nfl.load_team_stats(season, summary_level='reg+post')
     logger.info('Team season stats fetched.')
     return data
 
@@ -62,6 +62,26 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     team_season = link_team_ids(team_ids, team_season)
 
     return player_week, player_season, team_week, team_season
+
+def backfill_team_stats(seasons: list[int], team_key: str = 'LAR') -> bool:
+    """One-off: posts every week and season total of one team's nflverse team stats for the given seasons."""
+    conn = python.db.connect()
+    with conn:
+        with conn.cursor() as cur:
+            team_week_cols, team_season_cols = (table_columns(cur, table) for table in stats_tables[2:])
+            cur.execute('''select team_key, team_id from nfl_team_info where team_key is not null;''')
+            team_ids = dict(cur.fetchall())
+
+    team_id = str(team_ids[team_key])
+    clean = python.nfl_stats_clean
+    team_week, team_season = [], []
+    for season in seasons:
+        week_rows = link_team_ids(team_ids, clean.clean_nfl_team_weekly_stats(get_final_team_stats_week(season), team_week_cols))
+        season_rows = link_team_ids(team_ids, clean.clean_nfl_team_seasonal_stats(get_final_team_stats_season(season), team_season_cols))
+        team_week += [row for row in week_rows if row['team_id'] == team_id]
+        team_season += [row for row in season_rows if row['team_id'] == team_id]
+    logger.info(f'Backfilling {team_key}: {len(team_week)} weekly and {len(team_season)} season rows for {seasons}.')
+    return send_stats_batch(([], [], team_week, team_season))
 
 def latest_week(rows: list[dict]) -> list[dict]:
     """Keeps only the most recent week's rows; nflverse's weekly summary returns every week so far."""

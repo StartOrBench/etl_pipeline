@@ -193,6 +193,28 @@ def test_clean_stats_links_players_and_teams(monkeypatch):
     assert team_season == [{'team_id': str(LAR_ID), 'season': 2026}]
 
 
+def test_backfill_posts_every_week_of_one_teams_stats(monkeypatch):
+    columns = {'nfl_team_weekly_stats': [('team_id', 'uuid'), ('season', 'integer'), ('week', 'integer'), ('def_sacks', 'numeric')],
+               'nfl_team_seasonal_stats': [('team_id', 'uuid'), ('season', 'integer'), ('games', 'integer')]}
+    conn = FakeConn({**columns, 'nfl_team_info': TEAM_LINK})
+    monkeypatch.setattr(fs.python.db, 'connect', lambda: conn)
+    weeks = lambda season: [{'team': 'LA', 'season': season, 'week': w, 'def_sacks': 2.0} for w in (1, 2)] + \
+                           [{'team': 'KC', 'season': season, 'week': 1, 'def_sacks': 1.0}]
+    monkeypatch.setattr(fs, 'get_final_team_stats_week', weeks)
+    monkeypatch.setattr(fs, 'get_final_team_stats_season', lambda season: [{'team': 'LA', 'season': season, 'games': 17},
+                                                                           {'team': 'KC', 'season': season, 'games': 17}])
+    sent = []
+    monkeypatch.setattr(fs, 'send_stats_batch', lambda stats: sent.append(stats) or True)
+
+    assert fs.backfill_team_stats([2024, 2025])
+
+    player_week, player_season, team_week, team_season = sent[0]
+    assert player_week == player_season == []
+    assert [(r['season'], r['week']) for r in team_week] == [(2024, 1), (2024, 2), (2025, 1), (2025, 2)]
+    assert {r['team_id'] for r in team_week + team_season} == {str(LAR_ID)}
+    assert team_season == [{'team_id': str(LAR_ID), 'season': 2024, 'games': 17},
+                           {'team_id': str(LAR_ID), 'season': 2025, 'games': 17}]
+
 STATS = ([{'player_id': str(MAHOMES_ID), 'week': 1}], [{'player_id': str(MAHOMES_ID), 'season': 2026}],
          [{'team_id': str(KC_ID), 'week': 1}], [{'team_id': str(KC_ID), 'season': 2026}])
 

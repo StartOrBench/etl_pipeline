@@ -51,9 +51,19 @@ def run_boxscores():
         conn.commit()
         nfl_boxscores.update_nfl_boxscores()
 
+def parse_seasons(value: str) -> list[int]:
+    """'2020-2026' or '2024,2025' -> list of seasons."""
+    if '-' in value:
+        start, end = (int(part) for part in value.split('-'))
+        return list(range(start, end + 1))
+    return [int(part) for part in value.split(',')]
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats"])
+    parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
+                        help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
+    parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
     args = parser.parse_args()
 
     if args.process == "standings":
@@ -64,6 +74,8 @@ def main():
         run_scoreboard()
     elif args.process == "boxscores":
         run_boxscores()
+    elif args.process == "final_stats" and args.backfill:
+        nfl_final_stats.backfill_team_stats(args.backfill, args.team)
     elif args.process == "final_stats":
         nfl_final_stats.update_final_stats()
     else:
