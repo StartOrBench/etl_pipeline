@@ -141,6 +141,13 @@ def test_player_season_cleaner_renames_recent_team():
                                                columns) == [{'player_id': MAHOMES, 'season': 2026, 'team': 'KC'}]
 
 
+def test_latest_week_keeps_only_the_newest_week():
+    rows = [{'week': 5, 'id': 'a'}, {'week': 6, 'id': 'b'}, {'week': 4, 'id': 'c'}, {'week': 6, 'id': 'd'}]
+
+    assert fs.latest_week(rows) == [{'week': 6, 'id': 'b'}, {'week': 6, 'id': 'd'}]
+    assert fs.latest_week([]) == []
+
+
 def test_clean_stats_links_players_and_teams(monkeypatch):
     columns = {table: [(f'{table}_col', 'integer')] for table in fs.stats_tables}
     conn = FakeConn({**columns, 'nfl_player_id_link': ID_LINK, 'nfl_team_info': TEAM_LINK})
@@ -151,10 +158,12 @@ def test_clean_stats_links_players_and_teams(monkeypatch):
     def fake_clean(rows):
         return lambda _, cols: got_columns.append(cols) or rows
     monkeypatch.setattr(clean, 'clean_nfl_player_weekly_stats',
-                        fake_clean([{'player_id': MAHOMES, 'week': 1}, {'player_id': '00-9999999', 'week': 1}]))
+                        fake_clean([{'player_id': MAHOMES, 'week': 1}, {'player_id': '00-9999999', 'week': 1},
+                                    {'player_id': KELCE, 'week': 0}]))
     monkeypatch.setattr(clean, 'clean_nfl_player_season_stats', fake_clean([{'player_id': KELCE, 'season': 2026}]))
     monkeypatch.setattr(clean, 'clean_nfl_team_weekly_stats',
-                        fake_clean([{'team': 'KC', 'week': 1, 'opponent_team': 'LV'}, {'team': 'XYZ', 'week': 1}]))
+                        fake_clean([{'team': 'KC', 'week': 1, 'opponent_team': 'LV'}, {'team': 'XYZ', 'week': 1},
+                                    {'team': 'LA', 'week': 0}]))
     monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', fake_clean([{'team': 'LA', 'season': 2026}]))
 
     player_week, player_season, team_week, team_season = fs.clean_stats()

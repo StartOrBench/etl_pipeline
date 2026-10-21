@@ -16,7 +16,7 @@ def fetch_nfl_boxscores():
     wk, season, s_type = get_week()
     r = httpx.get(f'https://api.sleeper.com/stats/nfl/{season}/{wk}?season_type={s_type}', timeout=10)
     r.raise_for_status()
-    return stat_line(r.json())
+    return stat_line(r.json(), season, wk)
 
 
 def get_week() -> (int, int, str):
@@ -32,7 +32,7 @@ def get_week() -> (int, int, str):
         raise Exception
 
 
-def stat_line(lines: list[dict]) -> list[dict]:
+def stat_line(lines: list[dict], season: int, week: int) -> list[dict]:
     """
     Fetches, for when available:
     player_id, completions, attempts, passing yards, passing TDs, passing INTs,
@@ -40,14 +40,16 @@ def stat_line(lines: list[dict]) -> list[dict]:
     receiving TDs, fumbles lost, fg made, fg attempted, fg missed, PAT made, PAT attempted,
     and fantasy points PPR.
 
-    If player has not recorded a stat, returned as 0.
+    Players who didn't play (no gp) are skipped. Sleeper omits zero stats, so a missing stat is 0.
     """
     stats = []
     for line in lines:
-        if not is_player(line['player_id']):
+        if not is_player(line['player_id']) or not line['stats'].get('gp'):
             continue
         stats.append({
             'player_id': int(line['player_id']),
+            'season': season,
+            'week': week,
             'completions': int(line['stats']['pass_cmp']) if 'pass_cmp' in line['stats'] else 0,
             'attempts': int(line['stats']['pass_att']) if 'pass_att' in line['stats'] else 0,
             'passing_yards': int(line['stats']['pass_yd']) if 'pass_yd' in line['stats'] else 0,
@@ -66,7 +68,7 @@ def stat_line(lines: list[dict]) -> list[dict]:
             'fg_missed': int(line['stats']['fgmiss']) if 'fgmiss' in line['stats'] else 0,
             'pat_made': int(line['stats']['xpm']) if 'xpm' in line['stats'] else 0,
             'pat_att': int(line['stats']['xpa']) if 'xpa' in line['stats'] else 0,
-            'fantasy_points_ppr': float(line['stats']['points_ppr']) if 'points_ppr' in line['stats'] else 0,
+            'fantasy_points_ppr': float(line['stats']['pts_ppr']) if 'pts_ppr' in line['stats'] else 0,
         })
     return stats
 

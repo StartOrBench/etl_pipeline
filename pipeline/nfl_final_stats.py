@@ -51,9 +51,9 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
             team_ids = dict(cur.fetchall())
 
     clean = python.nfl_stats_clean
-    player_week = clean.clean_nfl_player_weekly_stats(get_final_player_stats_week(), player_week_cols)
+    player_week = latest_week(clean.clean_nfl_player_weekly_stats(get_final_player_stats_week(), player_week_cols))
     player_season = clean.clean_nfl_player_season_stats(get_final_player_stats_season(), player_season_cols)
-    team_week = clean.clean_nfl_team_weekly_stats(get_final_team_stats_week(), team_week_cols)
+    team_week = latest_week(clean.clean_nfl_team_weekly_stats(get_final_team_stats_week(), team_week_cols))
     team_season = clean.clean_nfl_team_seasonal_stats(get_final_team_stats_season(), team_season_cols)
 
     player_week = link_player_ids(ids, player_week)
@@ -62,6 +62,13 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     team_season = link_team_ids(team_ids, team_season)
 
     return player_week, player_season, team_week, team_season
+
+def latest_week(rows: list[dict]) -> list[dict]:
+    """Keeps only the most recent week's rows; nflverse's weekly summary returns every week so far."""
+    if not rows:
+        return rows
+    week = max(row['week'] for row in rows)
+    return [row for row in rows if row['week'] == week]
 
 def table_columns(cur, table: str) -> dict[str, str]:
     """Column name -> data type for a public table, in table order."""
@@ -115,7 +122,7 @@ def send_stats_batch(stats: tuple[list[dict], list[dict], list[dict], list[dict]
                 response = client.post(SOB_API_URL + url,
                                        json=rows,
                                        headers={'Authorization': f'Bearer {service_token(client)}'},
-                                       timeout=10)
+                                       timeout=30)
                 response.raise_for_status()
                 logger.info(f'Sent {len(rows)} rows to {url}.')
             except Exception as e:

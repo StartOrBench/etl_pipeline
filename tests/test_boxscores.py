@@ -22,13 +22,14 @@ def scoreboard(n: int) -> dict:
         return json.load(f)
 
 
-def line(player_id, **stats) -> dict:
-    """One raw Sleeper stats entry."""
-    return {'player_id': str(player_id), 'stats': stats}
+def line(player_id, played=True, **stats) -> dict:
+    """One raw Sleeper stats entry; Sleeper only sends gp for players who played."""
+    return {'player_id': str(player_id), 'stats': ({'gp': 1.0} if played else {}) | stats}
 
 
 def rows(mahomes_yds=0, kelce_rec=0) -> list[dict]:
-    return bx.stat_line([line(MAHOMES, pass_yd=mahomes_yds), line(KELCE, rec=kelce_rec), line('KC', pts_allow=7)])
+    return bx.stat_line([line(MAHOMES, pass_yd=mahomes_yds), line(KELCE, rec=kelce_rec), line('KC', pts_allow=7)],
+                        2026, 4)
 
 
 @pytest.mark.skipif(not os.getenv('SLEEPER_LIVE'), reason='set SLEEPER_LIVE=1 to hit Sleeper')
@@ -37,13 +38,27 @@ def test_fetching_live():
 
 
 def test_stat_line_skips_teams_and_fills_zeros():
-    stats = bx.stat_line([line(MAHOMES, pass_yd=312.0, pass_td=3, points_ppr=26.48), line('KC', pts_allow=7)])
+    stats = bx.stat_line([line(MAHOMES, pass_yd=312.0, pass_td=3, pts_ppr=26.48), line('KC', pts_allow=7)], 2026, 4)
 
     assert len(stats) == 1
     row = stats[0]
-    assert (row['player_id'], row['passing_yards'], row['passing_tds']) == (MAHOMES, 312, 3)
+    assert (row['player_id'], row['season'], row['week']) == (MAHOMES, 2026, 4)
+    assert (row['passing_yards'], row['passing_tds']) == (312, 3)
     assert row['fantasy_points_ppr'] == 26.48
     assert row['carries'] == row['fg_made'] == 0
+
+
+def test_stat_line_skips_players_who_did_not_play():
+    stats = bx.stat_line([line(MAHOMES, pass_yd=250), line(KELCE, played=False)], 2026, 4)
+
+    assert [row['player_id'] for row in stats] == [MAHOMES]
+
+
+def test_stat_line_keys_are_the_live_columns():
+    assert list(rows()[0]) == ['player_id', 'season', 'week', 'completions', 'attempts', 'passing_yards', 'passing_tds',
+                               'passing_interceptions', 'carries', 'rushing_yards', 'rushing_tds', 'receptions',
+                               'targets', 'receiving_yards', 'receiving_tds', 'fumbles_lost_total', 'fg_made', 'fg_att',
+                               'fg_missed', 'pat_made', 'pat_att', 'fantasy_points_ppr']
 
 
 def test_diff_unchanged():
@@ -63,7 +78,7 @@ def test_diff_new_player():
 
 
 def test_link_swaps_sleeper_id_for_uuid():
-    linked = bx.link_player_ids(IDS, rows() + bx.stat_line([line(9999)]))
+    linked = bx.link_player_ids(IDS, rows() + bx.stat_line([line(9999)], 2026, 4))
 
     assert [row['player_id'] for row in linked] == [str(MAHOMES_ID), str(KELCE_ID)]
 
