@@ -115,6 +115,32 @@ def test_pre_link_keeps_team_where_team_id_goes():
     assert clean.pre_link(['team_id', 'season', 'week']) == ['team', 'season', 'week']
 
 
+def test_casts_keep_nulls():
+    df = pd.DataFrame({'completions': [3.0, None], 'passing_epa': [1.23456, None], 'team': ['KC', None]})
+    columns = {'completions': 'integer', 'passing_epa': 'numeric', 'team': 'text'}
+
+    rows = clean.to_records(clean.cast_to_schema(df, columns))
+
+    assert rows == [{'completions': 3, 'passing_epa': 1.23, 'team': 'KC'},
+                    {'completions': None, 'passing_epa': None, 'team': None}]
+    assert type(rows[0]['completions']) is int                        # 3, not 3.0
+
+
+def test_team_cleaner_keeps_team_for_linking_and_casts():
+    columns = {'team_id': 'uuid', 'season': 'integer', 'games': 'integer', 'def_sacks': 'numeric'}
+    data = [{'team': 'KC', 'season': 2026, 'games': None, 'def_sacks': 2.5, 'timeouts': 3}]
+
+    assert clean.clean_nfl_team_seasonal_stats(data, columns) == [
+        {'team': 'KC', 'season': 2026, 'games': None, 'def_sacks': 2.5}]
+
+
+def test_player_season_cleaner_renames_recent_team():
+    columns = {'player_id': 'uuid', 'season': 'integer', 'team': 'text'}
+
+    assert clean.clean_nfl_player_season_stats([{'player_id': MAHOMES, 'season': 2026, 'recent_team': 'KC'}],
+                                               columns) == [{'player_id': MAHOMES, 'season': 2026, 'team': 'KC'}]
+
+
 def test_clean_stats_links_players_and_teams(monkeypatch):
     columns = {table: [(f'{table}_col', 'integer')] for table in fs.stats_tables}
     conn = FakeConn({**columns, 'nfl_player_id_link': ID_LINK, 'nfl_team_info': TEAM_LINK})
