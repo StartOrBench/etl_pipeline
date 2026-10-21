@@ -11,6 +11,8 @@ the API lives in [SpringAPI](https://github.com/StartOrBench/SpringAPI).
 | Rosters | `python -m pipeline.main rosters` | Daily, 8:00 AM ET | Refetches every imported Sleeper/ESPN league's rosters and replaces them via `POST /fantasy/rosters/batch` |
 | Standings | `python -m pipeline.main standings` | Tuesdays, 8:00 AM ET | Refetches wins/losses/points and each league's current week, and upserts them via `POST /fantasy/teams/standings/batch` |
 | Scoreboard | `python -m pipeline.main scoreboard` | Game days, shortly before each kickoff window | Polls ESPN's NFL scoreboard every 30s and upserts the games that changed via `POST /nfl/scoreboard/batch`. Exits once no game is live or kicking off within 15 minutes; a second run started while one is going exits immediately |
+| Box scores | `python -m pipeline.main boxscores` | Game days, alongside the scoreboard | Polls Sleeper's weekly stats every 30s and sends the lines that changed: player box-score columns via `POST /stats/weekly/live/batch`, D/ST lines via `POST /stats/weekly/defense/live/batch`. The poll after a game ends is what stores its final D/ST numbers. Stops the same way as the scoreboard, and a second run exits immediately |
+| Final stats | `python -m pipeline.main final_stats` | Daily, 6:00 AM ET, September–February | Loads nflverse player and team stats, shapes them to the table columns and upserts the latest week plus season totals via the four `/stats/{weekly,season}[/team]/final/batch` routes. Schedule it outside game windows so it never overlaps a box score run |
 
 Leagues get into the database through the API's `POST /import` (a user linking their Sleeper or ESPN
 account). These jobs only refresh leagues that are already there.
@@ -22,8 +24,11 @@ by sending the current epoch-millis timestamp and `hex(HMAC-SHA256(STATS_SERVICE
 is shared with the API ahead of time through `STATS_SERVICE_KEY` and never goes over the wire. Tokens
 expire after 5 minutes, so a new one is requested for each batch.
 
-The jobs read Postgres directly for the list of leagues, our team ids, player id links and the ESPN
-cookies users saved on import. All writes go through the API.
+The jobs read Postgres directly for the list of leagues, our team and defense ids, player id links, the stats
+tables' columns and the ESPN cookies users saved on import. All writes go through the API.
+
+Stats that are missing at the source are sent as `null`, never `0`. Sleeper leaves out stats that are zero, so
+for a player or D/ST that played, a missing Sleeper stat is `0`.
 
 ## Setup
 
@@ -42,9 +47,10 @@ Job logs are written to `pipeline/pipeline.log` as well as the console.
 ## Layout
 
 ```
-pipeline/     job entry point (main.py), the third-party fantasy jobs (thirdpartyfantasy.py) and the live
-              scoreboard poller (nfl_scoreboard.py)
-python/       db connection, Sleeper fetch/clean, ESPN fetch/clean
+pipeline/     job entry point (main.py), the third-party fantasy jobs (thirdpartyfantasy.py), the live
+              scoreboard and box score pollers (nfl_scoreboard.py, nfl_boxscores.py) and the nightly
+              final stats job (nfl_final_stats.py)
+python/       db connection, Sleeper fetch/clean, ESPN fetch/clean, nflverse stats clean
 sql/queries/  the batch SQL as the API runs it, for the tests
 tests/        pytest suite (fixtures/ holds saved Sleeper and ESPN responses)
 docs/         design notes
@@ -64,3 +70,5 @@ python -m pytest -q
 - The live ESPN tests in `test_espn_clean.py` are skipped unless `ESPN_SWID` and `ESPN_S2` are set.
 - The scoreboard tests run from saved scoreboards in `tests/fixtures/nfl/`; the one live fetch is skipped unless
   `ESPN_LIVE=1`.
+- The box score tests fake Sleeper, ESPN and the database; the live Sleeper fetch is skipped unless `SLEEPER_LIVE=1`.
+- The final stats tests fake nflverse and the database; the live nflverse fetch is skipped unless `NFL_LIVE=1`.
