@@ -5,6 +5,8 @@ import logging
 logger = logging.getLogger(__name__)
 
 INT_TYPES = ('smallint', 'integer', 'bigint')
+TEAM_CODES = {'LA': 'LAR'}
+TEAM_CODE_COLUMNS = ('team', 'opponent_team')
 
 def to_records(df: pd.DataFrame) -> list[dict]:
     """Round-trip through to_json so NaN/pd.NA become None and numpy scalars become plain Python types."""
@@ -47,9 +49,14 @@ def cast_to_schema(df: pd.DataFrame, columns: dict[str, str]) -> pd.DataFrame:
             casts[col] = pd.to_numeric(df[col]).astype(float).round(2)
     return df.assign(**casts)
 
+def normalize_team_codes(df: pd.DataFrame) -> pd.DataFrame:
+    """Renames nflverse team codes to our team_key in the team columns."""
+    return df.assign(**{col: df[col].replace(TEAM_CODES) for col in TEAM_CODE_COLUMNS if col in df.columns})
+
 def clean_table_rows(df: pd.DataFrame, columns: dict[str, str], table: str, names: list[str] | None = None) -> list[dict]:
     """Selects the table's columns (or names, for team frames) and casts them by the table's types."""
     try:
+        df = normalize_team_codes(df)
         df = select_table_columns(df, names or list(columns), table)
         df = cast_to_schema(df, columns)
     except Exception as e:

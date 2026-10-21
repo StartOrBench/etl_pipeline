@@ -11,8 +11,8 @@ from tests.conftest import make_capture_handler, run_server
 MAHOMES, KELCE = '00-0033873', '00-0030506'
 MAHOMES_ID, KELCE_ID = uuid.uuid4(), uuid.uuid4()
 ID_LINK = [(MAHOMES, MAHOMES_ID), (KELCE, KELCE_ID)]
-KC_ID, LA_ID = uuid.uuid4(), uuid.uuid4()
-TEAM_LINK = [('KC', KC_ID), ('LA', LA_ID)]
+KC_ID, LAR_ID = uuid.uuid4(), uuid.uuid4()
+TEAM_LINK = [('KC', KC_ID), ('LAR', LAR_ID)]
 
 
 class FakeConn:
@@ -80,13 +80,13 @@ def test_link_team_swaps_abbreviation_for_uuid():
 
 
 def test_link_team_drops_unknown_abbreviations_and_logs_them(caplog):
-    rows = [{'team': 'KC'}, {'team': 'LAR'}, {'team': 'XYZ'}, {'team': 'LAR'}]
+    rows = [{'team': 'KC'}, {'team': 'LA'}, {'team': 'XYZ'}, {'team': 'LA'}]
 
     with caplog.at_level('INFO'):
         linked = fs.link_team_ids(dict(TEAM_LINK), rows)
 
     assert linked == [{'team_id': str(KC_ID)}]
-    assert "Dropped 3 team stat rows with unknown abbreviations: ['LAR', 'XYZ']" in caplog.text
+    assert "Dropped 3 team stat rows with unknown abbreviations: ['LA', 'XYZ']" in caplog.text
 
 
 def test_link_team_empty():
@@ -141,6 +141,23 @@ def test_player_season_cleaner_renames_recent_team():
                                                columns) == [{'player_id': MAHOMES, 'season': 2026, 'team': 'KC'}]
 
 
+def test_team_cleaner_renames_rams_code_so_it_links():
+    columns = {'team_id': 'uuid', 'season': 'integer', 'opponent_team': 'text'}
+
+    rows = clean.clean_nfl_team_weekly_stats([{'team': 'LA', 'season': 2026, 'opponent_team': 'LA'}], columns)
+
+    assert rows == [{'team': 'LAR', 'season': 2026, 'opponent_team': 'LAR'}]
+    assert fs.link_team_ids(dict(TEAM_LINK), rows) == [{'team_id': str(LAR_ID), 'season': 2026, 'opponent_team': 'LAR'}]
+
+
+def test_player_cleaner_renames_rams_code_in_team_columns():
+    columns = {'player_id': 'uuid', 'team': 'text', 'opponent_team': 'text'}
+    data = [{'player_id': MAHOMES, 'team': 'KC', 'opponent_team': 'LA'}]
+
+    assert clean.clean_nfl_player_weekly_stats(data, columns) == [{'player_id': MAHOMES, 'team': 'KC',
+                                                                   'opponent_team': 'LAR'}]
+
+
 def test_latest_week_keeps_only_the_newest_week():
     rows = [{'week': 5, 'id': 'a'}, {'week': 6, 'id': 'b'}, {'week': 4, 'id': 'c'}, {'week': 6, 'id': 'd'}]
 
@@ -163,8 +180,8 @@ def test_clean_stats_links_players_and_teams(monkeypatch):
     monkeypatch.setattr(clean, 'clean_nfl_player_season_stats', fake_clean([{'player_id': KELCE, 'season': 2026}]))
     monkeypatch.setattr(clean, 'clean_nfl_team_weekly_stats',
                         fake_clean([{'team': 'KC', 'week': 1, 'opponent_team': 'LV'}, {'team': 'XYZ', 'week': 1},
-                                    {'team': 'LA', 'week': 0}]))
-    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', fake_clean([{'team': 'LA', 'season': 2026}]))
+                                    {'team': 'LAR', 'week': 0}]))
+    monkeypatch.setattr(clean, 'clean_nfl_team_seasonal_stats', fake_clean([{'team': 'LAR', 'season': 2026}]))
 
     player_week, player_season, team_week, team_season = fs.clean_stats()
 
@@ -173,7 +190,7 @@ def test_clean_stats_links_players_and_teams(monkeypatch):
     assert player_week == [{'player_id': str(MAHOMES_ID), 'week': 1}]
     assert player_season == [{'player_id': str(KELCE_ID), 'season': 2026}]
     assert team_week == [{'team_id': str(KC_ID), 'week': 1, 'opponent_team': 'LV'}]
-    assert team_season == [{'team_id': str(LA_ID), 'season': 2026}]
+    assert team_season == [{'team_id': str(LAR_ID), 'season': 2026}]
 
 
 STATS = ([{'player_id': str(MAHOMES_ID), 'week': 1}], [{'player_id': str(MAHOMES_ID), 'season': 2026}],
