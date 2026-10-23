@@ -8,13 +8,13 @@ import jsondiff
 from pipeline.service import service_token
 
 SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
-# placeholder until SpringAPI has the endpoint
 scoreboard_batch_url = "/nfl/scoreboard/batch"
 
 SCOREBOARD_URL = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
 POLL_SECONDS = 30
 KICKOFF_BUFFER = timedelta(minutes=15)
 MAX_RUNTIME = timedelta(hours=14)
+TEAM_CODES = {'WSH': 'WAS'}
 logger = logging.getLogger(__name__)
 
 def utcnow() -> datetime:
@@ -33,7 +33,7 @@ def game_row(event: dict) -> dict:
     """One nfl_scoreboard row. competitors[0] is always the home team."""
     home, away = event['competitions'][0]['competitors'][:2]
     return {
-        'gameid': event["id"],
+        'gameid': event['id'],
         'season': event['season']['year'],
         'week': event['week']['number'],
         'game_datetime': event['date'],
@@ -41,11 +41,15 @@ def game_row(event: dict) -> dict:
         'game_status': event['status']['type']['name'],
         'period': event['status']['period'],
         'gameclock': event['status']['displayClock'],
-        'home_team': home['team']['abbreviation'],
+        'home_team': team_code(home['team']['abbreviation']),
         'home_score': int(home['score']),
-        'away_team': away['team']['abbreviation'],
+        'away_team': team_code(away['team']['abbreviation']),
         'away_score': int(away['score'])
     }
+
+def team_code(abbreviation: str) -> str:
+    """ESPN's team abbreviation as our team_key."""
+    return TEAM_CODES.get(abbreviation, abbreviation)
 
 def fetch_scoreboard_diff(old_sb, new_sb) -> list[dict]:
     """
@@ -110,7 +114,6 @@ def update_nfl_scoreboard(fetch=fetch_scoreboard, send=send_scoreboard_batch, sl
         if not data or send(data):
             old_sb = sb
 
-        # only once this poll was delivered, so a game's final row goes out before we exit
         if old_sb is sb and not should_keep_polling(sb, now()):
             logger.info('No live or upcoming games; stopping.')
             return

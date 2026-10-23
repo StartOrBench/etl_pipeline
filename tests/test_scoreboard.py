@@ -44,6 +44,13 @@ def test_scoreboard_three_game_seperated_ids_diff():
     assert len(sb.fetch_scoreboard_diff(scoreboard(2), scoreboard(5))) == 3
 
 
+def test_game_row_uses_our_team_codes():
+    rows = [sb.game_row(event) for event in scoreboard(1)['events']]
+    teams = {row['home_team'] for row in rows} | {row['away_team'] for row in rows}
+
+    assert 'WAS' in teams and 'WSH' not in teams                      # the fixtures have ESPN's WSH
+
+
 def test_should_keep_polling():
     assert sb.should_keep_polling(scoreboard(2), GAME_NIGHT)          # game 0 is live
     assert not sb.should_keep_polling(scoreboard(3), GAME_NIGHT)      # game 0 is final, next kickoff is days away
