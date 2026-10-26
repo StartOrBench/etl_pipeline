@@ -13,6 +13,7 @@ the API lives in [SpringAPI](https://github.com/StartOrBench/SpringAPI).
 | Scoreboard | `python -m pipeline.main scoreboard` | Game days, shortly before each kickoff window | Polls ESPN's NFL scoreboard every 30s and upserts the games that changed via `POST /nfl/scoreboard/batch`. Exits once no game is live or kicking off within 15 minutes; a second run started while one is going exits immediately |
 | Box scores | `python -m pipeline.main boxscores` | Game days, alongside the scoreboard | Polls Sleeper's weekly stats every 30s and sends the lines that changed: player box-score columns via `POST /stats/weekly/live/batch`, D/ST lines via `POST /stats/weekly/defense/live/batch`. The poll after a game ends is what stores its final D/ST numbers. Stops the same way as the scoreboard, and a second run exits immediately |
 | Final stats | `python -m pipeline.main final_stats` | Daily, 6:00 AM ET, September–February | Loads nflverse player and team stats, shapes them to the table columns and upserts the latest week plus season totals via the four `/stats/{weekly,season}[/team]/final/batch` routes. Schedule it outside game windows so it never overlaps a box score run |
+| Schedule | `python -m pipeline.main schedule --install` | Daily, 7:10 AM ET | Rewrites the crontab: the jobs above, plus a scoreboard and box score start 10 minutes before each upcoming kickoff in `nfl_scoreboard`. See [Scheduling](#scheduling) |
 
 Leagues get into the database through the API's `POST /import` (a user linking their Sleeper or ESPN
 account). These jobs only refresh leagues that are already there.
@@ -44,12 +45,31 @@ for a player or D/ST that played, a missing Sleeper stat is `0`.
 Run everything from the repo root with `python -m ...`, so the `pipeline` and `python` packages resolve.
 Job logs are written to `pipeline/pipeline.log` as well as the console.
 
+## Scheduling
+
+The schedule job owns a block of the crontab between `# BEGIN etl_pipeline` and `# END etl_pipeline` and leaves
+every other line alone. Times are written in the machine's own time zone, since that's what cron uses.
+
+```bash
+python -m pipeline.main schedule             # print the block
+python -m pipeline.main schedule --install   # install it; the block reinstalls itself every morning after that
+python -m pipeline.main schedule --out etl_crontab --tz UTC --repo-dir /opt/etl_pipeline   # for another machine
+```
+
+A scoreboard run at 7:00 AM ET stores the current week's games, and the schedule run after it picks up their
+kickoffs, so flex-week and playoff games get scheduled once ESPN sets their times. Until then ESPN lists them at
+midnight ET and they're skipped. Pollers that start while one is already running exit right away, so starting
+one before every kickoff is safe.
+
+Commands run from the repo with `.venv/bin/python` and append to `pipeline/cron.log`. On macOS, cron needs Full
+Disk Access to read a repo under `~/Documents`, and the machine has to be awake with Postgres and the API up.
+
 ## Layout
 
 ```
 pipeline/     job entry point (main.py), the third-party fantasy jobs (thirdpartyfantasy.py), the live
               scoreboard and box score pollers (nfl_scoreboard.py, nfl_boxscores.py) and the nightly
-              final stats job (nfl_final_stats.py)
+              final stats job (nfl_final_stats.py) and the crontab builder (schedule.py)
 python/       db connection, Sleeper fetch/clean, ESPN fetch/clean, nflverse stats clean
 sql/queries/  the batch SQL as the API runs it, for the tests
 tests/        pytest suite (fixtures/ holds saved Sleeper and ESPN responses)

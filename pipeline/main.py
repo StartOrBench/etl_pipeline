@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores
+from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule
 import python.db
 
 load_dotenv()
@@ -60,10 +60,16 @@ def parse_seasons(value: str) -> list[int]:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats"])
+    parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
+                                            "schedule"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
+    parser.add_argument("--install", action="store_true",
+                        help="schedule only: replace the etl_pipeline block in this user's crontab")
+    parser.add_argument("--out", help="schedule only: write the crontab block to this file instead")
+    parser.add_argument("--tz", help="schedule only: the other machine's time zone, e.g. UTC (default: this one's)")
+    parser.add_argument("--repo-dir", help="schedule only: the repo's path on the other machine")
     args = parser.parse_args()
 
     if args.process == "standings":
@@ -78,6 +84,8 @@ def main():
         nfl_final_stats.backfill_team_stats(args.backfill, args.team)
     elif args.process == "final_stats":
         nfl_final_stats.update_final_stats()
+    elif args.process == "schedule":
+        schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
     else:
         print(f"{args.process} Not yet implemented")
 
