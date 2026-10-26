@@ -188,6 +188,9 @@ def send_boxscores_batch(rows: list[dict]) -> bool:
                                        timeout=10)
                 response.raise_for_status()
                 logger.info(f'Sent {len(batch)} rows to {url}.')
+            except httpx.HTTPStatusError as e:
+                logger.error(f'Error sending {url}: {e} Response body: {e.response.text[:1000]}')
+                delivered = False
             except Exception as e:
                 logger.error(f'Error sending {url}: {e}')
                 delivered = False
