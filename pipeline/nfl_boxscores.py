@@ -117,11 +117,15 @@ def row_key(row: dict):
     return row['player_id'] if 'player_id' in row else row['team']
 
 def load_player_ids() -> dict:
-    """Maps Sleeper's numeric player ids to our player ids (uuid) through nfl_player_id_link."""
+    """
+    Maps Sleeper's numeric player ids to our player ids (uuid) through nfl_player_id_link. Only players that also
+    have an nfl_player_info row: nfl_player_weekly_stats references it, and one missing player fails the whole batch.
+    """
     conn = python.db.connect()
     with conn:
         with conn.cursor() as cur:
-            cur.execute('select sleeper_id, player_id from nfl_player_id_link where sleeper_id is not null;')
+            cur.execute('select l.sleeper_id, l.player_id from nfl_player_id_link l '
+                        'join nfl_player_info i using (player_id) where l.sleeper_id is not null;')
             return dict(cur.fetchall())
 
 def load_def_ids() -> dict:
@@ -144,7 +148,7 @@ def link_player_ids(ids: dict, rows: list[dict]) -> list[dict]:
             continue
         linked.append({**row, 'player_id': str(player_id)})
     if len(linked) < len(rows):
-        logger.info(f'Dropped {len(rows) - len(linked)} stat lines with no sleeper_id link.')
+        logger.info(f'Dropped {len(rows) - len(linked)} stat lines with no sleeper_id link or player info.')
     return linked
 
 def link_def_ids(ids: dict, rows: list[dict]) -> list[dict]:
@@ -188,6 +192,9 @@ def send_boxscores_batch(rows: list[dict]) -> bool:
                                        timeout=10)
                 response.raise_for_status()
                 logger.info(f'Sent {len(batch)} rows to {url}.')
+            except httpx.HTTPStatusError as e:
+                logger.error(f'Error sending {url}: {e} Response body: {e.response.text[:1000]}')
+                delivered = False
             except Exception as e:
                 logger.error(f'Error sending {url}: {e}')
                 delivered = False
