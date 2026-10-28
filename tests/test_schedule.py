@@ -58,3 +58,50 @@ def test_merge_appends_when_there_is_no_block():
 
     assert schedule.merge('', block) == block
     assert schedule.merge('0 0 * * * backup.sh', block) == f'0 0 * * * backup.sh\n{block}'
+
+
+# ---- settle_week (change 0c4j8) ----
+
+def fixed_times(block: str, job: str) -> list[tuple[str, str, str]]:
+    """(minute, hour, day of week) of every fixed line for the job."""
+    return [(f[0], f[1], f[4]) for f in (line.split() for line in lines_for(block, job))]
+
+
+def test_settle_runs_tuesday_and_wednesday_after_final_stats_and_standings():
+    eastern = schedule.build_crontab([], MONDAY, ZoneInfo('America/New_York'), REPO)
+
+    assert fixed_times(eastern, 'settle_week') == [('0', '9', '2'), ('0', '9', '3')]
+    standings = int(fixed_times(eastern, 'standings')[0][1])
+    final_stats = int(fixed_times(eastern, 'final_stats')[0][1])
+    assert final_stats < standings < 9
+    # nothing else writes between the standings update and the settle
+    assert [job for job, *_ in schedule.FIXED_JOBS if job == 'settle_week'] == ['settle_week', 'settle_week']
+
+
+def test_settle_follows_eastern_time_across_the_november_dst_change():
+    before = schedule.build_crontab([], MONDAY, UTC, REPO)                                  # EDT: 9 AM = 13:00 UTC
+    after = schedule.build_crontab([], datetime(2026, 11, 10, 17, tzinfo=timezone.utc), UTC, REPO)   # EST: 14:00 UTC
+
+    assert fixed_times(before, 'settle_week') == [('0', '13', '2'), ('0', '13', '3')]
+    assert fixed_times(after, 'settle_week') == [('0', '14', '2'), ('0', '14', '3')]
+
+
+def test_regenerating_the_block_is_idempotent_with_no_duplicate_lines():
+    first = schedule.build_crontab([(SUNDAY_1PM, 'BAL @ BUF')], MONDAY, UTC, REPO)
+    second = schedule.build_crontab([(SUNDAY_1PM, 'BAL @ BUF')], MONDAY, UTC, REPO)
+    lines = [line for line in first.splitlines() if not line.startswith('#')]
+
+    assert first == second
+    assert len(lines) == len(set(lines))
+    assert schedule.merge(first, second) == first
+
+
+def test_the_committed_crontab_has_each_settle_line_exactly_once():
+    committed = (Path(__file__).resolve().parents[1] / 'deploy' / 'etl_crontab').read_text()
+    lines = [line for line in committed.splitlines() if not line.startswith('#')]
+
+    assert len(lines) == len(set(lines))
+    assert sorted(f[4] for f in (l.split() for l in lines_for(committed, 'settle_week'))) == ['2', '3']
+    for line in lines_for(committed, 'settle_week'):
+        assert line.split()[1] in ('13', '14')                      # 9 AM ET as UTC, either side of the DST change
+

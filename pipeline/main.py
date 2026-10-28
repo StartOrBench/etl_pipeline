@@ -5,10 +5,11 @@ Main runner for data sources->API->DB pipeline
 import argparse
 import logging
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule
+from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule, settlement
 import python.db
 
 load_dotenv()
@@ -31,6 +32,7 @@ logger = logging.getLogger(__name__)
 # any constant works; it only has to be the same for every scoreboard run
 SCOREBOARD_LOCK_ID = 7_301_001
 BOXSCORES_LOCK_ID = 7_301_002
+# the settle_week lock is SETTLE_LOCK_ID (7_301_003) in pipeline/settlement.py
 
 def run_scoreboard():
     """Runs the scoreboard poller unless another run already holds the lock, so overlapping cron runs don't
@@ -61,7 +63,7 @@ def parse_seasons(value: str) -> list[int]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
-                                            "schedule"])
+                                            "settle_week", "schedule"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
@@ -84,6 +86,9 @@ def main():
         nfl_final_stats.backfill_team_stats(args.backfill, args.team)
     elif args.process == "final_stats":
         nfl_final_stats.update_final_stats()
+    elif args.process == "settle_week":
+        # unlike the other jobs, a problem here must reach cron as a non-zero exit status
+        sys.exit(settlement.settle_week())
     elif args.process == "schedule":
         schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
     else:
