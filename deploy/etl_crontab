@@ -3,8 +3,7 @@
 0 11 * * * cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main scoreboard >> pipeline/cron.log 2>&1
 10 11 * * * cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main schedule --install >> pipeline/cron.log 2>&1
 0 12 * * * cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main rosters >> pipeline/cron.log 2>&1
-15 12 * * * cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main matchups >> pipeline/cron.log 2>&1
-20 12 * * * cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main projections >> pipeline/cron.log 2>&1
+15 12 * * 2 cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main matchups >> pipeline/cron.log 2>&1
 0 12 * * 2 cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main standings >> pipeline/cron.log 2>&1
 0 13 * * 2 cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main settle_week >> pipeline/cron.log 2>&1
 0 13 * * 3 cd /opt/etl_pipeline && .venv/bin/python -m pipeline.main settle_week >> pipeline/cron.log 2>&1
