@@ -35,6 +35,16 @@ def get_schedule(leagueid, swid, espn_s2, year=2026) -> list[dict]:
     fleague = League(league_id=leagueid, year=year, swid=swid, espn_s2=espn_s2, fetch_league=False)
     return fleague.espn_request.league_get(params={'view': 'mMatchupScore'}).get('schedule') or []
 
+def get_week_schedule(leagueid, swid, espn_s2, week, year=2026) -> list[dict]:
+    """
+    One week's schedule entries with live points: the mScoreboard view adds totalPointsLive to each side while its
+    games are on (the box score request espn_api makes, without its per-player parts).
+    """
+    fleague = League(league_id=leagueid, year=year, swid=swid, espn_s2=espn_s2, fetch_league=False)
+    params = {'view': ['mMatchupScore', 'mScoreboard'], 'scoringPeriodId': week}
+    headers = {'x-fantasy-filter': json.dumps({'schedule': {'filterMatchupPeriodIds': {'value': [week]}}})}
+    return fleague.espn_request.league_get(params=params, headers=headers).get('schedule') or []
+
 def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> tuple[list[dict], list[dict], list[dict]]:
     """
     Fetches an ESPN league and cleans it. The live pipeline passes None for swid/espn_s2 and they are

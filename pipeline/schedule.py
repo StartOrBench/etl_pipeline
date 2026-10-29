@@ -1,6 +1,6 @@
 """
-Builds the etl_pipeline crontab: the fixed daily/weekly jobs, plus a scoreboard and box score start before each
-upcoming kickoff in nfl_scoreboard. It reinstalls itself every morning after the scoreboard run, so flex and
+Builds the etl_pipeline crontab: the fixed daily/weekly jobs, plus a scoreboard, box score and matchup points start
+before each upcoming kickoff in nfl_scoreboard. It reinstalls itself every morning after the scoreboard run, so flex and
 playoff kickoffs get scheduled once that run stores them.
 """
 import logging
@@ -17,6 +17,8 @@ logger = logging.getLogger(__name__)
 ET = ZoneInfo('America/New_York')
 REPO_DIR = Path(__file__).resolve().parent.parent
 KICKOFF_LEAD = timedelta(minutes=10)
+# pollers started before each kickoff; each holds an advisory lock, so overlapping starts exit
+KICKOFF_JOBS = ('scoreboard', 'boxscores', 'matchup_scores')
 BEGIN = '# BEGIN etl_pipeline (managed by `python -m pipeline.main schedule --install`)'
 END = '# END etl_pipeline'
 # (job, ET time, day of week, months)
@@ -62,7 +64,7 @@ def build_crontab(kickoffs: list[tuple[datetime, str]], now: datetime, tz: tzinf
         if start <= now or not is_time_set(kickoff):
             continue
         lines.append(f'# {kickoff.astimezone(ET):%a %b %-d %-I:%M %p} ET: {games}')
-        lines += [cron_line(start.astimezone(tz), job, repo_dir) for job in ('scoreboard', 'boxscores')]
+        lines += [cron_line(start.astimezone(tz), job, repo_dir) for job in KICKOFF_JOBS]
     lines.append(END)
     return '\n'.join(lines) + '\n'
 

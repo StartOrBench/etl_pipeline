@@ -1,6 +1,8 @@
 """Imported leagues' matchups: provider rows to games, and which finished games still need sending. No network or DB."""
+from datetime import datetime, timezone
 from decimal import Decimal
 from uuid import UUID
+import httpx
 import pipeline.fantasy_matchups as fm
 
 T = {i: UUID(int=i) for i in range(1, 6)}       # provider team id -> our user_team_id
@@ -102,3 +104,83 @@ def test_final_updates_bye_keeps_the_stored_result():
     updates = fm.final_updates(LEAGUE, [game(9, T[5], None, 101.2, None, True)], stored)
 
     assert updates == [{'matchup_id': 44, 'home_points': 101.2, 'away_points': None, 'result': 'P'}]
+
+
+def test_espn_prefers_the_live_total():
+    entry = espn_entry(8, 2, 3, home_pts=10.0, away_pts=4.0)
+    entry['home']['totalPointsLive'] = 61.38
+
+    assert [(g['home_points'], g['away_points']) for g in fm.espn_games([entry], T)] == [(61.38, 4.0)]
+
+
+# --- live points ---
+
+STORED_WEEK_8 = {(LEAGUE, 8, T[1]): (43, None, None, 'P'), (LEAGUE, 8, T[3]): (44, Decimal('10.00'), None, 'P')}
+
+
+def live(home, away, home_points, away_points):
+    return LEAGUE, game(8, home, away, home_points, away_points, False)
+
+
+def test_live_updates_send_points_that_moved_and_skip_unstored_games():
+    games = [live(T[1], T[2], 12.5, 3.0), live(T[3], None, 10.0, None), live(T[4], T[5], 1.0, 2.0)]
+
+    assert fm.live_updates(games, STORED_WEEK_8) == {
+        (LEAGUE, 8, T[1]): {'matchup_id': 43, 'home_points': 12.5, 'away_points': 3.0}}
+
+
+GAME_NIGHT = datetime(2026, 10, 29, 23, 0, tzinfo=timezone.utc)
+
+
+def board(state):
+    return {'events': [{'status': {'type': {'state': state}}, 'date': '2026-10-30T00:15Z'}]}
+
+
+class LiveRun:
+    """Drives update_matchup_scores with fake polls and scoreboard states, recording every send and sleep."""
+
+    def __init__(self, polls, states, send_results=()):
+        self.polls, self.states, self.send_results = list(polls), list(states), list(send_results)
+        self.sent, self.sleeps = [], 0
+        self.stored = dict(STORED_WEEK_8)
+
+    def fetch(self):
+        poll = self.polls.pop(0)
+        if isinstance(poll, Exception):
+            raise poll
+        return poll
+
+    def fetch_sb(self):
+        return board(self.states.pop(0) if len(self.states) > 1 else self.states[0])
+
+    def send(self, rows):
+        self.sent.append(rows)
+        return self.send_results.pop(0) if self.send_results else True
+
+    def sleep(self, _):
+        self.sleeps += 1
+
+    def __call__(self):
+        fm.update_matchup_scores(fetch=self.fetch, fetch_sb=self.fetch_sb, send=self.send, sleep=self.sleep,
+                                 now=lambda: GAME_NIGHT, stored=self.stored)
+        return self
+
+
+def test_loop_sends_only_changes_until_no_game_is_on():
+    run = LiveRun([[live(T[1], T[2], 5.0, 0.0)], [live(T[1], T[2], 5.0, 0.0)], [live(T[1], T[2], 9.5, 7.0)]],
+                  ['in', 'in', 'post'])()
+
+    assert [[(r['home_points'], r['away_points']) for r in rows] for rows in run.sent] == [[(5.0, 0.0)], [(9.5, 7.0)]]
+    assert run.polls == [] and run.stored[(LEAGUE, 8, T[1])] == (43, 9.5, 7.0, 'P')
+
+
+def test_loop_resends_after_a_failed_send_before_stopping():
+    run = LiveRun([[live(T[1], T[2], 5.0, 0.0)], [live(T[1], T[2], 5.0, 0.0)]], ['post'], send_results=[False])()
+
+    assert len(run.sent) == 2 and run.polls == []                     # failed batch retried, then the board ends it
+
+
+def test_loop_survives_fetch_errors():
+    run = LiveRun([httpx.ConnectError('down'), [live(T[1], T[2], 5.0, 0.0)]], ['post'])()
+
+    assert len(run.sent) == 1 and run.sleeps == 1

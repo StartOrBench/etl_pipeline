@@ -1,12 +1,14 @@
 """
-Imported (Sleeper/ESPN) leagues' schedules. Runs daily after rosters: preloads every regular-season week's pairings
-(POST /fantasy/schedule/batch, which also picks up a commissioner's edits) and sends the final points and result of
-every finished week that isn't stored yet (PUT /fantasy/schedule/matchups/batch). Playoff weeks aren't loaded.
+Imported (Sleeper/ESPN) leagues' schedules. update_matchups runs daily after rosters: preloads every regular-season
+week's pairings (POST /fantasy/schedule/batch, which also picks up a commissioner's edits) and sends the final points
+and result of every finished week that isn't stored yet (PUT /fantasy/schedule/matchups/batch). Playoff weeks aren't
+loaded. update_matchup_scores starts at each kickoff and keeps the current week's points live until no game is on.
 
 Games are dicts: week, home, away (None on a bye), home_points, away_points, final. Teams are our user_team_ids.
 """
 import logging
 import os
+import time
 from decimal import Decimal
 
 import httpx
@@ -14,7 +16,8 @@ import httpx
 import python.db
 import python.espn_fetch_clean
 import python.sleeper_fetch
-from pipeline import thirdpartyfantasy
+from pipeline import nfl_boxscores, nfl_scoreboard, thirdpartyfantasy
+from pipeline.nfl_scoreboard import MAX_RUNTIME, utcnow
 from pipeline.service import service_token
 
 logger = logging.getLogger(__name__)
@@ -23,6 +26,8 @@ SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
 pairings_batch_url = '/fantasy/schedule/batch'
 matchups_batch_url = '/fantasy/schedule/matchups/batch'
 ESPN_WINNERS = {'HOME': 'H', 'AWAY': 'A', 'TIE': 'T'}
+# fantasy totals move slower than box scores, and each poll is a request per league
+LIVE_POLL_SECONDS = 120
 
 STORED_MATCHUPS_SQL = """select s.league_id, s.week, m.home, m.matchup_id, m.home_points, m.away_points, m.result
                          from schedule_matchups m join fantasy_league_schedule s using (schedule_id)
@@ -79,11 +84,16 @@ def espn_games(schedule: list[dict], team_ids: dict) -> list[dict]:
             'week': entry['matchupPeriodId'],
             'home': team_ids[home['teamId']],
             'away': team_ids[away['teamId']] if away else None,
-            'home_points': float(home.get('totalPoints') or 0),
-            'away_points': float(away.get('totalPoints') or 0) if away else None,
+            'home_points': espn_points(home),
+            'away_points': espn_points(away) if away else None,
             'final': entry.get('winner', 'UNDECIDED') in ESPN_WINNERS,
         })
     return games
+
+def espn_points(side: dict) -> float:
+    """The live total while the week's games are on (only in the mScoreboard view), else the stored total."""
+    points = side.get('totalPointsLive')
+    return float(points if points is not None else side.get('totalPoints') or 0)
 
 def fetch_sleeper(client: httpx.Client, external_id, team_ids: dict) -> list[dict]:
     """Every regular-season week, start_week up to the week before playoffs; weeks up to last_scored_leg are final."""
@@ -197,3 +207,103 @@ def update_matchups():
                 for league_id in league_ids:
                     updates += final_updates(league_id, games[league_id], stored)
         send_batch(client, 'PUT', matchups_batch_url, updates)
+
+# --- live points (matchup_scores) ---
+
+def live_updates(games: list[tuple[int, dict]], stored: dict) -> dict:
+    """
+    (league_id, week, home) -> PUT row (points only) for every (league_id, game) whose points differ from stored.
+    Games not stored yet (the daily job hasn't loaded the league) are skipped.
+    """
+    changed = {}
+    for league_id, g in games:
+        key = (league_id, g['week'], g['home'])
+        match = stored.get(key)
+        if match is None:
+            continue
+        matchup_id, home_points, away_points, _ = match
+        if same_points(home_points, g['home_points']) and same_points(away_points, g['away_points']):
+            continue
+        changed[key] = {'matchup_id': matchup_id, 'home_points': g['home_points'], 'away_points': g['away_points']}
+    return changed
+
+def live_context():
+    """
+    Loaded once per run: a fetch() that returns this NFL week's (league_id, game) pairs for every imported league of
+    this season, and the week's stored games as the baseline. One league failing to fetch only drops its games.
+    """
+    week, season, _ = nfl_boxscores.get_week()
+    with python.db.connect() as conn, conn.cursor() as cur:
+        sleeper_leagues, espn_leagues = thirdpartyfantasy.provider_leagues(cur)
+        cur.execute('select league_id from fantasy_leagues where league_id = any(%s) and season = %s',
+                    ([league_id for league_id, *_ in sleeper_leagues + espn_leagues], season))
+        current = {league_id for (league_id,) in cur.fetchall()}
+        sleeper_leagues = [l for l in sleeper_leagues if l[0] in current]
+        espn_leagues = [l for l in espn_leagues if l[0] in current]
+        team_ids = {league_id: thirdpartyfantasy.roster_ids(cur, league_id) for league_id in current}
+        cookies = {league_id: python.espn_fetch_clean.espn_credentials(cur, external_id)
+                   for league_id, external_id, _ in espn_leagues}
+        stored = {key: value for key, value in load_stored(cur, list(current), season).items() if key[1] == week}
+    logger.info(f'Polling week {week} of {len(current)} leagues ({len(stored)} stored games).')
+
+    def fetch() -> list[tuple[int, dict]]:
+        games = []
+        with httpx.Client() as client:
+            for league_id, external_id, _ in sleeper_leagues:
+                try:
+                    rows = python.sleeper_fetch.get_matchups(client, external_id, week)
+                    games += [(league_id, g) for g in sleeper_games(rows, week, team_ids[league_id], final=False)]
+                except Exception as e:
+                    logger.warning(f'Error fetching Sleeper league {external_id} week {week}: {e}')
+        for league_id, external_id, _ in espn_leagues:
+            if not cookies[league_id]:
+                continue
+            try:
+                schedule = python.espn_fetch_clean.get_week_schedule(external_id, *cookies[league_id], week, year=season)
+                games += [(league_id, g) for g in espn_games(schedule, team_ids[league_id]) if g['week'] == week]
+            except Exception as e:
+                logger.warning(f'Error fetching ESPN league {external_id} week {week}: {e}')
+        return games
+
+    return fetch, stored
+
+def send_points(rows: list[dict]) -> bool:
+    with httpx.Client() as client:
+        return send_batch(client, 'PUT', matchups_batch_url, rows)
+
+def update_matchup_scores(fetch=None, fetch_sb=nfl_scoreboard.fetch_scoreboard, send=send_points, sleep=time.sleep,
+                          now=utcnow, stored=None):
+    """
+    Polls every imported league's current-week points every LIVE_POLL_SECONDS and sends the ones that changed, until
+    the ESPN scoreboard has nothing live or about to kick off. The baseline is what's stored and only advances once a
+    send succeeds, so a failed send is in the next diff. Results stay with the daily job.
+    """
+    if fetch is None:
+        fetch, stored = live_context()
+    started = now()
+    while now() - started < MAX_RUNTIME:
+        try:
+            games = fetch()
+        except Exception as e:
+            logger.warning(f'Error fetching matchups, retrying: {e}')
+            sleep(LIVE_POLL_SECONDS)
+            continue
+
+        changed = live_updates(games, stored)
+        delivered = not changed or send(list(changed.values()))
+        if changed and delivered:
+            for key, row in changed.items():
+                matchup_id, _, _, stored_result = stored[key]
+                stored[key] = (matchup_id, row['home_points'], row['away_points'], stored_result)
+            logger.info(f'Sent points for {len(changed)} matchups.')
+
+        # only once this poll was delivered, so the last points go out before we exit
+        if delivered:
+            try:
+                if not nfl_scoreboard.should_keep_polling(fetch_sb(), now()):
+                    logger.info('No live or upcoming games; stopping.')
+                    return
+            except Exception as e:
+                logger.warning(f'Error fetching scoreboard, still polling: {e}')
+        sleep(LIVE_POLL_SECONDS)
+    logger.warning(f'Stopped after hitting MAX_RUNTIME ({MAX_RUNTIME}).')

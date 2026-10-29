@@ -33,6 +33,7 @@ logger = logging.getLogger(__name__)
 # any constant works; it only has to be the same for every scoreboard run
 SCOREBOARD_LOCK_ID = 7_301_001
 BOXSCORES_LOCK_ID = 7_301_002
+MATCHUP_SCORES_LOCK_ID = 7_301_004
 # the settle_week lock is SETTLE_LOCK_ID (7_301_003) in pipeline/settlement.py
 
 def run_scoreboard():
@@ -54,6 +55,15 @@ def run_boxscores():
         conn.commit()
         nfl_boxscores.update_nfl_boxscores()
 
+def run_matchup_scores():
+    """Runs the live matchup points poller unless another run already holds the lock, same as run_scoreboard."""
+    with python.db.connect() as conn:
+        if not conn.execute('select pg_try_advisory_lock(%s)', (MATCHUP_SCORES_LOCK_ID,)).fetchone()[0]:
+            logger.info('Another matchup_scores run is in progress; exiting.')
+            return
+        conn.commit()
+        fantasy_matchups.update_matchup_scores()
+
 def parse_seasons(value: str) -> list[int]:
     """'2020-2026' or '2024,2025' -> list of seasons."""
     if '-' in value:
@@ -64,7 +74,7 @@ def parse_seasons(value: str) -> list[int]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
-                                            "settle_week", "schedule", "matchups"])
+                                            "settle_week", "schedule", "matchups", "matchup_scores"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
@@ -92,6 +102,8 @@ def main():
         sys.exit(settlement.settle_week())
     elif args.process == "matchups":
         fantasy_matchups.update_matchups()
+    elif args.process == "matchup_scores":
+        run_matchup_scores()
     elif args.process == "schedule":
         schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
     else:

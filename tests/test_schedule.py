@@ -20,6 +20,7 @@ def test_pollers_start_ten_minutes_before_kickoff():
 
     assert lines_for(block, 'scoreboard')[-1].startswith('50 10 1 11 * cd /srv/etl_pipeline && ')
     assert lines_for(block, 'boxscores')[0].startswith('50 10 1 11 * ')
+    assert lines_for(block, 'matchup_scores')[0].startswith('50 10 1 11 * ')
     assert '# Sun Nov 1 1:00 PM ET: BAL @ BUF' in block
 
 
@@ -28,6 +29,7 @@ def test_skips_kickoffs_without_a_time_and_ones_already_started():
     block = schedule.build_crontab([(started, 'DAL @ PHI'), (FLEX, 'TB @ ATL')], MONDAY, DENVER, REPO)
 
     assert lines_for(block, 'boxscores') == []
+    assert lines_for(block, 'matchup_scores') == []
     assert ' ET: ' not in block
 
 
