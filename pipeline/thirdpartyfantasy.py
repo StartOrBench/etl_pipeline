@@ -13,6 +13,25 @@ SOB_API_URL = os.getenv('SOB_API_URL', 'http://localhost:8080')
 standings_batch_url = "/fantasy/teams/standings/batch"
 rosters_batch_url = "/fantasy/rosters/batch"
 
+# Candidate leagues for the provider sync: imported Sleeper/ESPN leagues that have teams. An allowlist, not an
+# exclusion: native leagues are stored with provider 'SOB' and must never be picked up here.
+PROVIDER_LEAGUES_SQL = """select distinct fantasy_leagues.league_id as league_id, external_id, provider
+                          from fantasy_leagues
+                                   join fantasy_team_info on fantasy_leagues.league_id = fantasy_team_info.league_id
+                          where lower(provider) in ('sleeper', 'espn')"""
+
+
+def provider_leagues(cur) -> tuple[list, list]:
+    """
+    :return: (sleeper_leagues, espn_leagues), each a list of (league_id, external_id, provider) rows
+    """
+    cur.execute(PROVIDER_LEAGUES_SQL)
+    leagues = cur.fetchall()
+    sleeper_leagues = [p for p in leagues if p[2].lower() == 'sleeper']
+    espn_leagues = [p for p in leagues if p[2].lower() == 'espn']
+    return sleeper_leagues, espn_leagues
+
+
 def update_league_standings():
     """
     Runs Tuesday mornings at 8:00 AM EST. Updates data for fantasy league standings + other relevant information
@@ -28,13 +47,7 @@ def update_league_standings():
     conn = python.db.connect()
     with conn:
         with conn.cursor() as cur:
-            cur.execute("""select distinct fantasy_leagues.league_id as league_id, external_id, provider 
-                                        from fantasy_leagues
-                                        join fantasy_team_info on fantasy_leagues.league_id = fantasy_team_info.league_id
-                                            where provider != 'sob'""")
-            leagues = cur.fetchall()
-            sleeper_leagues = [p for p in leagues if p[2] == 'sleeper']
-            espn_leagues = [p for p in leagues if p[2] == 'espn']
+            sleeper_leagues, espn_leagues = provider_leagues(cur)
 
     sleeper_teams = []
     #Sleeper
@@ -72,13 +85,7 @@ def update_rosters():
     conn = python.db.connect()
     with conn:
         with conn.cursor() as cur:
-            cur.execute("""select distinct fantasy_leagues.league_id as league_id, external_id, provider
-                           from fantasy_leagues
-                                    join fantasy_team_info on fantasy_leagues.league_id = fantasy_team_info.league_id
-                           where provider != 'sob'""")
-            leagues = cur.fetchall()
-            sleeper_leagues = [p for p in leagues if p[2] == 'sleeper']
-            espn_leagues = [p for p in leagues if p[2] == 'espn']
+            sleeper_leagues, espn_leagues = provider_leagues(cur)
 
             # Sleeper
             with httpx.Client() as client:

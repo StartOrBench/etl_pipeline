@@ -8,6 +8,7 @@ base_url = "https://api.sleeper.app/v1"
 league_rosters_url = "/league/<league_id>/rosters"
 user_team_url = "/league/<league_id>/users"
 league_info_url = "/league/<league_id>"
+league_matchups_url = "/league/<league_id>/matchups/<week>"
 
 def get_league(client: httpx.Client, league_id: str) -> tuple[list, list]:
     """
@@ -27,3 +28,15 @@ def get_league_week(client: httpx.Client, league_id: str) -> int | None:
     response.raise_for_status()
     return ((response.json() or {}).get('settings') or {}).get('leg')
 
+def get_league_settings(client: httpx.Client, league_id: str) -> dict:
+    """The league's settings: start_week, playoff_week_start, last_scored_leg (the last week with final points), leg."""
+    response = client.get(base_url + league_info_url.replace('<league_id>', str(league_id)), timeout=10)
+    response.raise_for_status()
+    return (response.json() or {}).get('settings') or {}
+
+def get_matchups(client: httpx.Client, league_id: str, week: int) -> list:
+    """One row per roster for the week: roster_id, matchup_id (shared by the two rosters that play), points."""
+    url = league_matchups_url.replace('<league_id>', str(league_id)).replace('<week>', str(week))
+    response = client.get(base_url + url, timeout=10)
+    response.raise_for_status()
+    return response.json() or []

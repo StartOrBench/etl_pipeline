@@ -5,10 +5,12 @@ Main runner for data sources->API->DB pipeline
 import argparse
 import logging
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule
+from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule, settlement, \
+    fantasy_matchups
 import python.db
 
 load_dotenv()
@@ -31,6 +33,8 @@ logger = logging.getLogger(__name__)
 # any constant works; it only has to be the same for every scoreboard run
 SCOREBOARD_LOCK_ID = 7_301_001
 BOXSCORES_LOCK_ID = 7_301_002
+MATCHUP_SCORES_LOCK_ID = 7_301_004
+# the settle_week lock is SETTLE_LOCK_ID (7_301_003) in pipeline/settlement.py
 
 def run_scoreboard():
     """Runs the scoreboard poller unless another run already holds the lock, so overlapping cron runs don't
@@ -51,6 +55,15 @@ def run_boxscores():
         conn.commit()
         nfl_boxscores.update_nfl_boxscores()
 
+def run_matchup_scores():
+    """Runs the live matchup points poller unless another run already holds the lock, same as run_scoreboard."""
+    with python.db.connect() as conn:
+        if not conn.execute('select pg_try_advisory_lock(%s)', (MATCHUP_SCORES_LOCK_ID,)).fetchone()[0]:
+            logger.info('Another matchup_scores run is in progress; exiting.')
+            return
+        conn.commit()
+        fantasy_matchups.update_matchup_scores()
+
 def parse_seasons(value: str) -> list[int]:
     """'2020-2026' or '2024,2025' -> list of seasons."""
     if '-' in value:
@@ -61,7 +74,8 @@ def parse_seasons(value: str) -> list[int]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
-                                            "schedule"])
+                                            "settle_week", "schedule", "matchups", "matchup_scores",
+                                            "projections"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
@@ -84,6 +98,15 @@ def main():
         nfl_final_stats.backfill_team_stats(args.backfill, args.team)
     elif args.process == "final_stats":
         nfl_final_stats.update_final_stats()
+    elif args.process == "settle_week":
+        # unlike the other jobs, a problem here must reach cron as a non-zero exit status
+        sys.exit(settlement.settle_week())
+    elif args.process == "matchups":
+        fantasy_matchups.update_matchups()
+    elif args.process == "matchup_scores":
+        run_matchup_scores()
+    elif args.process == "projections":
+        fantasy_matchups.update_projections()
     elif args.process == "schedule":
         schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
     else:
