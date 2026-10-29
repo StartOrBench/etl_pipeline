@@ -37,6 +37,7 @@ def test_fixed_jobs_follow_eastern_time_across_dst():
 
     assert lines_for(before, 'rosters')[0].startswith('0 12 * * * ')
     assert lines_for(after, 'rosters')[0].startswith('0 13 * * * ')
+    assert lines_for(after, 'matchups')[0].startswith('15 13 * * * ')
     assert lines_for(after, 'standings')[0].startswith('0 13 * * 2 ')
     assert lines_for(after, 'final_stats')[0].startswith('0 11 * 1,2,9-12 * ')
     assert lines_for(after, 'schedule --install')[0].startswith('10 12 * * * ')

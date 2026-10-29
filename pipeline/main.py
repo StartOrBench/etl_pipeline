@@ -9,7 +9,8 @@ import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
-from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule, settlement
+from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, schedule, settlement, \
+    fantasy_matchups
 import python.db
 
 load_dotenv()
@@ -63,7 +64,7 @@ def parse_seasons(value: str) -> list[int]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
-                                            "settle_week", "schedule"])
+                                            "settle_week", "schedule", "matchups"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
@@ -89,6 +90,8 @@ def main():
     elif args.process == "settle_week":
         # unlike the other jobs, a problem here must reach cron as a non-zero exit status
         sys.exit(settlement.settle_week())
+    elif args.process == "matchups":
+        fantasy_matchups.update_matchups()
     elif args.process == "schedule":
         schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
     else:
