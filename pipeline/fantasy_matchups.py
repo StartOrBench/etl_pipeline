@@ -1,10 +1,8 @@
 """
-Imported (Sleeper/ESPN) leagues' schedules. update_matchups runs daily after rosters: preloads every regular-season
+Imported (Sleeper/ESPN) leagues' schedules. update_matchups runs Tuesdays, once Monday night's game is final: preloads every regular-season
 week's pairings (POST /fantasy/schedule/batch, which also picks up a commissioner's edits) and sends the final points
 and result of every finished week that isn't stored yet (PUT /fantasy/schedule/matchups/batch). Playoff weeks aren't
 loaded. update_matchup_scores starts at each kickoff and keeps the current week's points live until no game is on.
-update_projections runs daily after the preload and sets each game's projected totals: the sum of our own
-projections (nfl_player_projected_stats) for each team's current starters, never a provider's.
 
 Games are dicts: week, home, away (None on a bye), home_points, away_points, final. Teams are our user_team_ids.
 """
@@ -30,24 +28,6 @@ matchups_batch_url = '/fantasy/schedule/matchups/batch'
 ESPN_WINNERS = {'HOME': 'H', 'AWAY': 'A', 'TIE': 'T'}
 # fantasy totals move slower than box scores, and each poll is a request per league
 LIVE_POLL_SECONDS = 120
-
-# Per game of an imported league's week: each side's summed starter projections (null when none of its starters has
-# one) next to what's stored. Defenses have no projection, so they add nothing.
-PROJECTED_TOTALS_SQL = """
-    with team_projection as (
-        select r.roster_id as team, sum(p.proj_points) as projected
-        from fantasy_rosters r
-        join nfl_player_projected_stats p on p.player_id = r.player_id and p.season = %(season)s and p.week = %(week)s
-        where r.is_starter and p.proj_points is not null
-        group by r.roster_id)
-    select m.matchup_id, home.projected, away.projected, m.home_projected, m.away_projected
-    from schedule_matchups m
-    join fantasy_league_schedule s using (schedule_id)
-    join fantasy_leagues l using (league_id)
-    left join team_projection home on home.team = m.home
-    left join team_projection away on away.team = m.away
-    where s.season = %(season)s and s.week = %(week)s and lower(l.provider) in ('sleeper', 'espn')
-    order by m.matchup_id"""
 
 STORED_MATCHUPS_SQL = """select s.league_id, s.week, m.home, m.matchup_id, m.home_points, m.away_points, m.result
                          from schedule_matchups m join fantasy_league_schedule s using (schedule_id)
@@ -327,35 +307,3 @@ def update_matchup_scores(fetch=None, fetch_sb=nfl_scoreboard.fetch_scoreboard, 
                 logger.warning(f'Error fetching scoreboard, still polling: {e}')
         sleep(LIVE_POLL_SECONDS)
     logger.warning(f'Stopped after hitting MAX_RUNTIME ({MAX_RUNTIME}).')
-
-# --- projected totals (projections) ---
-
-def projection_updates(rows: list[tuple]) -> list[dict]:
-    """
-    PUT rows for the games whose summed projections differ from what's stored. rows are PROJECTED_TOTALS_SQL's
-    (matchup_id, home_sum, away_sum, home_stored, away_stored). A side with no sum is left out (None), so the API keeps
-    its stored value; a game with neither is skipped.
-    """
-    updates = []
-    for matchup_id, home_sum, away_sum, home_stored, away_stored in rows:
-        home = float(home_sum) if home_sum is not None and not same_points(home_stored, float(home_sum)) else None
-        away = float(away_sum) if away_sum is not None and not same_points(away_stored, float(away_sum)) else None
-        if home is None and away is None:
-            continue
-        updates.append({'matchup_id': matchup_id, 'home_projected': home, 'away_projected': away})
-    return updates
-
-def update_projections(week: int | None = None, season: int | None = None) -> bool:
-    """
-    Sends the current NFL week's projected totals for every imported league's games, only those that changed.
-    Run daily after the preload, and after the ML service writes a week's projections.
-    """
-    if week is None:
-        week, season, _ = nfl_boxscores.get_week()
-    with python.db.connect() as conn, conn.cursor() as cur:
-        cur.execute(PROJECTED_TOTALS_SQL, {'season': season, 'week': week})
-        rows = cur.fetchall()
-    unprojected = sum(1 for _, home_sum, away_sum, *_ in rows if home_sum is None and away_sum is None)
-    logger.info(f'Week {week}: {len(rows)} games, {unprojected} with no starter projections yet.')
-    with httpx.Client() as client:
-        return send_batch(client, 'PUT', matchups_batch_url, projection_updates(rows))

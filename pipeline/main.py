@@ -74,8 +74,7 @@ def parse_seasons(value: str) -> list[int]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
-                                            "settle_week", "schedule", "matchups", "matchup_scores",
-                                            "projections"])
+                                            "settle_week", "schedule", "matchups", "matchup_scores"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
@@ -105,8 +104,6 @@ def main():
         fantasy_matchups.update_matchups()
     elif args.process == "matchup_scores":
         run_matchup_scores()
-    elif args.process == "projections":
-        fantasy_matchups.update_projections()
     elif args.process == "schedule":
         schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
     else:

@@ -27,8 +27,7 @@ FIXED_JOBS = (
     ('scoreboard', time(7), '*', '*'),          # stores this week's games and kickoff times
     ('schedule --install', time(7, 10), '*', '*'),
     ('rosters', time(8), '*', '*'),
-    ('matchups', time(8, 15), '*', '*'),        # imported leagues' pairings and final scores
-    ('projections', time(8, 20), '*', '*'),     # projected totals from today's starters
+    ('matchups', time(8, 15), '2', '*'),        # Tuesday: last week's final scores; import loads new leagues' pairings
     ('standings', time(8), '2', '*'),
     ('settle_week', time(9), '2', '*'),         # Tuesday, after final_stats (6) and standings (8)
     ('settle_week', time(9), '3', '*'),         # Wednesday retry for a week whose stats came in late

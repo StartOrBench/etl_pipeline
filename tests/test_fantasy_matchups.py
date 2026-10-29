@@ -184,16 +184,3 @@ def test_loop_survives_fetch_errors():
     run = LiveRun([httpx.ConnectError('down'), [live(T[1], T[2], 5.0, 0.0)]], ['post'])()
 
     assert len(run.sent) == 1 and run.sleeps == 1
-
-
-# --- projected totals ---
-
-def test_projection_updates_send_only_changed_sides():
-    rows = [(41, Decimal('118.20'), Decimal('109.90'), Decimal('118.20'), Decimal('100.00')),   # away moved
-            (42, Decimal('95.00'), Decimal('90.00'), Decimal('95.00'), Decimal('90.00')),       # unchanged
-            (43, None, None, None, None),                                                       # no projections
-            (44, Decimal('80.5'), None, None, None)]                                            # bye / unprojected away
-
-    assert fm.projection_updates(rows) == [
-        {'matchup_id': 41, 'home_projected': None, 'away_projected': 109.9},
-        {'matchup_id': 44, 'home_projected': 80.5, 'away_projected': None}]
