@@ -23,6 +23,7 @@ BEGIN = '# BEGIN etl_pipeline (managed by `python -m pipeline.main schedule --in
 END = '# END etl_pipeline'
 # (job, ET time, day of week, months)
 FIXED_JOBS = (
+    ('players', time(5, 30), '2', '1,2,8-12'),  # Tuesday, before final_stats; from August so rookies are draftable
     ('final_stats', time(6), '*', '1,2,9-12'),
     ('scoreboard', time(7), '*', '*'),          # stores this week's games and kickoff times
     ('schedule --install', time(7, 10), '*', '*'),
