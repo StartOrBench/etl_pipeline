@@ -44,8 +44,10 @@ def clean_stats() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
         with conn.cursor() as cur:
             player_week_cols, player_season_cols, team_week_cols, team_season_cols = (
                 table_columns(cur, table) for table in stats_tables)
-            # Join given ids (gsis_id, team abbreviation) to our player and team ids (uuid)
-            cur.execute('''select gsis_id, player_id from nfl_player_id_link where gsis_id is not null;''')
+            cur.execute('''select l.gsis_id, l.player_id
+                           from nfl_player_id_link l
+                                    join nfl_player_info i using (player_id)
+                           where l.gsis_id is not null;''')
             ids = dict(cur.fetchall())
             cur.execute('''select team_key, team_id from nfl_team_info where team_key is not null;''')
             team_ids = dict(cur.fetchall())
@@ -108,7 +110,7 @@ def link_player_ids(ids: dict, rows: list[dict]) -> list[dict]:
             continue
         linked.append({**row, 'player_id': str(player_id)})
     if len(linked) < len(rows):
-        logger.info(f'Dropped {len(rows) - len(linked)} stat rows with no gsis_id link.')
+        logger.warning(f'Dropped {len(rows) - len(linked)} stat rows with no gsis_id link.')
     return linked
 
 def link_team_ids(ids: dict, rows: list[dict]) -> list[dict]:

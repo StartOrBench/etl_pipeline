@@ -193,6 +193,21 @@ def test_clean_stats_links_players_and_teams(monkeypatch):
     assert team_season == [{'team_id': str(LAR_ID), 'season': 2026}]
 
 
+def test_clean_stats_links_by_gsis_only_players_with_an_info_row(monkeypatch):
+    conn = FakeConn({**{table: [] for table in fs.stats_tables}, 'nfl_player_id_link': ID_LINK, 'nfl_team_info': TEAM_LINK})
+    monkeypatch.setattr(fs.python.db, 'connect', lambda: conn)
+    for name in ('player_stats_week', 'player_stats_season', 'team_stats_week', 'team_stats_season'):
+        monkeypatch.setattr(fs, f'get_final_{name}', lambda: None)
+    for name in ('player_weekly', 'player_season', 'team_weekly', 'team_seasonal'):
+        monkeypatch.setattr(clean, f'clean_nfl_{name}_stats', lambda *_: [])
+
+    fs.clean_stats()
+
+    query = ' '.join(next(q for q in conn.queries if 'nfl_player_id_link' in q).split())
+    assert query.startswith('select l.gsis_id, l.player_id')          # stat rows carry gsis ids
+    assert 'join nfl_player_info' in query                            # a player with no info row fails the whole batch
+
+
 def test_backfill_posts_every_week_of_one_teams_stats(monkeypatch):
     columns = {'nfl_team_weekly_stats': [('team_id', 'uuid'), ('season', 'integer'), ('week', 'integer'), ('def_sacks', 'numeric')],
                'nfl_team_seasonal_stats': [('team_id', 'uuid'), ('season', 'integer'), ('games', 'integer')]}
