@@ -3,7 +3,7 @@ import pytest
 import python.espn_fetch_clean as espn
 from python.espn_fetch_clean import get_injuries, get_id_from_link, INJURY_URL
 
-INJURY_KEYS = {'injury_id', 'espn_player_id', 'status', 'shortNews', 'longNews', 'source'}
+INJURY_KEYS = {'injury_id', 'player_id', 'status', 'shortNews', 'longNews', 'source'}
 
 
 def injury(injury_id, player_id, status='Questionable', source='RotoWire'):
@@ -88,7 +88,7 @@ def test_single_injury_maps_fields(fake_get):
     fake_get(200, payload(('22', [injury('647090', 4569609, status='Out', source='RotoWire')])))
     assert get_injuries() == [{
         'injury_id': '647090',
-        'espn_player_id': 4569609,
+        'player_id': 4569609,
         'status': 'Out',
         'shortNews': 'short 647090',
         'longNews': 'long 647090',
@@ -104,7 +104,7 @@ def test_flattens_every_injury_on_every_team(fake_get):
     ))
     rows = get_injuries()
     assert [r['injury_id'] for r in rows] == ['1', '2', '3']
-    assert [r['espn_player_id'] for r in rows] == [100, 200, 300]
+    assert [r['player_id'] for r in rows] == [100, 200, 300]
     assert all(set(r) == INJURY_KEYS for r in rows)
 
 
@@ -112,7 +112,7 @@ def test_player_id_comes_from_first_link(fake_get):
     inj = injury('1', 100)
     inj['athlete']['links'][1]['href'] = 'https://www.espn.com/nfl/player/stats/_/id/999/other'
     fake_get(200, payload(('22', [inj])))
-    assert get_injuries()[0]['espn_player_id'] == 100
+    assert get_injuries()[0]['player_id'] == 100
 
 
 @pytest.mark.parametrize('status', [404, 500, 503])
@@ -128,4 +128,4 @@ def test_live_endpoint():
     rows = get_injuries()
     assert rows
     assert all(set(r) == INJURY_KEYS for r in rows)
-    assert all(isinstance(r['espn_player_id'], int) for r in rows)
+    assert all(isinstance(r['player_id'], int) for r in rows)

@@ -175,7 +175,7 @@ def get_injuries() -> list[dict]:
             for i in team['injuries']:
                 injuries.append({
                     'injury_id': i['id'],
-                    'espn_player_id': get_id_from_link(i['athlete']['links'][0]['href']),
+                    'player_id': get_id_from_link(i['athlete']['links'][0]['href']),
                     'status': i['status'],
                     'shortNews': i['shortComment'],
                     'longNews': i['longComment'],
