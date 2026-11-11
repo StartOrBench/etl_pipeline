@@ -108,3 +108,28 @@ def test_the_committed_crontab_has_each_settle_line_exactly_once():
     for line in lines_for(committed, 'settle_week'):
         assert line.split()[1] in ('13', '14')                      # 9 AM ET as UTC, either side of the DST change
 
+
+
+# ---- injuries ----
+
+def test_injuries_run_75_minutes_before_kickoff():
+    block = schedule.build_crontab([(SUNDAY_1PM, 'BAL @ BUF')], MONDAY, DENVER, REPO)
+
+    assert [l for l in lines_for(block, 'injuries') if ' 1 11 * ' in l] == \
+        ['45 9 1 11 * cd /srv/etl_pipeline && .venv/bin/python -m pipeline.main injuries >> pipeline/cron.log 2>&1']
+
+
+def test_injuries_skipped_once_its_lead_has_passed_but_pollers_still_start():
+    now = SUNDAY_1PM.replace(hour=17, minute=0)                                     # 1 hour before kickoff
+    block = schedule.build_crontab([(SUNDAY_1PM, 'BAL @ BUF')], now, UTC, REPO)
+
+    assert [l for l in lines_for(block, 'injuries') if ' 1 11 * ' in l] == []
+    assert lines_for(block, 'boxscores')[0].startswith('50 17 1 11 * ')
+
+
+def test_injuries_run_tuesday_to_saturday_at_5pm_eastern_across_dst():
+    before = schedule.build_crontab([], MONDAY, UTC, REPO)                                  # EDT: 21:00 UTC
+    after = schedule.build_crontab([], datetime(2026, 11, 10, 17, tzinfo=timezone.utc), UTC, REPO)   # EST: 22:00 UTC
+
+    assert fixed_times(before, 'injuries') == [('0', '21', '2-6')]
+    assert fixed_times(after, 'injuries') == [('0', '22', '2-6')]

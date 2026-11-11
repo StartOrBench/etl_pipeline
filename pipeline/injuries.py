@@ -12,7 +12,7 @@ injuries_batch_url = '/injuries/batch'
 
 def update_injuries():
     """
-    Runs ...
+    Sends ESPN's current injury report to the API. Runs Tuesday-Saturday at 5 PM ET and 75 minutes before each kickoff window.
 
     Each row carries injury id, player id, status, and information about their injury, if applicable.
 

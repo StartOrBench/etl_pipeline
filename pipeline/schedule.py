@@ -1,6 +1,6 @@
 """
-Builds the etl_pipeline crontab: the fixed daily/weekly jobs, plus a scoreboard, box score and matchup points start
-before each upcoming kickoff in nfl_scoreboard. It reinstalls itself every morning after the scoreboard run, so flex and
+Builds the etl_pipeline crontab: the fixed daily/weekly jobs, plus an injuries run and a scoreboard, box score and
+matchup points start before each upcoming kickoff in nfl_scoreboard. It reinstalls itself every morning after the scoreboard run, so flex and
 playoff kickoffs get scheduled once that run stores them.
 """
 import logging
@@ -19,6 +19,8 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 KICKOFF_LEAD = timedelta(minutes=10)
 # pollers started before each kickoff; each holds an advisory lock, so overlapping starts exit
 KICKOFF_JOBS = ('scoreboard', 'boxscores', 'matchup_scores')
+# injury report refresh before each kickoff, for inactives and late status changes
+INJURIES_LEAD = timedelta(minutes=75)
 BEGIN = '# BEGIN etl_pipeline (managed by `python -m pipeline.main schedule --install`)'
 END = '# END etl_pipeline'
 # (job, ET time, day of week, months)
@@ -32,6 +34,7 @@ FIXED_JOBS = (
     ('standings', time(8), '2', '*'),
     ('settle_week', time(9), '2', '*'),         # Tuesday, after final_stats (6) and standings (8)
     ('settle_week', time(9), '3', '*'),         # Wednesday retry for a week whose stats came in late
+    ('injuries', time(17), '2-6', '*'),         # Tuesday-Saturday, after the day's practice reports
 )
 
 def upcoming_kickoffs() -> list[tuple[datetime, str]]:
@@ -65,6 +68,8 @@ def build_crontab(kickoffs: list[tuple[datetime, str]], now: datetime, tz: tzinf
         if start <= now or not is_time_set(kickoff):
             continue
         lines.append(f'# {kickoff.astimezone(ET):%a %b %-d %-I:%M %p} ET: {games}')
+        if kickoff - INJURIES_LEAD > now:
+            lines.append(cron_line((kickoff - INJURIES_LEAD).astimezone(tz), 'injuries', repo_dir))
         lines += [cron_line(start.astimezone(tz), job, repo_dir) for job in KICKOFF_JOBS]
     lines.append(END)
     return '\n'.join(lines) + '\n'
