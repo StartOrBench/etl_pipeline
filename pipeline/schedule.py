@@ -33,6 +33,12 @@ FIXED_JOBS = (
     ('settle_week', time(9), '2', '*'),         # Tuesday, after final_stats (6) and standings (8)
     ('settle_week', time(9), '3', '*'),         # Wednesday retry for a week whose stats came in late
 )
+# (job, UTC time): pinned to UTC so the local crontab matches Railway's cron, which has no DST
+UTC_JOBS = (
+    ('injuries', time(16, 50)),     # after 1 PM inactives
+    ('injuries', time(19, 50)),     # after 4 PM inactives
+    ('injuries', time(23, 50)),     # after practice reports and night-game inactives
+)
 
 def upcoming_kickoffs() -> list[tuple[datetime, str]]:
     """Each upcoming kickoff time with the games starting then."""
@@ -60,6 +66,9 @@ def build_crontab(kickoffs: list[tuple[datetime, str]], now: datetime, tz: tzinf
     for job, et_time, dow, months in FIXED_JOBS:
         when = datetime.combine(now.astimezone(ET).date(), et_time, ET).astimezone(tz)
         lines.append(cron_line(when, job, repo_dir, dow, months))
+    for job, utc_time in UTC_JOBS:
+        when = datetime.combine(now.astimezone(timezone.utc).date(), utc_time, timezone.utc).astimezone(tz)
+        lines.append(cron_line(when, job, repo_dir, months='*'))
     for kickoff, games in kickoffs:
         start = kickoff - KICKOFF_LEAD
         if start <= now or not is_time_set(kickoff):

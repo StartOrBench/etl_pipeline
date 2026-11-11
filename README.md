@@ -17,6 +17,7 @@ the API lives in [SpringAPI](https://github.com/StartOrBench/SpringAPI).
 | Final stats | `python -m pipeline.main final_stats` | Daily, 6:00 AM ET, September–February | Loads nflverse player and team stats, shapes them to the table columns and upserts the latest week plus season totals via the four `/stats/{weekly,season}[/team]/final/batch` routes. Schedule it outside game windows so it never overlaps a box score run |
 | Players | `python -m pipeline.main players` | Tuesdays, 5:30 AM ET, August–February | Loads nflverse's rosters for the season and posts them via `POST /players/batch`, matched on `gsis_id`. Keeps team, status and active current for players we already have and adds new ones, except offensive linemen and long snappers. A player with no `nfl_player_info` row has their final stats dropped, so this runs ahead of `final_stats`. |
 | Settle week | `python -m pipeline.main settle_week` | Tuesdays and Wednesdays, 9:00 AM ET | Asks the API to score and advance every native league waiting on a finished week: `POST /fantasy/leagues/weekly/settle {season, week}`, one request per week from the oldest week any league is stuck on up to the latest week whose games are all final, oldest first. The API decides whether the week's stats are final; a `GAMES_NOT_FINAL` / `STATS_NOT_FINAL` skip is normal on Tuesday and retried Wednesday, and counts as a failure once the week's last game ended more than `SETTLE_GRACE_HOURS` (default 30) ago. **Unlike the other jobs it exits non-zero** on any failure (HTTP error, timeout, missing `STATS_SERVICE_KEY`, `ERROR` or unknown skip reason, malformed response, an `http://` non-local `SOB_API_URL`) so cron shows it; nothing to settle exits 0. A second run while one is going exits 0 immediately (Postgres advisory lock). Logs carry league ids and reason codes only |
+| Injuries | `python -m pipeline.main injuries` | Daily, 16:50, 19:50 and 23:50 UTC (11:50 AM, 2:50 PM, 6:50 PM EST; an hour later in EDT) | Fetches ESPN's league-wide injury report, swaps each ESPN athlete id for our `player_id` through `nfl_player_id_link`, and upserts the rows via `POST /injuries/batch`, keyed by ESPN's `injury_id`. Players with no id link (or no `nfl_player_info` row) are dropped. The first two runs land after the inactives for the 1:00 and 4:05/4:25 games, the last after the day's practice reports and night-game inactives. Times are pinned to UTC to match Railway's cron (`50 16,19,23 * * *`), which has no DST |
 | Schedule | `python -m pipeline.main schedule --install` | Daily, 7:10 AM ET | Rewrites the crontab: the jobs above, plus a scoreboard, box score and matchup scores start 10 minutes before each upcoming kickoff in `nfl_scoreboard`. See [Scheduling](#scheduling) |
 
 Leagues get into the database through the API's `POST /import` (a user linking their Sleeper or ESPN
@@ -77,7 +78,8 @@ Disk Access to read a repo under `~/Documents`, and the machine has to be awake 
 pipeline/     job entry point (main.py), the third-party fantasy jobs (thirdpartyfantasy.py), imported
               leagues' matchups and live matchup scores (fantasy_matchups.py), the live
               scoreboard and box score pollers (nfl_scoreboard.py, nfl_boxscores.py), the nightly final
-              stats job (nfl_final_stats.py), weekly settlement (settlement.py) and the crontab builder
+              stats job (nfl_final_stats.py), injury reports (injuries.py), weekly settlement (settlement.py)
+              and the crontab builder
               (schedule.py)
 python/       db connection, Sleeper fetch/clean, ESPN fetch/clean, nflverse stats clean
 sql/queries/  the batch SQL as the API runs it, for the tests
@@ -101,5 +103,7 @@ python -m pytest -q
   `ESPN_LIVE=1`.
 - The box score tests fake Sleeper, ESPN and the database; the live Sleeper fetch is skipped unless `SLEEPER_LIVE=1`.
 - The final stats tests fake nflverse and the database; the live nflverse fetch is skipped unless `NFL_LIVE=1`.
+- The injury tests (`test_injuries.py`, `test_update_injuries.py`) fake ESPN, the API and the database; the live
+  ESPN fetch and the id-link lookup against the `.env` database are skipped unless `ESPN_LIVE=1`.
 - The matchup tests (`test_fantasy_matchups.py`) run from hand-built Sleeper and ESPN rows with no network or
   database.

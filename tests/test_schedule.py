@@ -108,3 +108,21 @@ def test_the_committed_crontab_has_each_settle_line_exactly_once():
     for line in lines_for(committed, 'settle_week'):
         assert line.split()[1] in ('13', '14')                      # 9 AM ET as UTC, either side of the DST change
 
+
+
+# ---- injuries ----
+
+def test_injuries_run_three_times_a_day_at_fixed_utc_times_across_dst():
+    before = schedule.build_crontab([], MONDAY, UTC, REPO)
+    after = schedule.build_crontab([], datetime(2026, 11, 10, 17, tzinfo=timezone.utc), UTC, REPO)
+
+    expected = [('50', '16', '*'), ('50', '19', '*'), ('50', '23', '*')]
+    assert fixed_times(before, 'injuries') == expected
+    assert fixed_times(after, 'injuries') == expected
+
+
+def test_injuries_lines_convert_to_the_machine_time_zone():
+    block = schedule.build_crontab([(SUNDAY_1PM, 'BAL @ BUF')], MONDAY, DENVER, REPO)
+
+    assert [line.split()[:5] for line in lines_for(block, 'injuries')] == \
+        [['50', '10', '*', '*', '*'], ['50', '13', '*', '*', '*'], ['50', '17', '*', '*', '*']]

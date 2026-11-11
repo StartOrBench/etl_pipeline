@@ -1,3 +1,4 @@
+import httpx
 from espn_api.football import League
 from espn_api.football.constant import PRO_TEAM_MAP
 import json
@@ -5,11 +6,14 @@ import pandas as pd
 import logging
 from python import db
 from python.sleeper_clean import to_records
+import re
 
 logger = logging.getLogger(__name__)
 
 # espn abbreviations that disagree with nfl_team_info.team_key
 ESPN_TEAM_KEY_OVERRIDES = {'WSH': 'WAS'}
+
+INJURY_URL = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries'
 
 def espn_credentials(cur, leagueid) -> tuple[str, str] | None:
     """swid/espn_s2 of any SOB user linked to the league. Any member's cookies can read the whole league."""
@@ -162,3 +166,28 @@ def espn_player_key(player):
         return ESPN_TEAM_KEY_OVERRIDES.get(abbr, abbr)
     return player.playerId
 
+def get_injuries() -> list[dict]:
+    injuries = []
+    r = httpx.get(INJURY_URL)
+    if r.status_code == 200:
+        data = r.json()['injuries']
+        for team in data:
+            for i in team['injuries']:
+                injuries.append({
+                    'injury_id': i['id'],
+                    'player_id': get_id_from_link(i['athlete']['links'][0]['href']),
+                    'status': i['status'],
+                    'shortNews': i['shortComment'],
+                    'longNews': i['longComment'],
+                    'source': i['athlete']['notes']['items'][0]['source']
+                })
+        return injuries
+    else:
+        logger.error(f"Error getting injuries: {r.status_code}")
+        raise Exception
+
+def get_id_from_link(link: str) -> int:
+    """
+    Helper method for get_injuries. Given href link from player, grab ID from URL
+    """
+    return int(re.findall(r"\d+", link)[0])

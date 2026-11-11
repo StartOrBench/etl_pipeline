@@ -10,7 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from pipeline import thirdpartyfantasy, nfl_scoreboard, nfl_final_stats, nfl_boxscores, nfl_players, schedule, \
-    settlement, fantasy_matchups
+    settlement, fantasy_matchups, injuries
 import python.db
 
 load_dotenv()
@@ -74,7 +74,7 @@ def parse_seasons(value: str) -> list[int]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("process", choices=["standings", "rosters", "scoreboard", "boxscores", "final_stats",
-                                            "settle_week", "schedule", "matchups", "matchup_scores", "players"])
+                                            "settle_week", "schedule", "matchups", "matchup_scores", "players", "injuries"])
     parser.add_argument("--backfill", type=parse_seasons, metavar="SEASONS",
                         help="final_stats only: one-off team stats backfill for these seasons, e.g. 2020-2026")
     parser.add_argument("--team", default="LAR", help="team_key to backfill (default LAR)")
@@ -108,6 +108,8 @@ def main():
         nfl_players.update_players()
     elif args.process == "schedule":
         schedule.update_schedule(args.install, args.out, args.tz, args.repo_dir)
+    elif args.process == "injuries":
+        injuries.update_injuries()
     else:
         print(f"{args.process} Not yet implemented")
 
